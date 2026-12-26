@@ -1,0 +1,7 @@
+{
+  "name": "Cinedove", "short_name": "Cinedove", "lang": "it",
+  "description": "Che film ci sono a Padova, dove e quando.",
+  "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#12060b", "theme_color": "#12060b",
+  "icons": [{ "src": "icona-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" }]
+}

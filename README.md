@@ -36,6 +36,18 @@ Stesse funzioni della versione Android. Serve iOS 16 o più recente.
 
 **Compilarla:** serve un Mac con Xcode. Esegui `ios/prepara.sh` una volta (scarica Python per iOS, 37 MB), poi apri `ios/Cinedove.xcodeproj`, scegli il tuo Apple ID in *Signing & Capabilities* e premi Run con l'iPhone collegato. `ios/crea-ipa.sh` crea l'IPA non firmato.
 
+## Versione web (iPhone senza App Store)
+
+`web/crea.py` crea la cartella `sito`: la stessa pagina dell'app con gli orari già letti, senza server. Su iPhone si apre in Safari e si aggiunge alla schermata Home. Qui è GitHub a leggere i cinema, circa ogni ora: i posti sono quelli dell'ultima lettura e non si ricontrollano al momento. I cinema da mostrare sono nell'elenco `CINEMA_WEB`.
+
+Il lavoro `.github/workflows/web.yml` la pubblica su GitHub Pages, ma resta spento finché non si fa tutto questo nelle *Settings* del repository:
+
+1. *Pages* → *Source*: **GitHub Actions**;
+2. *Secrets and variables* → *Actions* → *Secrets*: `TMDB_CHIAVE`, con la propria chiave;
+3. nella stessa pagina, *Variables*: `WEB_ATTIVA` con valore `si`.
+
+GitHub ferma i lavori programmati dopo 60 giorni senza modifiche al repository: si riattivano dalla pagina *Actions*.
+
 ## Pubblicare una nuova versione
 
 All'apertura le app Android e iPhone controllano l'ultima *Release* di questo repository, che deve essere pubblico. Se è più nuova di quella installata, invitano ad aggiornare. Quindi, ogni volta:

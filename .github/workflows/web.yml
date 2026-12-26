@@ -1,0 +1,42 @@
+# Versione web di Cinedove. Resta spenta finché nel repository non c'è la variabile WEB_ATTIVA = si
+# (Settings > Secrets and variables > Actions > Variables). Serve anche il segreto TMDB_CHIAVE.
+name: Versione web
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5-22 * * *"      # ogni ora di giorno, ora UTC
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: vars.WEB_ATTIVA == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --only-binary :all: Pillow
+      - uses: actions/cache@v4        # l'ultima lettura: se un sito non risponde restano i suoi orari
+        with:
+          path: web/dati
+          key: dati-${{ github.run_id }}
+          restore-keys: dati-
+      - run: python web/crea.py sito
+        env:
+          TMDB_CHIAVE: ${{ secrets.TMDB_CHIAVE }}
+          TZ: Europe/Rome
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: pagina
+        uses: actions/deploy-pages@v4

@@ -16,4 +16,7 @@ Per funzionare legge questi servizi, che come ogni sito vedono il tuo indirizzo 
 
 L'app non invia il tuo nome, la tua posizione o quello che cerchi. Quando tocchi un orario, un trailer o un link si apre il sito corrispondente, con le sue regole.
 
+## Versione web
+La pagina è ospitata da GitHub Pages e prende le locandine da TMDB: entrambi vedono il tuo indirizzo IP. I siti dei cinema li legge GitHub, non il tuo telefono.
+
 *Ultimo aggiornamento: 26 dicembre 2026.*
