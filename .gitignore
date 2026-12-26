@@ -1,0 +1,20 @@
+# letture dei siti: si ricreano da sole
+dati/
+# chiave personale di TMDB: mai su GitHub
+chiave-tmdb.txt
+__pycache__/
+.claude/
+.DS_Store
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.apk
+
+# iPhone: Python si scarica con ios/prepara.sh
+ios/Python.xcframework/
+*.ipa
+xcuserdata/
