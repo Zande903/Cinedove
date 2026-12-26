@@ -18,8 +18,8 @@ android {
         applicationId = "io.github.zande903.cinedove"   // diverso dalla versione dev: le due app convivono
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.5.0"
+        versionCode = 8
+        versionName = "1.5.1"
         ndk { abiFilters += "arm64-v8a" }   // tutti i telefoni a 64 bit
     }
     signingConfigs {
