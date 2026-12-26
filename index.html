@@ -30,7 +30,7 @@ body { color: #fff; }
 .tinta { position: absolute; inset: 0; background: radial-gradient(90% 46% at 14% 16%, rgb(var(--fb) / .95), rgb(var(--fb) / 0)), radial-gradient(100% 52% at 92% 44%, rgb(var(--fc) / .9), rgb(var(--fc) / 0)), linear-gradient(rgb(var(--fm)) 45%, rgb(var(--fs))); }
 #buio { position: absolute; inset: 0; z-index: 3; background: #08060a; opacity: 0; }
 #palco { position: absolute; inset: 0; z-index: 1; background: radial-gradient(75% 42% at 50% 60%, #3a2a2c, #1c1317 58%, #0b0609); }
-#palco svg { position: absolute; left: 0; right: 0; bottom: var(--sotto, 0px); box-shadow: 0 60px 0 #0d070b; width: 100%; height: 198px; }
+#palco svg { position: absolute; left: 0; right: 0; bottom: calc(var(--sotto, 0px) - 34px); box-shadow: 0 60px 0 #0d070b; width: 100%; height: 198px; }
 #palco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 80%, #0a040acc 97%); }
 #pozza { position: absolute; left: 0; top: 0; width: 330px; height: 74px; border-radius: 50%; background: radial-gradient(closest-side, #fbe6c4a8, #e2b98866 60%, #c8986000); }
 .polvere { position: absolute; z-index: 2; border-radius: 50%; background: #ffe2a0; pointer-events: none; }
@@ -43,20 +43,20 @@ body { color: #fff; }
 #fasci { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: screen; filter: blur(7px); }
 #cane { position: absolute; z-index: 10; left: 0; top: 0; width: 520px; height: 554.67px; transform-origin: 0 0; pointer-events: none; }
 #ombra { position: absolute; z-index: 6; width: 250px; height: 34px; border-radius: 50%; background: #1c0f1a66; left: 0; top: 0; pointer-events: none; }
-#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: calc(96px + var(--sotto, 0px)); width: 190px; height: 36cqh; border-radius: 80px; }
+#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: calc(62px + var(--sotto, 0px)); width: 190px; height: 36cqh; border-radius: 80px; }
 
 /* ---- pagina iniziale ---- */
 #ui { position: absolute; z-index: 7; left: 20px; right: 20px; top: max(6px, env(safe-area-inset-top)); }
 #ui.sopra { z-index: 13; }
-#aggiornato { height: 24px; font-size: 12px; font-weight: 700; line-height: 24px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
+#aggiornato { height: 22px; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
 #aggiornato button { text-decoration: underline; text-underline-offset: 2px; padding: 0 4px; }
 #aggiornato button:disabled { text-decoration: none; cursor: default; }
 #aggiornato .guasto { color: #ffd9a0; }
-h1 { font: 800 25px/1.2 system-ui, sans-serif; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; text-align: center; color: #f3e6d6; text-shadow: 0 2px 0 #0a0508, 0 0 14px #000; }
-.insegna { padding: 5px 0 27px; }
+h1 { height: 28px; margin-top: -1px; } h1 span { position: absolute; clip-path: inset(50%); } h1 svg { display: block; height: 100%; margin: 0 auto; fill: #f6ebdd; filter: drop-shadow(0 1px 1px #0009) drop-shadow(0 0 7px #0007); }
+.insegna { padding: 0 0 33px; }
 #cerca { display: block; width: 100%; margin: 16px 0 11px; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
 #cerca::placeholder { color: var(--tenue); opacity: 1; }
-#ui #cerca, #ui .scelta, #ui .pannello, #giu { font-family: system-ui, sans-serif; }
+#ui #cerca, #ui .scelta, #ui .pannello { font-family: system-ui, sans-serif; }
 .riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 7px; padding: 1px 20px 5px; }
 .riga::-webkit-scrollbar { display: none; }
 .scelta { flex: none; background: var(--panna); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; font-size: 15px; line-height: 1.35; padding: 6px 13px; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; }
@@ -71,6 +71,7 @@ h1 { font: 800 25px/1.2 system-ui, sans-serif; letter-spacing: .2em; margin-righ
 .pannello input[type=time], .persone span { border: 3px solid var(--ink); border-radius: 12px; background: #fff; min-height: 44px; }
 .pannello input[type=time] { padding: 4px 8px; min-width: 104px; }
 .spunta { display: flex; gap: 9px; align-items: center; font-size: 15px; }
+.spunta:has(input:disabled) { opacity: .5; }
 .spunta input { width: 21px; height: 21px; accent-color: var(--rosso); flex: none; }
 .persone { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .persone span { display: flex; overflow: hidden; }
@@ -87,14 +88,14 @@ h1 { font: 800 25px/1.2 system-ui, sans-serif; letter-spacing: .2em; margin-righ
 #novita a { background: var(--rosso); color: #fff; font-weight: 900; text-decoration: none; border-radius: 13px; padding: 10px 18px; }
 .fumetto { position: absolute; z-index: 6; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 24px; padding: 10px 19px 11px; font-weight: 900; font-size: 21px; line-height: 1.12; width: max-content; max-width: 250px; text-align: center; text-wrap: balance; pointer-events: none; }
 .fumetto::after { content: ""; position: absolute; left: var(--coda, 58%); bottom: -19px; width: 23px; height: 20px; background: #fff; border: solid var(--ink); border-width: 0 4px 4px 0; clip-path: polygon(0 0, 100% 0, 100% 100%); transform: skewX(8deg); }
-#f1 { left: 50%; transform-origin: 60% 120%; }
+#f1 { left: 50%; transform-origin: 60% 120%; pointer-events: auto; font-family: inherit; }
 #f2 { z-index: 12; right: calc(41cqw - var(--a, 0) * 15cqw); bottom: calc(var(--orecchie) - 50px); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; --coda: 82%; }
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
-#giu { position: absolute; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 7; text-align: center; font-weight: 800; font-size: 15px; line-height: 1.2; color: #fff; text-shadow: 0 2px 0 var(--ink), 0 0 10px #0009; }
-#giu svg { display: block; margin: 2px auto 0; }
+#giu { position: absolute; left: 0; right: 0; bottom: max(4px, env(safe-area-inset-bottom)); z-index: 7; }
+#giu svg { display: block; margin: 6px auto 4px; }
 
-#invito-giu { display: block; max-width: 310px; margin: 0 auto; text-wrap: balance; }
+#invito-giu { display: block; max-width: 330px; margin: 7px auto 0; padding: 4px 6px; white-space: pre-line; text-wrap: balance; font: 800 15px/1.25 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000, 0 0 10px #000c; }
 /* nella prima pagina il colore è tutto di Ciaki: il resto resta sobrio, va bene per una commedia come per un horror */
 #ui #cerca { background: #f4ece2; border-width: 2px; border-color: #0a0508; border-radius: 12px; font-weight: 600; box-shadow: 0 6px 18px #0008; }
 #ui .scelta { background: #160d11e0; color: #f0e4d8; border: 1.5px solid #f0e4d855; border-radius: 10px; font-weight: 650; box-shadow: none; }
@@ -162,8 +163,13 @@ h1 { font: 800 25px/1.2 system-ui, sans-serif; letter-spacing: .2em; margin-righ
 #gemma small { font-size: 11.5px; font-weight: 700; color: #f0d9a8; }
 #gemma b { font-size: 16.5px; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 #tocca2 { position: absolute; z-index: 11; right: 0; bottom: 0; width: var(--poltrona); height: calc(var(--poltrona) * 1.25); border-radius: 60px 0 0 0; }
+.pannello-pelo { position: absolute; z-index: 13; left: 50%; translate: -50% 0; width: min(330px, calc(100% - 28px)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; background: #1b1115; color: #f0e4d8; border: 1.5px solid #f0e4d855; border-radius: 18px; box-shadow: 0 14px 34px #000a; }
+.pannello-pelo button { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 6px 2px 7px; border: 2px solid #0000; border-radius: 12px; font: 650 12px/1.15 system-ui, sans-serif; }
+.pannello-pelo button[aria-pressed=true] { border-color: #f0e4d8; background: #f0e4d81f; }
+.pannello-pelo canvas { width: 58px; height: 58px; }
+.sala-pelo { left: auto; right: 14px; translate: none; }
+#tocca, #tocca2 { -webkit-touch-callout: none; touch-action: pan-y; }
 .fumetto.lungo { font-size: 15px; white-space: normal; line-height: 1.22; }
-#f2.lungo { width: min(215px, 56cqw); white-space: normal; bottom: calc(var(--orecchie) - 112px); }
 
 /* ---- scheda aperta: il bianco sale e la locandina riappare dietro ---- */
 #tre { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
@@ -228,7 +234,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 .firma, footer p + .firma { margin-top: 24px; color: #fff; font-weight: 800; }
 
 @media (max-height: 720px) {
-  h1 { font-size: 23px; } #cerca { margin: 13px 0 9px; padding: 8px 14px; }
+  h1 { height: 26px; } #cerca { margin: 13px 0 9px; padding: 8px 14px; }
   .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; }
   .sch .ora, .luogo .ora { min-width: 52px; padding: 4px 6px 5px; font-size: 14.5px; } .luogo .ora span { font-size: 9.5px; }
   .luogo { gap: 5px; margin-top: 6px; } .luogo > p { font-size: 13px; } .luogo > p small { font-size: 11px; } .piu { margin-top: 6px; font-size: 12px; }
@@ -249,7 +255,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 
  <div id="ui">
   <div id="aggiornato" role="status"></div>
-  <div class="insegna"><h1>Cinedove</h1></div>
+  <div class="insegna"><h1><span>Cinedove</span><svg viewBox="0 -44 746 146" aria-hidden="true"><path d="M96.6 23.5A52 51.5 0 1 0 96.6 76.5L68.3 67.4A23 26 0 1 1 68.3 32.6Z"/><path d="M99 0H128V100H99ZM96.5 -27a17 16.500 0 1 1 34 0a17 16.500 0 1 1 -34 0Z"/><path d="M133 0H161V11Q171 -1.500 189 -1.500Q224 -1.500 224 39V100H195V45Q195 24 179 24Q162 24 162 46V100H133Z"/><path d="M331 50A52 51.5 0 1 0 321.8 78.0L296.8 67.4A23 26 0 0 1 255 59H330.4Q331 55 331 50ZM256 40.500A24 20 0 0 1 302 40.500Z"/><path d="M333 50a52 51.5 0 1 1 104 0a52 51.5 0 1 1 -104 0ZM362 50a23 26 0 1 0 46 0a23 26 0 1 0 -46 0ZM409 -42H438V100H410V88L409 60Z"/><path d="M442 50a52 51.5 0 1 1 104 0a52 51.5 0 1 1 -104 0ZM471 50a23 26 0 1 0 46 0a23 26 0 1 0 -46 0Z"/><path d="M543 0H574L594 66L614 0H645L610 100H578Z"/><path d="M746 50A52 51.5 0 1 0 736.8 78.0L711.8 67.4A23 26 0 0 1 670 59H745.4Q746 55 746 50ZM671 40.500A24 20 0 0 1 717 40.500Z"/></svg></h1></div>
   <input id="cerca" type="search" enterkeyhint="search" placeholder="Che film cerchi?" aria-label="Cerca un film" autocomplete="off">
   <div class="riga" id="giorni" role="group" aria-label="Giorno"></div>
   <div class="riga" id="menu">
@@ -257,10 +263,10 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
    <button class="scelta menu" data-pannello="p-posti" aria-expanded="false">Posti: 1</button>
    <button class="scelta menu" data-pannello="p-dove" aria-expanded="false">Dove?</button>
   </div>
+  <button id="invito-giu">sto leggendo i cinema…</button>
   <div class="pannello" id="p-orario" role="group" aria-label="Orario" hidden>
-   <h2>Quando sei libero?</h2>
    <div class="giro"><label class="orario">dalle <input id="da" type="time"></label><label class="orario">alle <input id="a" type="time"></label></div>
-   <label class="spunta"><input id="finire" type="checkbox" checked> il film deve anche finire in tempo</label>
+   <label class="spunta"><input id="finire" type="checkbox" checked> <span id="finire-testo"></span></label>
    <div class="giro"><button class="pieno-b" data-fatto>Fatto</button><button class="link" id="togli" hidden>Togli orario</button></div>
   </div>
   <div class="pannello" id="p-posti" role="group" aria-label="Posti" hidden>
@@ -274,7 +280,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
   </div>
  </div>
  <div id="novita" role="status" hidden></div>
- <button id="giu"><span id="invito-giu">sto leggendo i cinema…</span><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l12 11L29 5" stroke="#26131a" stroke-width="10"/><path d="M5 5l12 11L29 5" stroke="#fff" stroke-width="5"/></svg></button>
+ <button id="giu" aria-label="Vai ai film"><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></button>
 
  <div id="alto">
   <button class="scelta" id="apri-elenco">Elenco</button>
@@ -289,9 +295,10 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
  <div id="ombra"></div><canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
- <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Chiedi un consiglio a Ciaki"></button>
+ <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
  <button id="gemma" hidden></button>
- <div class="fumetto" id="f1"></div><div class="fumetto" id="f2" role="status"></div>
+ <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli il pelo di Ciaki" hidden></div>
+ <button class="fumetto" id="f1"></button><div class="fumetto" id="f2" role="status"></div>
  <section id="elenco" aria-label="Elenco dei film" hidden><div class="cima"><h2>Tutti i film</h2><button class="scelta" id="chiudi-elenco">Chiudi</button></div><div id="lista"></div></section>
 </div>
 
@@ -301,7 +308,8 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 
 <script type="x-shader/x-fragment" id="ciaki">
 precision highp float;
-uniform vec2 res; uniform float T,P,yaw,hy,hp,hr,blink,ear,wag,chair,sq; uniform vec3 luce,acc; uniform vec3 L; uniform sampler2D tx;
+uniform vec2 res; uniform float T,P,yaw,hy,hp,hr,blink,ear,wag,chair,sq; uniform vec3 luce,acc; uniform vec3 L; uniform sampler2D tx,pr;
+uniform vec3 mA,mC,mS; uniform vec4 modo; uniform vec2 celle; uniform float occ,pop; const float lato=1.; // manto, guance, sopracciglia; modo: tricolore, cerchio agli occhi
 mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float ell(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
@@ -321,8 +329,8 @@ float dog(vec3 p,vec3 h){vec3 a=vec3(abs(p.x),p.yz);
   float d=ell(p-vec3(0.,.52,-.16),vec3(.56,.54,.6)*br);
   d=smin(d,ell(p-vec3(0.,.82,.1),vec3(.45,.45,.4)*br),.2);
   d=smin(d,ell(a-vec3(.44,.29,-.08),vec3(.27,.31,.42)),.1);
-  d=smin(d,cap(a,vec3(.2,.7,.26),vec3(.22,.13,.38),.16,.115),.07);
-  d=smin(d,ell(a-vec3(.23,.075,.47),vec3(.145,.09,.19)),.05);
+  d=smin(d,cap(a,vec3(.2,.7,.26),mix(vec3(.22,.13,.38),vec3(.24,.4,.66),pop),.16,.115),.07);
+  d=smin(d,ell(a-mix(vec3(.23,.075,.47),vec3(.235,.4,.76),pop),mix(vec3(.145,.09,.19),vec3(.1,.11,.13),pop)),.05);
   d=smin(d,ell(a-vec3(.5,.07,.3),vec3(.13,.085,.22)),.05);
   vec3 t=p-vec3(0.,.3,-.68);t.x-=wag*.12;d=smin(d,ell(t,vec3(.15,.17,.2)),.08);
   float e=skull(h);e=smin(e,earD(h),.07);
@@ -334,9 +342,14 @@ float poltrona(vec3 p){p.y+=(1.-chair)*3.6;
   vec3 a=vec3(abs(p.x),p.yz);d=min(d,box(a-vec3(1.,-.08,-.12),vec3(.17,.4,.86),.15));
   return d;}
 float M;
+vec3 sc(vec3 p){return (p-vec3(0.,mix(.1,.36,pop),mix(.5,.85,pop)))/max(pop,.05);}
+float secchio(vec3 q){float r=mix(.155,.225,clamp(q.y/.42+.5,0.,1.));vec2 d=vec2(length(q.xz)-r,abs(q.y)-.21);return (min(max(d.x,d.y),0.)+length(max(d,0.))-.012)*.95;}
+float chicchi(vec3 q){float d=ell(q-vec3(0.,.2,0.),vec3(.225,.13,.225))-.03*abs(sin(q.x*21.+1.)*sin(q.y*23.)*sin(q.z*21.+2.))-.008;
+  float f=fract(T*.55);if(f<.6){float k=f/.6;d=min(d,length(q-mix(vec3(.03,.28,0.),vec3(0.,.88,-.02),k)-vec3(0.,.1*sin(k*3.14),.2*sin(k*3.14)))-.042);}
+  return d*.62;}
 vec3 ck(vec3 p){vec3 q=p-vec3(0.,.79,.64);q.yz=R(-.1)*q.yz;q.xy=R(.06*sin(T*1.7))*q.xy;return q;}
 vec3 as(vec3 q){q-=vec3(-.29,.18,0.);q.xy=R(-.13)*q.xy;return q-vec3(.29,.035,0.);}
-float map(vec3 w){vec3 p=body(w);vec3 h=head(p);
+float map(vec3 w){float k_;vec3 p=body(w);vec3 h=head(p);
   float d=dog(p,h);M=1.;
   float n=ell(h-vec3(0.,-.075,.69),vec3(.085,.06,.055));if(n<d){d=n;M=2.;}
   float c=collar(p);if(c<d){d=c;M=3.;}
@@ -344,25 +357,28 @@ float map(vec3 w){vec3 p=body(w);vec3 h=head(p);
   g=box(as(q),vec3(.29,.036,.028),.012);if(g<d){d=g;M=6.;}
   g=length(p-vec3(0.,1.07,.6))-.034;if(g<d){d=g;M=7.;}
   if(chair>.01){float k=poltrona(p);if(k<d){d=k;M=4.;}}
+  if(pop>.02){vec3 b=sc(p);float e=max(pop,.05);k_=secchio(b)*e;if(k_<d){d=k_;M=8.;}k_=chicchi(b)*e;if(k_<d){d=k_;M=9.;}}
   return d*.86;}
 vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 float wob(vec3 p){return sin(p.x*23.+sin(p.y*17.)*2.)*sin(p.y*21.+p.z*13.);}
-const vec3 AR=vec3(.95,.5,.12),BI=vec3(1.,.965,.9),SC=vec3(.13,.075,.07);
+const vec3 BI=vec3(1.,.965,.9),SC=vec3(.13,.075,.07);
 vec3 pelo(vec3 w,vec3 n){vec3 p=body(w),h=head(p);float z=wob(p)*.018;
-  if(skull(h)<.035||earD(h)<.05){vec3 c=AR;float ax=abs(h.x);
+  if(skull(h)<.035||earD(h)<.05){vec3 c=mA;float ax=abs(h.x);
+    if(modo.x>.5&&h.z>-.12+z*2.&&h.y<.135+z*1.5-.25*max(ax-.3,0.))c=mC;
     vec3 e=earp(h);
     if(earD(h)<.02&&e.y>.02){float t=clamp(e.y/.52,0.,1.);vec2 ax2=e.xy-vec2(.17*t,e.y);float r=mix(.19,.045,t);
       if(e.z>.015&&abs(ax2.x)<r&&e.y>.1)return mix(vec3(.97,.62,.55),vec3(.85,.42,.4),smoothstep(.5,.1,t));
-      return e.y>.5?AR*.78:AR;}
+      return e.y>.5?mA*.78:mA;}
     float bl=mix(.17,.03,clamp((h.y+.08)/.44,0.,1.))+z*.6;
     if(h.z>.05&&h.y>-.14&&ax<bl)c=BI;
     if(h.z>.0&&length(vec2(ax/.37,(h.y+.27)/.25))<1.+z*2.)c=BI;
     if(h.y<-.24+z)c=BI;
-    if(h.z>.2&&length(vec2((ax-.205)/.062,(h.y-.21)/.03))<1.)c=vec3(1.,.74,.42);
-    if(h.z>.2){vec2 o=vec2(ax-.232,h.y-.035);float ry=mix(.088,.011,blink);
+    if(h.z>.2&&length(vec2((ax-.205)/.062,(h.y-.21)/.03))<1.)c=mS;
+    if(h.z>.2){vec2 o=vec2(ax-.232,h.y-.035);float bk=max(blink,h.x*lato>0.?occ:0.);o.y+=occ*step(0.,h.x*lato)*(o.x*o.x*7.-.012);float ry=mix(.088,.011,bk);
       float k=length(o/vec2(.062,ry));
-      if(k<1.){c=vec3(.09,.05,.05);if(blink<.5&&length(o*vec2(1.,1.)-vec2(-.018*sign(h.x)*1.,.034))<.021)c=vec3(3.);}
-      if(blink>.5&&k<1.)c=SC;}
+      if(modo.y>.5&&k<1.3&&bk<.5)c=vec3(.5,.49,.52);
+      if(k<1.){c=vec3(.09,.05,.05);if(bk<.5&&length(o*vec2(1.,1.)-vec2(-.018*sign(h.x)*1.,.034))<.021)c=vec3(3.);}
+      if(bk>.5&&k<1.)c=modo.y>.5?vec3(.85):SC;}
     float my=-.225-.05*sin(3.1416*min(ax/.16,1.))+.035*smoothstep(.1,.17,ax);
     if(h.z>.42&&ax<.165&&abs(h.y-my)<.0115)c=SC;
     if(h.z>.25&&ax>=.165&&ax<.265&&abs(h.y-(-.19+(ax-.165)*.55))<.0125)c=SC;
@@ -373,15 +389,30 @@ vec3 pelo(vec3 w,vec3 n){vec3 p=body(w),h=head(p);float z=wob(p)*.018;
   if(p.z>.1+z*2.&&ax<.34+z*2.&&p.y>.25)return BI;
   if(p.y<.42+z*2.&&p.z>.17&&ax<.38)return BI;
   if(p.y<.17+z&&p.z>-.05)return BI;
-  if(p.z<-.62&&p.y<.5)return mix(AR,BI,step(.0,-p.z-.76));
-  return AR;}
+  if(p.z<-.62&&p.y<.5)return mix(mA,BI,step(.0,-p.z-.76));
+  if(modo.x>.5&&p.y<.5+z*3.&&p.z>-.35)return mC;
+  return mA;}
 float ombra(vec3 p){float t=.06,r=1.;for(int i=0;i<16;i++){float d=map(p+L*t);r=min(r,9.*d/t);t+=clamp(d,.05,.22);if(r<.02||t>2.4)break;}return r;}
-void main(){vec2 u=(gl_FragCoord.xy-.5*res)/res.y*3.9;
+void main(){
+#ifdef BOZZA
+  // prima una bozza a quadretti: dice da dove partire e quali punti sono vuoti, così il disegno vero costa molto meno
+  vec2 u=(gl_FragCoord.xy/celle-.5)*vec2(res.x/res.y,1.)*3.9;float giro=.5*length(3.9*vec2(res.x/res.y,1.)/celle)+.002;
+#else
+  vec2 u=(gl_FragCoord.xy-.5*res)/res.y*3.9;float giro=0.;
+#endif
   float ta=mix(.02,.16,P);vec3 c0=vec3(0.,1.02-.14*P,0.);vec3 f=vec3(0.,-sin(ta),-cos(ta)),up=vec3(0.,cos(ta),-sin(ta));
   vec3 ro=c0-f*9.,rd=normalize(f*9.+vec3(1.,0.,0.)*u.x+up*u.y);
-  float b=dot(ro-c0,rd),cc=dot(ro-c0,ro-c0)-7.3;float q=b*b-cc;if(q<0.){gl_FragColor=vec4(0.);return;}
-  float t=-b-sqrt(q),te=-b+sqrt(q),mn=9.,px=3.9/res.y;bool hit=false;float mt=1.;
+  float b=dot(ro-c0,rd),cc=dot(ro-c0,ro-c0)-(2.702+giro)*(2.702+giro);float q=b*b-cc;if(q<0.){gl_FragColor=vec4(0.);return;}
+#ifdef BOZZA
+  float t=-b-sqrt(q),te=-b+sqrt(q);bool v=false;
+  for(int i=0;i<70;i++){float d=map(ro+rd*t);if(d<giro+.03){v=true;break;}t+=d-giro;if(t>te)break;}
+  if(!v){gl_FragColor=vec4(1.);return;}
+  float e=floor(t/20.*65280.);gl_FragColor=vec4(floor(e/256.)/255.,mod(e,256.)/255.,0.,1.);}
+#else
+  vec4 bz=texture2D(pr,gl_FragCoord.xy/res);if(bz.r>.99){gl_FragColor=vec4(0.);return;}
+  float t=max(-b-sqrt(q),(bz.r*255.*256.+bz.g*255.)/65280.*20.-.004),te=-b+sqrt(q),mn=9.,px=3.9/res.y;bool hit=false;float mt=1.;
   for(int i=0;i<84;i++){float d=map(ro+rd*t);if(d<mn){mn=d;}if(d<.0016){hit=true;mt=M;break;}t+=d;if(t>te)break;}
+  if(!hit&&t<te&&mn<.008){hit=true;map(ro+rd*t);mt=M;}   // i raggi radenti finivano i passi e lasciavano puntini neri
   vec3 ink=vec3(.14,.07,.075);float w=.022;
   if(!hit){float a=1.-smoothstep(w-px*1.6,w,mn);gl_FragColor=vec4(ink*a,a);return;}
   vec3 p=ro+rd*t,n=nor(p);float nv=dot(n,-rd);vec3 c;
@@ -389,7 +420,9 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*res)/res.y*3.9;
   if(mt<1.5)c=pelo(p,n);else if(mt<2.5)c=vec3(.13,.09,.1);else if(mt<3.5)c=vec3(.86,.1,.17);else if(mt<4.5)c=vec3(.72,.1,.13);else if(mt<5.5){vec3 k=ck(body(p));c=vec3(.15,.15,.21);
     if(k.z>.0){vec2 u=k.xy/vec2(.58,.34)+.5;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c=mix(c,vec3(1.2),texture2D(tx,u).r);}}
   else if(mt<6.5){vec3 k=as(ck(body(p)));c=mod(k.x*7.+k.y*7.,1.)>.5?vec3(1.):vec3(.13,.13,.18);}
-  else c=vec3(1.,.78,.25);
+  else if(mt<7.5)c=vec3(1.,.78,.25);
+  else if(mt<8.5){vec3 k=sc(body(p));c=mod(floor((atan(k.x,k.z)/6.2832+.5)*14.),2.)>.5?vec3(.85,.1,.15):vec3(1.,.96,.9);if(k.y>.17)c=vec3(1.,.96,.9);}
+  else{vec3 k=sc(body(p));c=mix(vec3(1.,.95,.78),vec3(1.,.78,.32),smoothstep(.1,.7,sin(k.x*33.)*sin(k.z*31.+k.y*20.)));}
   if(mt>3.5&&mt<4.5){vec3 k=body(p);k.y+=(1.-chair)*3.6;if(k.z<-.7&&k.y>.05&&abs(fract(k.x*2.2)-.5)>.465)c*=.72;}
   float nl=dot(n,L)+wob(p*.55)*.05;float sh=ombra(p+n*.02);
   float li=smoothstep(.02,.07,nl)*smoothstep(.1,.22,sh);
@@ -397,11 +430,23 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*res)/res.y*3.9;
   vec3 so=c*mix(vec3(.6,.5,.68),vec3(.46,.37,.52),P);
   vec3 o=mix(so,c*luce,li);o+=c*al*.13*luce;
   if(mt>1.5&&mt<2.5)o+=smoothstep(.93,.96,dot(n,normalize(L-rd)))*.7;
-  if(mt>6.5)o+=smoothstep(.9,.94,dot(n,normalize(L-rd)))*.6;
+  if(mt>6.5&&mt<7.5)o+=smoothstep(.9,.94,dot(n,normalize(L-rd)))*.6;
   float ri=smoothstep(.42,.36,nv)*smoothstep(-.1,.25,dot(n,normalize(vec3(L.x,.7,-.55))));
   o=mix(o,mix(vec3(1.,.86,.55),acc*1.25+.15,P),ri*.75);
-  o=mix(o,ink,smoothstep(.2,.13,nv)*.85);
+  float filo=1.;if(mt<1.5){vec3 k=body(p);filo=smoothstep(.22,.42,k.y)*(1.-step(.55,k.z)*step(k.y,.62));}   // sulle zampe il tratto sarebbe più sottile di un punto
+  o=mix(o,ink,smoothstep(.2,.13,nv)*.85*filo);
   gl_FragColor=vec4(min(o,1.),1.);}
+#endif
+</script>
+<script type="x-shader/x-fragment" id="liscio">
+precision highp float; uniform sampler2D im; uniform vec2 passo;
+float l(vec4 c){return dot(c.rgb,vec3(.3,.59,.11))+c.a*.6;}
+void main(){vec2 u=gl_FragCoord.xy*passo;vec4 c=texture2D(im,u);   // ammorbidisce le scalette lungo i contorni (FXAA)
+  float a=l(texture2D(im,u+vec2(-1.,-1.)*passo)),b=l(texture2D(im,u+vec2(1.,-1.)*passo)),d=l(texture2D(im,u+vec2(-1.,1.)*passo)),e=l(texture2D(im,u+vec2(1.,1.)*passo)),m=l(c);
+  float mi=min(m,min(min(a,b),min(d,e))),ma=max(m,max(max(a,b),max(d,e)));if(ma-mi<.06){gl_FragColor=c;return;}
+  vec2 v=vec2(-((a+b)-(d+e)),(a+d)-(b+e));v=clamp(v/(min(abs(v.x),abs(v.y))+max((a+b+d+e)*.03125,.0078)),-6.,6.)*passo;
+  vec4 A=.5*(texture2D(im,u-v*.1667)+texture2D(im,u+v*.1667)),B=A*.5+.25*(texture2D(im,u-v*.5)+texture2D(im,u+v*.5));float k=l(B);
+  gl_FragColor=(k<mi||k>ma)?A:B;}
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -565,7 +610,28 @@ function invito() {
 
 /* ---- passaggio fra ricerca e film ---- */
 const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function vai(el) { chiudiPannelli(); scrollTo({ top: el.offsetTop, behavior: calma ? "auto" : "smooth" }); }
+/* lo scorrimento lo fa l'app, in proporzione all'altezza della pagina: se la tastiera si chiude a metà strada si arriva lo stesso */
+let viaggio = null, dita = 0, yPrima = -1, fermoDa = 0;
+const RADICE = document.documentElement;
+function vai(el) {
+  chiudiPannelli();
+  const alt = $("inizio").offsetHeight || 1;
+  viaggio = { da: scrollY / alt, a: el === $("film") ? 1 : 0, t: performance.now() };
+  RADICE.style.scrollSnapType = "none";
+}
+function fermaViaggio() { viaggio = null; RADICE.style.scrollSnapType = ""; }
+function viaggia(ms, alt) {
+  const y = scrollY;
+  if (viaggio) {
+    const q = calma ? 1 : cl((ms - viaggio.t) / 520), e = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2;
+    scrollTo({ top: Math.round(alt * mix(viaggio.da, viaggio.a, e)), behavior: "instant" });
+    if (q >= 1 && ms - viaggio.t > 900) fermaViaggio();      // resta di guardia finché la tastiera ha finito di chiudersi
+  } else if (dita || y !== yPrima || y < 2 || y > alt - 2) fermoDa = ms;
+  else if (ms - fermoDa > 220 && !document.activeElement?.matches("#ui input")) vai(y > alt / 2 ? $("film") : $("inizio"));   // fermo fra le due pagine: ci pensa l'app
+  yPrima = scrollY;
+}
+for (const n of ["touchstart", "touchend", "touchcancel"]) addEventListener(n, e => { dita = e.touches.length; if (dita && viaggio) fermaViaggio(); }, { passive: true, capture: true });
+addEventListener("wheel", () => { if (viaggio) fermaViaggio(); }, { passive: true });
 function vaiAiFilm() { vai($("film")); $("esito").focus({ preventScroll: true }); }
 
 function disegna() {
@@ -586,6 +652,7 @@ function disegna() {
   $("sale").innerHTML = Object.entries(dati.cinema).map(([k, c]) => `<button class="scelta" data-sala="${k}" aria-pressed="${!spente.has(k)}">${esc(c.nome)}</button>`).join("");
   const da = $("da").value, a = $("a").value, conOrario = !!(da || a);
   $("togli").hidden = !conOrario;
+  scrivi($("finire-testo"), `il film deve finire entro le ${a || "--:--"} e non oltre`); $("finire").disabled = !a;
   const accesi = Object.keys(dati.cinema).filter(k => !spente.has(k)).length, tutti = accesi === Object.keys(dati.cinema).length;
   const [bOra, bPosti, bDove] = $("menu").children;
   bOra.textContent = !conOrario ? "Orario" : da && a ? `${da} – ${a}` : da ? `Dalle ${da}` : `Entro le ${a}`; bOra.classList.toggle("attivo", conOrario);
@@ -611,9 +678,9 @@ function disegna() {
   $("ignoti-riga").hidden = !gruppo;
   scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
-  scrivi($("invito-giu"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? "nessun film trovato" : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri per vederlo" : "film trovati: scorri per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
-    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"}, scorri per vedere quali!`
-    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film, scorri per vedere qual${liberi === 1 ? "e" : "i"}!`);
+  scrivi($("invito-giu"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? "nessun film trovato" : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
+    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
+    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film,\nscorri verso l'alto per vedere qual${liberi === 1 ? "e" : "i"}!`);
   scrivi($("data"), new Date(giorno + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }));
   if (mancano) chiediPosti(giorno);
   menuFiltri(); gemma();
@@ -692,54 +759,123 @@ async function apri(id) {
 const Q = s => document.querySelector(s), tel = $("tel"), pila = $("pila"), cane = $("cane"), foglio = $("foglio");
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, mod = (a, n) => ((a % n) + n) % n;
 const ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-/* ---- il sipario: pieghe vere, illuminate e ridotte a poche tinte piatte con il tratto a china ---- */
+/* ---- il sipario: velluto vero. Il colore sta sotto, qui si calcolano solo luci e ombre delle pieghe ---- */
 const onda = (x, s) => Math.sin(x * 1.7 + s) * .5 + Math.sin(x * 3.1 + s * 2.3) * .3 + Math.sin(x * 6.7 + s * 4.1) * .2;
-/* forma(v) dice dove finisce la stoffa (0-1); u va da 0 al bordo. Il colore sta sotto, qui si disegnano solo ombre, luci e contorni */
-function stoffa(el, w, h, pieghe, bordo, fondo, seme) {
+const GRANA = (() => { // rumore morbido 128x128 che si ripete: il pelo schiacciato del velluto
+  const n = 128, a = new Float32Array(n * n); let r = 7;
+  const caso = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (const [p, f] of [[8, .5], [16, .3], [64, .2]]) {
+    const b = Array.from({ length: p * p }, caso), l = n / p;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x = i / l, y = j / l, X = x | 0, Y = y | 0, u = x - X, v = y - Y, s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v), q = (c, d) => b[(d % p) * p + c % p];
+      a[j * n + i] += f * ((q(X, Y) * (1 - s) + q(X + 1, Y) * s) * (1 - t) + (q(X, Y + 1) * (1 - s) + q(X + 1, Y + 1) * s) * t);
+    }
+  }
+  return (x, y) => a[((y | 0) & 127) * 128 + ((x | 0) & 127)];
+})();
+const NODO = .6;   // a che altezza il cordone raccoglie il telo
+/* bordo(v): dove finisce il telo (0-1). fondo(s, q): dove finisce in basso la mantovana */
+function velluto(w, h, pieghe, bordo, fondo, seme) {
   const c = document.createElement("canvas"), m = document.createElement("canvas");
   c.width = m.width = w; c.height = m.height = h;
-  const x = c.getContext("2d"), y = m.getContext("2d"), D = x.createImageData(w, h), F = y.createImageData(w, h), d = D.data, f = F.data, un = w / (fondo ? 780 : 230);
-  // ogni piega ha la sua larghezza
-  const tagli = [0]; for (let i = 0; i < pieghe; i++) tagli.push(tagli[i] + 1 + .38 * onda(i * 2.3, seme));
+  const x = c.getContext("2d"), y = m.getContext("2d"), D = x.createImageData(w, h), F = y.createImageData(w, h), d = D.data, f = F.data, un = w / (fondo ? 394 : 140);
+  const tagli = [0]; for (let i = 0; i < pieghe; i++) tagli.push(tagli[i] + 1 + .42 * onda(i * 2.3, seme));
   const tot = tagli[pieghe];
   for (let j = 0; j < h; j++) {
-    const v = j / h, e = bordo ? bordo(v) * w : w, giu = 1 - v;
-    for (let i = 0; i < w; i++) {
-      const n = (j * w + i) * 4, u = i / e;
-      const s = (u + (fondo ? .0016 : .014) * onda(v * 5 + u * 3, seme)) * tot;
-      let k = 0; while (k < pieghe - 1 && s > tagli[k + 1]) k++;
-      const lar = tagli[k + 1] - tagli[k], q = Math.min(1, Math.max(0, (s - tagli[k]) / lar)), px = lar / tot * e;
-      const fine = fondo ? h * fondo(k + q, q) : h;
-      if (i > e || j > fine) continue;
-      f[n + 3] = 255;
-      const a = onda(k * 3.7 + v * 2.2, seme), b = onda(k * 5.1 + v * 3.4, seme + 2);
-      // la luce arriva di lato: cresta chiara, poi mezza tinta, ombra e ombra piena nella piega
-      let t = 0;
-      const o1 = .5 + .13 * a, o2 = .73 + .11 * b, l0 = .16 + .05 * b, l1 = l0 + .13 + .12 * a - .1 * v;
-      if (q > o2) t = 2; else if (q > o1) t = 1; else if (q > l0 && q < l1 && v > .02) t = -1;
-      if (q < .05 + .04 * a) t = Math.max(t, 1);
-      // nel passaggio fra luce e ombra, tratteggio da fumetto
-      if (t === 0 && onda(v * 6 + k * 1.9, seme + 8) > .25 && q > o1 - .2 && ((i * 1.1 + j) / un % 13) < 6 * (q - o1 + .2) / .2) t = 1;
-      const cima = fondo ? 0 : Math.max(0, 1 - v * 9), alto = cima > .55 + .2 * a;
-      if (alto) t = Math.min(2, t + 1);
-      // china: nelle pieghe si assottiglia e a tratti sparisce
-      const lontano = Math.min(q, 1 - q) * px, tratto = (1.5 + 1.7 * onda(k * 2.9 + v * 4.3, seme + 5)) * un;
-      const orlo = bordo ? e - i : 99, sotto = fondo ? fine - j : 99;
-      let A = t === 2 ? 158 : t === 1 ? 88 : 0, L = 0;
-      if (t === -1) { L = 255; A = 30; }
-      if ((k + (q > .5 ? 1 : 0)) % pieghe && lontano < tratto) { L = 0; A = 235; }
-      if (orlo < 3 * un || sotto < 3.4 * un) { L = 0; A = 255; }
-      else if (sotto < 10 * un && sotto > 8.4 * un) { L = 0; A = 150; }
-      d[n] = L || 10; d[n + 1] = L ? 236 : 4; d[n + 2] = L ? 214 : 9; d[n + 3] = A;
+    const v = j / h, e = bordo ? bordo(v) * w : w, stretta = bordo ? Math.exp(-(((v - NODO) / .07) ** 2)) : 0;
+    const w1 = .02 * onda(v * 3.1, seme), w2 = .016 * onda(v * 4.3, seme + 3), cima = bordo ? .3 + .7 * ss(.05, .2, v) : .62 + .38 * ss(0, .4, v);
+    let k = 0;
+    for (let i = 0; i < w && i <= e; i++) {
+      const u = i / e, s = Math.min(tot - .001, Math.max(0, (u + (fondo ? w1 * .1 : w1 * Math.sin(u * 9) + w2 * Math.sin(u * 5 + 1)) * u * (1 - u) * 4) * tot));
+      while (k < pieghe - 1 && s > tagli[k + 1]) k++;
+      while (k > 0 && s < tagli[k]) k--;
+      const q = (s - tagli[k]) / (tagli[k + 1] - tagli[k]), fine = fondo ? h * fondo(k + q, q) : h;
+      if (j > fine) continue;
+      const n = (j * w + i) * 4; f[n + 3] = 255;
+      // la piega è un cilindro schiacciato, con una seconda increspatura più sottile che va e viene
+      const fa = seme + k * 2.4, on = Math.sin(Math.PI * q), forza = .55 + .35 * Math.sin(fa * 1.7) + .3 * stretta;
+      let nx = -Math.cos(Math.PI * q) * (.86 + .1 * Math.sin(fa)) + .3 * forza * Math.sin(q * 12.5 + fa + v * 3.5) * on;
+      nx = Math.max(-.97, Math.min(.97, nx));
+      const nz = Math.sqrt(1 - nx * nx), cavo = Math.min(1, .12 + 1.25 * Math.pow(on, .62));
+      // il pelo: macchie allungate in verticale che prendono la luce in modo diverso
+      const g1 = GRANA(i / un * 1.5 + k * 31, j / un * .55), g2 = GRANA(i / un * 5, j / un * 2.2 + 40), pelo = (g1 - .5) * 1.25 + (g2 - .5) * .5;
+      const luce_ = Math.max(0, nx * .5 + nz * .78), orlo = Math.pow(1 - nz, 1.4);   // il velluto brilla dove la stoffa si gira
+      let L = cavo * (.2 + .82 * luce_ * (1 + .55 * pelo) + orlo * (nx > 0 ? .75 : .3) * (1 + 1.1 * pelo)) * cima;
+      if (bordo) {
+        L *= 1 - .4 * stretta * (1 - on * .6);                      // al cordone le pieghe si stringono e si scuriscono
+        const giro = v - NODO + .03 * (1 - u) ** 1.6; if (giro > 0) L *= 1 - .5 * ss(0, .012, giro) * Math.exp(-giro * 26);
+        L *= .72 + .28 * ss(1, .8, v);
+        const o = e - i; if (o < 5 * un) L *= .55 + .45 * o / (5 * un);
+      } else { const o = (fine - j) / un; if (o < 13) L *= .5 + .5 * Math.max(0, o - 7) / 6; }
+      if (L < 1) d[n + 3] = 255 * Math.min(.93, 1 - L);
+      else { d[n] = 255; d[n + 1] = 214; d[n + 2] = 196; d[n + 3] = Math.min(105, 150 * (L - 1)); }
+      if (!(L < 1)) continue;
+      d[n] = 7; d[n + 1] = 2; d[n + 2] = 5;
     }
   }
   x.putImageData(D, 0, 0); y.putImageData(F, 0, 0);
-  const forma = `url(${m.toDataURL()})`, tinta = document.createElement("div");
-  tinta.className = "tela"; tinta.style.webkitMaskImage = tinta.style.maskImage = forma;
-  el.replaceChildren(tinta, c);
+  if (bordo) cordone(x, w, h, bordo); else frangia(x, w, h, pieghe, tagli, tot, fondo, un);
+  return [c, `url(${m.toDataURL()})`];
 }
-document.querySelectorAll(".drappo").forEach((d, j) => stoffa(d, 330, 1600, 4, v => .8 - .3 * Math.sin(Math.min(1, v * 1.25) * Math.PI / 2) ** 1.6 + .1 * ss(.72, 1, v), null, 1.3 + j * 2.1));
-stoffa($("mant"), 1100, 226, 10, null, (s, q) => .83 + .1 * Math.sin(q * Math.PI) + .02 * onda(s, 3), 4.2);
+const ORO = ["#3f2810", "#6e4a1f", "#9c7034", "#c79a52", "#ecca86"];
+/* un fascio di fili dorati, ognuno con la sua luce */
+function fili(x, x0, y0, l0, x1, l1, lung, quanti, s, curva = 0) {
+  x.lineCap = "round";
+  for (let i = 0; i < quanti; i++) {
+    const z = (i * 7919 % quanti) / (quanti - 1), a = z * 2 - 1, r = onda(i * 1.9, 3), chiaro = 1 - Math.abs(a + .25) * .95 + r * .6;
+    x.strokeStyle = ORO[Math.max(0, Math.min(4, Math.round(1.6 + chiaro * 2.2)))]; x.lineWidth = s * (.8 + .4 * Math.abs(r));
+    x.beginPath(); x.moveTo(x0 + a * l0, y0 + curva * (1 - a * a));
+    x.quadraticCurveTo(x0 + a * l1 * 1.02, y0 + lung * .35, x1 + a * l1 + r * 1.5 * s, y0 + lung * (1 + r * .025) - a * a * lung * .03); x.stroke();
+  }
+}
+/* corda ritorta lungo una curva */
+function corda(x, p0, p1, p2, g) {
+  const L = Math.hypot(p2[0] - p0[0], p2[1] - p0[1]) * 1.06, n = Math.ceil(L / (g * .42));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, a = (1 - t) ** 2, b = 2 * t * (1 - t), c = t * t, X = a * p0[0] + b * p1[0] + c * p2[0], Y = a * p0[1] + b * p1[1] + c * p2[1];
+    const an = Math.atan2(2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]), 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]));
+    x.save(); x.translate(X, Y); x.rotate(an + .95);
+    const G = x.createLinearGradient(0, -g * .62, 0, g * .62); G.addColorStop(0, ORO[1]); G.addColorStop(.3, ORO[4]); G.addColorStop(.6, ORO[2]); G.addColorStop(1, ORO[0]);
+    x.fillStyle = G; x.beginPath(); x.ellipse(0, 0, g * .62, g * .27, 0, 0, 7); x.fill(); x.restore();
+  }
+}
+function cordone(x, w, h, bordo) {
+  const u = w / 140, e = bordo(NODO) * w, X = e - 11 * u, Y = NODO * h;
+  x.save(); x.shadowColor = "#000b"; x.shadowBlur = 5 * u; x.shadowOffsetY = 3 * u;
+  x.fillStyle = ORO[0]; x.beginPath(); x.moveTo(0, Y - 45 * u); x.quadraticCurveTo(X * .5, Y - 12 * u, X, Y + 1 * u); x.lineTo(e, Y - 3 * u); x.lineTo(X, Y + 4 * u); x.quadraticCurveTo(X * .5, Y - 5 * u, 0, Y - 38 * u); x.fill(); x.restore();
+  corda(x, [-4, Y - 44 * u], [X * .5, Y - 11 * u], [X, Y], 5.2 * u); corda(x, [-4, Y - 38.5 * u], [X * .5, Y - 5.5 * u], [X, Y + 4.5 * u], 5.2 * u);
+  corda(x, [X, Y + 2 * u], [X + 7 * u, Y + 1 * u], [e + 1 * u, Y - 5 * u], 5.2 * u);
+  // la nappa: due fili, la testa tornita, la fascia e la frangia
+  x.save(); x.shadowColor = "#000a"; x.shadowBlur = 7 * u; x.shadowOffsetX = -2 * u; x.shadowOffsetY = 4 * u;
+  x.fillStyle = ORO[1]; x.fillRect(X - 11 * u, Y + 47 * u, 22 * u, 40 * u); x.restore();
+  corda(x, [X - 2 * u, Y + 5 * u], [X - 7 * u, Y + 14 * u], [X - 1 * u, Y + 23 * u], 2.7 * u); corda(x, [X + 2 * u, Y + 5 * u], [X + 7 * u, Y + 14 * u], [X + 1 * u, Y + 23 * u], 2.7 * u);
+  fili(x, X, Y + 44 * u, 8 * u, X, 12 * u, 47 * u, 90, .8 * u, 3 * u);
+  const G = x.createLinearGradient(X - 9 * u, 0, X + 9 * u, 0); [[0, 1], [.32, 4], [.55, 3], [.85, 1], [1, 0]].forEach(([p, i]) => G.addColorStop(p, ORO[i]));
+  x.fillStyle = G; x.beginPath(); x.moveTo(X - 2.5 * u, Y + 20 * u); x.bezierCurveTo(X - 8 * u, Y + 25 * u, X - 7 * u, Y + 30 * u, X - 4 * u, Y + 33 * u); x.bezierCurveTo(X - 6 * u, Y + 36 * u, X - 8.500 * u, Y + 38 * u, X - 8.500 * u, Y + 44 * u);
+  x.lineTo(X + 8.5 * u, Y + 44 * u); x.bezierCurveTo(X + 8.5 * u, Y + 38 * u, X + 6 * u, Y + 36 * u, X + 4 * u, Y + 33 * u); x.bezierCurveTo(X + 7 * u, Y + 30 * u, X + 8 * u, Y + 25 * u, X + 2.5 * u, Y + 20 * u); x.fill();
+  corda(x, [X - 4.5 * u, Y + 33 * u], [X, Y + 34.5 * u], [X + 4.5 * u, Y + 33 * u], 2.6 * u); corda(x, [X - 9 * u, Y + 44 * u], [X, Y + 47.5 * u], [X + 9 * u, Y + 44 * u], 4 * u);
+  corda(x, [X - 4 * u, Y + .5 * u], [X, Y + 5 * u], [X + 5 * u, Y + 1.5 * u], 7 * u);   // il nodo
+}
+/* la passamaneria in fondo alla mantovana */
+function frangia(x, w, h, pieghe, tagli, tot, fondo, un) {
+  let k = 0;
+  for (let i = 0; i < w; i += un * .62) {
+    const s = i / w * tot; while (k < pieghe - 1 && s > tagli[k + 1]) k++;
+    const q = (s - tagli[k]) / (tagli[k + 1] - tagli[k]), Y = h * fondo(k + q, q), r = onda(i / un * .9, 2), chiaro = .25 + .75 * Math.sin(Math.PI * q) + r * .55;
+    x.strokeStyle = ORO[Math.max(0, Math.min(3, Math.round(chiaro * 2.6)))]; x.lineWidth = un * .75;
+    x.beginPath(); x.moveTo(i, Y - 6.5 * un); x.lineTo(i + r * un * .5, Y - .3 * un); x.stroke();
+    x.fillStyle = ORO[Math.max(0, Math.min(4, Math.round(chiaro * 2.7 + (Math.round(i / un / .62) % 3) * .7)))]; x.fillRect(i, Y - 8.6 * un, un * .7, 2.3 * un);
+  }
+}
+function appendi(el, [c, forma]) {
+  const tinta = document.createElement("div"), k = c.parentNode ? c.cloneNode() : c;
+  if (k !== c) k.getContext("2d").drawImage(c, 0, 0);
+  tinta.className = "tela"; tinta.style.webkitMaskImage = tinta.style.maskImage = forma;
+  el.replaceChildren(tinta, k);
+}
+{ const telo = velluto(360, 1640, 7, v => v < NODO ? .5 + .3 * (1 - v / NODO) ** 1.25 : .5 + .11 * ss(NODO, .96, v), null, 1.3);
+  document.querySelectorAll(".drappo").forEach(d => appendi(d, telo)); }
+appendi($("mant"), velluto(1100, 226, 10, null, (s, q) => .83 + .1 * Math.sin(q * Math.PI) + .02 * onda(s, 3), 4.2));
 const FRASI = ["che guardiamo oggi?", "buon cinema!", "finalmente si guarda un film!", "absolute cinema!", "si va in scena!"];
 let frase = -1, tornato = false, nato = 0;
 try { frase = +(localStorage.getItem("frase") ?? -1); } catch {}
@@ -750,18 +886,8 @@ function parla() { // una frase diversa ogni volta
   try { localStorage.setItem("frase", n); } catch {}
   $("f1").textContent = FRASI[n]; $("f1").classList.remove("lungo");
 }
-/* toccandolo dice agli studenti dove conviene; i prezzi sono quelli letti dai due cinema */
-function consiglio() {
-  const v = ["portoastra", "multiastra"].map(k => dati?.cinema[k]?.studenti).filter(s => s?.prezzo != null).map(s => `${euro(s.prezzo)}${s.quando ? ` (${s.quando.replace("–", "\u2060–\u2060")})` : ""}`);
-  return `al Porto Astra e al MultiAstra gli studenti pagano meno${v.length === 2 ? ": " + v.join(" e ") : ""}!`;
-}
-let detto = false;
-function toccato() { // sul palco alterna il consiglio e le frasi
-  detto = !detto;
-  if (!detto) return parla();
-  $("f1").textContent = consiglio(); $("f1").classList.add("lungo"); nato = performance.now();
-}
-function suggerisci() { zitto(); clearTimeout(attesa); $("f2").textContent = consiglio(); $("f2").classList.add("su", "lungo"); scelta = 1; attesa = setTimeout(zitto, 7000); }
+/* toccando il fumetto cambia frase, toccando Ciaki dice agli studenti dove conviene */
+function consiglio() { $("f1").textContent = "al Porto Astra e al Multiastra chi studia ha uno sconto!"; $("f1").classList.add("lungo"); nato = performance.now(); }
 
 /* ---- il film da scoprire: il primo della classifica che si può ancora vedere ---- */
 function gemma() {
@@ -870,22 +996,38 @@ function dominanti(im) {
 const colore = k => mazzo[k] && colori.get(mazzo[k].f.id) || BASE;
 
 /* ---- Ciaki: un modellino 3D disegnato dalla scheda grafica ---- */
-let g = null, U = {}, qualita = 1, lento = 0, agile = .8, fatica = 0, Pc = -1;
+let g = null, C = null, Pc = -1;
+/* i manti: cambia solo il pelo, collare e ciak restano gli stessi */
+const MANTI = {
+  classico: { nome: "Classico", mA: [.95, .5, .12], mC: [.95, .5, .12], mS: [1, .74, .42], modo: [0, 0, 0, 0] },
+  bianconero: { nome: "Bianco e nero", mA: [.2, .19, .23], mC: [.2, .19, .23], mS: [.62, .61, .64], modo: [0, 1, 0, 0] },
+  chiaro: { nome: "Chiaro", mA: [.98, .79, .5], mC: [.98, .79, .5], mS: [1, .93, .76], modo: [0, 0, 0, 0] },
+  tricolore: { nome: "Tricolore", mA: [.19, .16, .18], mC: [.85, .45, .16], mS: [.95, .58, .24], modo: [1, 0, 0, 0] },
+};
+let manto = "classico";
+try { const m = localStorage.getItem("manto"); if (Object.hasOwn(MANTI, m)) manto = m; } catch {}
 function preparaCane() {
-  g = cane.getContext("webgl", { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+  C = null; g = cane.getContext("webgl", { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
   if (!g) return;
-  const p = g.createProgram();
-  for (const [t, s] of [[g.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [g.FRAGMENT_SHADER, $("ciaki").textContent.trim()]]) {
-    const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h);
-  }
-  g.linkProgram(p);
-  if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error("Ciaki:", g.getProgramInfoLog(p)); g = null; return; }
-  g.useProgram(p);
+  const programma = testo => {
+    const p = g.createProgram(), posto = {};
+    for (const [t, s] of [[g.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [g.FRAGMENT_SHADER, testo]]) {
+      const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h);
+    }
+    g.bindAttribLocation(p, 0, "a"); g.linkProgram(p);
+    if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error("Ciaki:", p && g.getAttachedShaders(p).map(h => g.getShaderInfoLog(h)).join(" ")); return null; }
+    return { p, U: new Proxy(posto, { get: (o, n) => n in o ? o[n] : o[n] = g.getUniformLocation(p, n) }) };
+  };
+  const immagine = lin => {
+    const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t);
+    for (const [k, v] of [[g.TEXTURE_MIN_FILTER, lin], [g.TEXTURE_MAG_FILTER, lin], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v);
+    return t;
+  };
+  const sorgente = $("ciaki").textContent.trim(), bozza = programma("#define BOZZA\n" + sorgente), vero = programma(sorgente), liscio = programma($("liscio").textContent.trim());
+  if (!bozza || !vero || !liscio) { g = null; return; }
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
   g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
-  const a = g.getAttribLocation(p, "a"), posto = {};
-  g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
-  U = new Proxy(posto, { get: (o, n) => o[n] ??= g.getUniformLocation(p, n) });
+  g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   // la scritta sul ciak
   const c = document.createElement("canvas"), x = c.getContext("2d"), F = 'ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif';
   c.width = 1024; c.height = 600;
@@ -894,22 +1036,84 @@ function preparaCane() {
   x.strokeRect(40, 40, 944, 520); x.fillRect(40, 352, 944, 14);
   x.font = "900 250px " + F; x.fillText("Ciaki", 512, 205, 860);
   x.font = "800 122px " + F; x.fillText("woof productions", 512, 464, 880);
-  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.bindTexture(g.TEXTURE_2D, g.createTexture());
-  g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c);
-  for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v);
+  const scritta = immagine(g.LINEAR);
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
+  const tela = lin => ({ t: immagine(lin), f: g.createFramebuffer(), w: 0, h: 0 });
+  C = { bozza, vero, liscio, scritta, a: tela(g.NEAREST), b: tela(g.LINEAR) };
+}
+function misuraTela(o, w, h) {
+  if (o.w === w && o.h === h) return;
+  o.w = w; o.h = h; g.bindTexture(g.TEXTURE_2D, o.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+  g.bindFramebuffer(g.FRAMEBUFFER, o.f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, o.t, 0);
+}
+function disegnaCane(w, v) {
+  const h = Math.round(w * 832 / 780), cw = Math.ceil(w / 8), ch = Math.ceil(h / 8), { modo, mA, mC, mS } = MANTI[v.manto || manto];
+  if (cane.width !== w || cane.height !== h) { cane.width = w; cane.height = h; }
+  misuraTela(C.a, cw, ch); misuraTela(C.b, w, h);
+  const passata = (o, tela, l, a, metti) => {
+    g.bindFramebuffer(g.FRAMEBUFFER, tela); g.viewport(0, 0, l, a); g.useProgram(o.p);
+    for (const k in metti) { const q = metti[k]; if (Array.isArray(q)) g["uniform" + q.length + "f"](o.U[k], ...q); else if (typeof q === "number") g.uniform1f(o.U[k], q); }
+    g.drawArrays(g.TRIANGLES, 0, 3);
+  }, tutto = { ...v, res: [w, h], celle: [cw, ch], modo, mA, mC, mS };
+  g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, null); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, C.scritta);
+  passata(C.bozza, C.a.f, cw, ch, tutto);
+  g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, C.a.t); g.activeTexture(g.TEXTURE0);
+  g.useProgram(C.vero.p); g.uniform1i(C.vero.U.pr, 1); g.uniform1i(C.vero.U.tx, 0);
+  passata(C.vero, C.b.f, w, h, tutto);
+  g.bindTexture(g.TEXTURE_2D, C.b.t);
+  passata(C.liscio, null, w, h, { passo: [1 / w, 1 / h] });
 }
 preparaCane();
-cane.addEventListener("webglcontextlost", e => { e.preventDefault(); g = null; });
+cane.addEventListener("webglcontextlost", e => { e.preventDefault(); g = C = null; });
 cane.addEventListener("webglcontextrestored", preparaCane);
-const met = v => { for (const k in v) Array.isArray(v[k]) ? g["uniform" + v[k].length + "f"](U[k], ...v[k]) : g.uniform1f(U[k], v[k]); };
+/* quanto costa davvero un disegno su questo telefono (in millesimi, a 780 punti): decide la misura, che poi non cambia mentre Ciaki si muove */
+let costo = 7, misurato = 0;
+function misura(v) {
+  const uno = new Uint8Array(4), prove = [];
+  for (let i = 0; i < 4; i++) { const t = performance.now(); disegnaCane(780, v); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, uno); prove.push(performance.now() - t); }
+  costo = cl(Math.min(...prove.slice(1)), .5, 60);
+}
+
+/* ---- tenendo premuto Ciaki si sceglie il pelo ---- */
+function apriPelo() {
+  const p = $("pelo"), sala = P > .5;
+  chiudiPannelli(); zitto();
+  p.className = "pannello-pelo" + (sala ? " sala-pelo" : "");
+  p.style.bottom = sala ? "calc(var(--orecchie) + 6px)" : $("f1").style.bottom;
+  if (C) { const v = { ...posaFerma }, w = cane.width; for (const k in MANTI) { disegnaCane(312, { ...v, manto: k }); const x = p.querySelector(`[data-pelo="${k}"] canvas`).getContext("2d"); x.clearRect(0, 0, 120, 120); x.drawImage(cane, 83, 44, 146, 146, 0, 0, 120, 120); } ultimoCane = 0; }
+  segnaPelo(); p.hidden = false;
+}
+function segnaPelo() { for (const b of $("pelo").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.pelo === manto); }
+function vesti(k) { manto = k; try { localStorage.setItem("manto", k); } catch {} segnaPelo(); ultimoCane = 0; }
+const posaFerma = { T: 0, P: 0, yaw: 0, hy: 0, hp: .03, hr: 0, blink: 0, ear: 0, wag: 0, chair: 0, sq: 1, occ: 0, pop: 0, luce: [1.1, 1.02, .9], acc: [1, .7, .43], L: [-.45, .7, .55].map(v => v / Math.hypot(.45, .7, .55)) };
+$("pelo").innerHTML = Object.entries(MANTI).map(([k, m]) => `<button data-pelo="${k}"><canvas width="120" height="120" aria-hidden="true"></canvas>${m.nome}</button>`).join("");
+let premuto = 0, tenuto = false, dove = [0, 0];
+for (const b of [$("tocca"), $("tocca2")]) {
+  b.addEventListener("pointerdown", v => {
+    clearTimeout(premuto); tenuto = false; dove = [v.clientX, v.clientY];
+    if (!v.button) premuto = setTimeout(() => { tenuto = true; presa = null; apriPelo(); }, 450);
+  });
+  b.addEventListener("pointermove", v => { if (Math.hypot(v.clientX - dove[0], v.clientY - dove[1]) > 9) clearTimeout(premuto); });
+  for (const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, () => clearTimeout(premuto));
+  b.addEventListener("contextmenu", v => { v.preventDefault(); clearTimeout(premuto); if (!tenuto) { tenuto = v.pointerType === "touch"; presa = null; apriPelo(); } });   // tasto destro o tastiera
+}
+
+/* ---- in sala Ciaki gioca: l'occhiolino, poi i popcorn, poi li mette via ---- */
+let ammicca = -1e4, popcorn = 0, pop = 0, popv = 0, giochi = 0;
+function gioca() {
+  zitto();
+  if (popcorn) { popcorn = 0; return; }
+  if (giochi++ % 2) popcorn = 1; else ammicca = performance.now();
+}
 
 /* ---- un fotogramma ---- */
 const scritti = new Map();
 function metti(n, v) { if (scritti.get(n) !== v) { scritti.set(n, v); tel.style.setProperty(n, v); } }
 function attr(el, n, v) { v = String(v); const c = el.scritto ??= {}; if (c[n] !== v) el.setAttribute(n, c[n] = v); }
 const a4 = v => Math.round(v / 4) * 4;
-let occhi = [0, 0], guarda = [0, 0], girata = 0, scelta = 0, prima = 0, ultimoCane = 0, pVecchio = -1;
+let larga = 0, fermoCane = 0, occhi = [0, 0], guarda = [0, 0], girata = 0, scelta = 0, prima = 0, ultimoCane = 0, pVecchio = -1;
 const tinte = [...document.querySelectorAll(".tinta")], drappi = [...document.querySelectorAll(".drappo")];
+const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
 const S0 = H => cl((H - 440) / 430, .3, .9);
 function tinge(el, k, z, taglio) {
   const c = colore(k);
@@ -920,6 +1124,7 @@ function quadro(ms) {
   requestAnimationFrame(quadro);
   const t = ms / 1000, dt = Math.min(.05, t - prima || .016); prima = t;
   const alt = $("inizio").offsetHeight, W = tel.clientWidth, H = tel.clientHeight;
+  if ($("elenco").hidden && !aperto) viaggia(ms, alt);
   P = cl(scrollY / alt);
   if (!$("elenco").hidden || scrollY > alt * 1.95 || !W) return;   // non si vede: niente lavoro, niente batteria
   const v0 = pos;
@@ -950,12 +1155,12 @@ function quadro(ms) {
   $("palco").style.opacity = 1 - ss(.3, .7, P); $("palco").style.visibility = casa;
   $("ui").style.transform = `translateY(${-esce * 340}px)`; $("ui").style.visibility = casa;
   $("gemma").inert = $("tocca2").inert = P < .9 || aperto > 0; $("tocca2").style.visibility = P < .9 ? "hidden" : "visible"; metti("--poltrona", 324 * Math.min(.5, W / 780, H / 1640) + "px");
-  $("ui").inert = $("tocca").inert = $("giu").inert = $("novita").inert = P > .3; $("tocca").style.visibility = P > .3 ? "hidden" : "visible";
+  $("ui").inert = $("tocca").inert = $("f1").inert = $("giu").inert = $("novita").inert = P > .3; $("tocca").style.visibility = P > .3 ? "hidden" : "visible";
   $("novita").style.opacity = 1 - ss(0, .2, P); $("novita").style.visibility = P > .25 ? "hidden" : "visible";
   if (inSala) tornato = true; else if (P < .12 && tornato) { tornato = false; parla(); }
   drappi.forEach((d, j) => d.style.transform = `translateX(${(j ? 1 : -1) * ss(.2, .9, P) * 52}%) skewX(${calma ? 0 : (j ? 1 : -1) * .35 * Math.sin(t * .8 + j)}deg)`);
   const via = ss(0, .16, P), spunta = calma ? 1 : cl((ms - nato) / 260), molla = 1 + .12 * Math.sin(spunta * Math.PI);
-  $("f1").style.cssText = `bottom:${98 + sotto + 378 * S0(H - sotto) + 15}px;opacity:${1 - via};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
+  $("f1").style.cssText = `bottom:${64 + sotto + 378 * S0(H - sotto) + 15}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
   $("giu").style.opacity = 1 - ss(0, .2, P); $("giu").style.visibility = P > .25 ? "hidden" : "visible"; $("giu").lastElementChild.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;
   const su = Math.round(H * .17 + 6), s1 = Math.min(.5, W / 780, H / 1640), basso = 78 * s1, tit = H < 720 ? 70 : 80, alt2 = H - 8 - 481 * s1 + basso - tit - su, cw = W * .7;
   metti("--su", su + "px"); metti("--alt", alt2 + "px");
@@ -974,7 +1179,7 @@ function quadro(ms) {
   // Ciaki scivola da seduto verso la poltrona, girandosi: insegue lo scorrimento con un filo di ritardo, così non va a scatti
   Pc = calma || Pc < 0 || Math.abs(P - Pc) < .0008 ? P : mix(Pc, P, 1 - Math.exp(-dt * 13));
   const scivola = Pc !== P, m = ss(.06, .9, Pc), s0 = S0(H - sotto), piccolo = 1 - .42 * A, sc = mix(s0, s1, m) * piccolo, piega = calma ? 0 : -5 * Math.sin(Math.PI * m);   // si inclina appena all'indietro
-  const x0 = W / 2 - 260 * s0, y0 = H - sotto - 98 - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
+  const x0 = W / 2 - 260 * s0, y0 = H - sotto - 64 - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
   metti("--orecchie", 8 + 481 * s1 * piccolo - 18 * A - basso * (1 - A) + "px");
   cane.style.transform = `translate(${x + 260 * sc}px,${yy + 436 * sc}px) rotate(${piega}deg) scale(${sc}) translate(-260px,-436px)`;
   $("ombra").style.transform = `translate(${x + 260 * sc - 125}px,${yy + 436 * sc - 19}px) scale(${sc * 1.1})`; $("ombra").style.opacity = 1 - ss(.6, .85, Pc);
@@ -999,23 +1204,27 @@ function quadro(ms) {
     o.d.style.opacity = calma ? .3 : (.25 + .45 * Math.sin(t * 1.1 + o.f) ** 2) * (1 - A) * Math.sin(Math.PI * o.y);
   });
 
-  // il modellino costa: da fermo bastano 30 fotogrammi al secondo, e in poltrona meno punti
-  const corre = scivola || P !== pVecchio, sfogliando = presa || Math.abs(vel) > .01, mosso = corre || (A > 0 && A < 1); pVecchio = P;
-  if (!document.hidden && dt > .034) lento++; else lento = Math.max(0, lento - .5);
-  if (lento > 25 && qualita > .45) { qualita *= .75; lento = 0; }
-  // mentre scivola: meno punti e, se il telefono fatica, il modellino si ridisegna a fotogrammi alterni (la posizione no)
-  if (corre) { fatica = dt > .021 ? fatica + 1 : Math.max(0, fatica - .5); if (fatica > 6 && agile > .45) { agile *= .8; fatica = 0; } }
-  if (!g || ms - ultimoCane < (!mosso ? sfogliando ? 40 : 30 : corre && agile < .6 ? 25 : 0)) return;
+  // la posizione segue ogni fotogramma; il modellino si ridisegna quando serve, sempre alla stessa nitidezza
+  const corre = scivola || P !== pVecchio, sfogliando = presa || Math.abs(vel) > .01; pVecchio = P;
+  if (corre && !$("pelo").hidden) $("pelo").hidden = true;
+  if (corre) fermoCane = ms;
+  if (P < .4) popcorn = 0;
+  popv += ((popcorn - pop) * 170 - popv * 19) * dt; pop = cl(pop + popv * dt, 0, 1.08); if (!popcorn && pop < .01) pop = popv = 0;
+  const am = (ms - ammicca) / 1000, sguardo = am < 1.7 ? ss(0, .3, am) * (1 - ss(1.3, 1.7, am)) : 0, occ = am < 1.7 ? ss(.45, .56, am) * (1 - ss(1, 1.12, am)) : 0, mangia = pop > .5 ? Math.exp(-(((t * .55 % 1 - .64) / .07) ** 2)) : 0;
+  if (!C) return;
+  const quota = Math.min(devicePixelRatio || 1, 3), vuole = 520 * (m > .5 ? s1 : s0) * quota, tetto = 780 * Math.sqrt(13 / costo), giusta = Math.round(cl(Math.min(vuole, tetto), 560, 1240) / 20) * 20;
+  if (!larga || (ms - fermoCane > 150 && !sfogliando)) larga = giusta;
+  const spesa = costo * (larga / 780) ** 2;
+  if (ms - ultimoCane < (corre ? Math.max(0, spesa * 1.6 - 4) : Math.max(sfogliando ? 36 : 30, spesa * 2.6))) return;
   ultimoCane = ms;
-  const larga = Math.round(780 * qualita * (corre ? agile : sfogliando ? .6 : P >= 1 && devicePixelRatio < 3 ? .67 : P >= 1 ? .85 : 1));
-  if (cane.width !== larga) { cane.width = larga; cane.height = Math.round(larga * 832 / 780); }
   guarda = guarda.map((v, i) => mix(v, occhi[i], .1));
   const bat = t % 3.7, bl = bat < .07 ? bat / .07 : bat < .16 ? 1 - (bat - .07) / .09 : 0, or = t % 5.3 < .35 ? Math.sin((t % 5.3) / .35 * Math.PI * 3) * .14 : 0;
   const l = [mix(-.45, -.72, m), mix(.7, .62, m), mix(.55, .31, m)], n = Math.hypot(...l), acc = acceso.map(v => v / 255);
-  met({ res: [cane.width, cane.height], T: calma ? 0 : t, P: m, yaw: m * 1.02, hy: mix(guarda[0] * .42, -.06 + girata * .5 + A * .16, m), hp: mix(-guarda[1] * .22 + .03, .3 + (calma ? 0 : .02) * Math.sin(t * 1.3), m),
-    hr: mix(guarda[0] * .05 + (calma ? 0 : .035) * Math.sin(t * .9), girata * -.25 + scelta * .16, m), blink: calma ? 0 : bl, ear: calma ? 0 : or + girata * .2, wag: calma ? 0 : Math.sin(t * (scelta ? 16 : 8)),
-    chair: ss(.62, .93, Pc), sq: 1, luce: [0, 1, 2].map(i => mix([1.1, 1.02, .9][i], .82 + acc[i] * .3, m)), acc, L: l.map(v => v / n) });
-  g.viewport(0, 0, cane.width, cane.height); g.drawArrays(g.TRIANGLES, 0, 3);
+  const posa = { T: calma ? 0 : t, P: m, yaw: m * 1.02, hy: mix(mix(guarda[0] * .42, -.06 + girata * .5 + A * .16, m), VERSO, sguardo), hp: mix(mix(-guarda[1] * .22 + .03, .3 + (calma ? 0 : .02) * Math.sin(t * 1.3), m), .02, Math.max(sguardo, pop * .55)) - mangia * .1,
+    hr: mix(guarda[0] * .05 + (calma ? 0 : .035) * Math.sin(t * .9), girata * -.25 + scelta * .16, m) + occ * .12, blink: calma || sguardo > .1 ? 0 : bl, ear: calma ? 0 : or + girata * .2, wag: calma ? 0 : Math.sin(t * (scelta || popcorn || sguardo ? 16 : 8)),
+    chair: ss(.62, .93, Pc), sq: 1, occ, pop, luce: [0, 1, 2].map(i => mix([1.1, 1.02, .9][i], .82 + acc[i] * .3, m)), acc, L: l.map(v => v / n) };
+  if (!misurato && ms > 2500 && !corre && !sfogliando) { misurato = 1; misura(posa); larga = 0; }
+  disegnaCane(larga || giusta, posa);
 }
 
 /* ---- la scheda del film, solo su richiesta ---- */
@@ -1073,7 +1282,7 @@ function apriFilm(id) {
   if (k < 0) return;
   mostraElenco(false);
   pos = meta = k; vel = 0; attuale = k; testo(k);
-  scrollTo(0, $("film").offsetTop);
+  fermaViaggio(); scrollTo(0, $("film").offsetTop);
   apriFoglio();
 }
 function mostraElenco(si) {
@@ -1084,7 +1293,7 @@ function mostraElenco(si) {
 
 /* ---- Ciaki risponde quando scegli un orario ---- */
 let attesa;
-function zitto() { $("f2").classList.remove("su", "lungo"); scelta = 0; document.querySelectorAll(".ora.si").forEach(x => x.classList.remove("si")); }
+function zitto() { $("f2").classList.remove("su"); scelta = 0; document.querySelectorAll(".ora.si").forEach(x => x.classList.remove("si")); }
 function ciSto(s) {
   zitto(); clearTimeout(attesa);
   document.querySelectorAll(`.ora[data-id="${CSS.escape(s.id)}"]`).forEach(x => x.classList.add("si"));
@@ -1134,7 +1343,7 @@ for (const el of [pila, $("gemma"), $("tocca2")]) {
   el.addEventListener("pointermove", v => { if (presa && v.pointerId === presa.id) muovi(v); });
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, lascia);
 }
-addEventListener("click", v => { if (trascinato && v.timeStamp - trascinato < 350) { v.stopPropagation(); v.preventDefault(); } trascinato = 0; }, true);   // trascinando un orario non lo si apre
+addEventListener("click", v => { if (tenuto) { tenuto = false; if (v.target.closest("#tocca, #tocca2")) { v.stopPropagation(); v.preventDefault(); } } if (trascinato && v.timeStamp - trascinato < 350) { v.stopPropagation(); v.preventDefault(); } trascinato = 0; }, true);   // trascinando un orario non lo si apre
 tel.addEventListener("dragstart", v => v.preventDefault());
 const inSala = () => P > .6 && !aperto && $("elenco").hidden && !$("scheda").open;
 let ultima = 0;
@@ -1155,7 +1364,7 @@ addEventListener("resize", () => { if (innerWidth !== largo) { largo = innerWidt
 function chiudiPannelli() {
   document.querySelectorAll(".pannello").forEach(p => p.hidden = true);
   document.querySelectorAll("[data-pannello]").forEach(b => b.setAttribute("aria-expanded", false));
-  $("ui").classList.remove("sopra"); mostraFiltri(false);
+  $("ui").classList.remove("sopra"); $("pelo").hidden = true; mostraFiltri(false);
 }
 function apriPannello(b) {
   const p = $(b.dataset.pannello), si = p.hidden;
@@ -1164,7 +1373,7 @@ function apriPannello(b) {
   p.hidden = false; p.style.top = $("menu").offsetTop + $("menu").offsetHeight + 4 + "px";
   b.setAttribute("aria-expanded", true); $("ui").classList.add("sopra");
 }
-const pannelloAperto = () => !!document.querySelector(".pannello:not([hidden])") || !$("filtri").hidden;
+const pannelloAperto = () => !$("pelo").hidden || !!document.querySelector(".pannello:not([hidden])") || !$("filtri").hidden;
 
 /* ---- tasto Indietro di Android: chiude quello che è aperto, poi torna alla ricerca ---- */
 function indietro() {
@@ -1201,13 +1410,15 @@ async function carica() {
 
 document.addEventListener("click", async e => {
   const b = e.target.closest("button");
-  if (pannelloAperto() && !e.target.closest(".pannello, .filtra, [data-pannello]")) chiudiPannelli();
+  if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, [data-pannello]")) chiudiPannelli();
   if (!b) { if (aperto && e.target.closest("#sala, .drappo")) chiudiFoglio(); return; }
   if (b.dataset.pannello) return apriPannello(b);
   if ("fatto" in b.dataset) return chiudiPannelli();
-  if (b.id === "giu") return vaiAiFilm();
-  if (b.id === "tocca") return toccato();
-  if (b.id === "tocca2") return suggerisci();
+  if (b.id === "giu" || b.id === "invito-giu") return vaiAiFilm();
+  if (b.id === "tocca") return consiglio();
+  if (b.id === "f1") return parla();
+  if (b.dataset.pelo) return vesti(b.dataset.pelo);
+  if (b.id === "tocca2") return gioca();
   if (b.dataset.gemma) return apriGemma(b.dataset.gemma, b.dataset.quando);
   if (b.id === "data") return vai($("inizio"));
   if (b.id === "apri-elenco") return mostraElenco(true);
