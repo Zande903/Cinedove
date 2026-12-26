@@ -607,7 +607,7 @@ function righeScheda(x) {
 function schedaFilm(x) { // riga dell'elenco completo
   const f = x.f, img = indirizzo(f.locandina);
   return `<article class="film"><div class="capo"><button class="copertina" data-film="${esc(f.id)}" aria-label="Descrizione di ${esc(bello(f.titolo))}" tabindex="-1">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="vuota"></div>`}</button>
-    <div><h2><button data-film="${esc(f.id)}">${esc(bello(f.titolo))}</button></h2><p class="meta">${esc([durata(f), f.regia].filter(Boolean).join(" · "))}</p></div></div>${saleComplete(x)}</article>`;
+    <div><h2><button data-film="${esc(f.id)}">${esc(bello(f.titolo))}</button></h2><p class="meta">${esc([durata(f), f.regia && "di " + f.regia].filter(Boolean).join(" · "))}</p></div></div>${saleComplete(x)}</article>`;
 }
 
 /* ---- app per telefono: c'è una versione più nuova ---- */
@@ -975,7 +975,7 @@ function testo(k) {
   if (!x) return;
   const t = bello(x.f.titolo);
   scrivi(h, t); h.classList.toggle("lungo", t.length > 26);
-  scrivi(Q("#info p"), nomiGeneri(x.f).slice(0, 3).join(", ") || x.f.regia || "");
+  scrivi(Q("#info p"), nomiGeneri(x.f).slice(0, 3).join(", ") || (x.f.regia ? "di " + x.f.regia : ""));
   $("punti").innerHTML = N > 9 ? `${k + 1} di ${N}` : N > 1 ? mazzo.map((_, i) => `<i${i === k ? ' class="si"' : ""}></i>`).join("") : "";
   sch.forEach((s, i) => s.inert = i !== k);
   for (let d = -2; d <= 2; d++) locandina(indice(k + d));

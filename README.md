@@ -1,4 +1,4 @@
-# Cinedove 1.5.1 released
+# Cinedove 1.5.2 released
 
 Una pagina sola per sapere che film ci sono a Padova, dove, quando e con quanti posti.
 
@@ -42,7 +42,7 @@ All'apertura le app Android e iPhone controllano l'ultima *Release* di questo re
 
 1. aumenta il numero di versione: `versionCode` e `versionName` in `android/app/build.gradle.kts`, `CURRENT_PROJECT_VERSION` e `MARKETING_VERSION` in Xcode;
 2. compila l'APK con la stessa `firma.keystore` e l'IPA con `ios/crea-ipa.sh`;
-3. crea una Release con un tag uguale alla versione (per esempio `v1.5.1`) e allega **entrambi** i file. Ogni app cerca il suo: senza APK non avvisa Android, senza IPA non avvisa iPhone. Le *pre-release* non contano.
+3. crea una Release con un tag uguale alla versione (per esempio `v1.5.2`) e allega **entrambi** i file. Ogni app cerca il suo: senza APK non avvisa Android, senza IPA non avvisa iPhone. Le *pre-release* non contano.
 
 ## Come funziona
 
