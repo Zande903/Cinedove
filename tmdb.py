@@ -76,8 +76,10 @@ def _cerca(titoli, regie):
     """La scheda TMDB del film, o {} se non si è sicuri: meglio nessuna locandina che quella di un altro film."""
     cognomi, interi = _cognomi(regie), {" ".join(_parole(t)) for t in titoli}
     esatti, provati = {}, set()
-    for t in _ricerche(titoli):
-        trovati = _chiedi("/search/movie", query=t, language="it-IT", include_adult="false").get("results") or []
+    anno = time.localtime().tm_year
+    # Se nessuno torna si riprova solo tra i film di quest'anno: un titolo comune ne nasconde tanti.
+    for t, solo in [(t, {}) for t in _ricerche(titoli)] + [(t, {"year": anno}) for t in _ricerche(titoli)[:1] if cognomi]:
+        trovati = _chiedi("/search/movie", query=t, language="it-IT", include_adult="false", **solo).get("results") or []
         def uguale(r):
             return bool({" ".join(_parole(r.get("title"))), " ".join(_parole(r.get("original_title")))} & interi)
         for r in sorted(trovati[:8], key=lambda r: not uguale(r))[:5]:
@@ -90,8 +92,12 @@ def _cerca(titoli, regie):
                            for p in _parole(c.get("name")) + _parole(c.get("original_name"))}
                 if cognomi & registi:
                     return _scheda(d)
+    # Un titolo lungo e identico basta, anche se il nome del regista è scritto in un altro alfabeto o male.
+    lunghi = [i for i, r in esatti.items() if len(_parole(r.get("title"))) > 4]
+    if len(esatti) == len(lunghi) == 1:
+        return _scheda(_dettagli(lunghi[0]))
     # Nessun regista dichiarato dai cinema: vale solo un titolo identico, recente e senza omonimi.
-    recenti = [r for r in esatti.values() if (r.get("release_date") or "")[:4] >= str(time.localtime().tm_year - 1)]
+    recenti = [r for r in esatti.values() if (r.get("release_date") or "")[:4] >= str(anno - 1)]
     return _scheda(_dettagli(recenti[0]["id"])) if not cognomi and len(recenti) == 1 else {}
 
 
@@ -120,9 +126,9 @@ def scheda(chiavi):
 
 def leggi(film):
     """film: (titoli normalizzati, titoli, registi) per ognuno. Restituisce quante schede ha letto."""
-    if not chiave() or not _al_lavoro.acquire(blocking=False):
+    if not chiave():
         return 0
-    try:
+    with _al_lavoro:      # un giro alla volta: chi arriva dopo trova già pronte le schede del giro prima
         adesso = time.time()
         for k in [k for k, v in cinema.DETTAGLI.items() if k.startswith(("tmdb", "img:")) and adesso - v[0] > 60 * 86400]:
             cinema.DETTAGLI.pop(k, None)      # film non più in programma
@@ -145,5 +151,3 @@ def leggi(film):
                     print("TMDB:", type(e).__name__, flush=True)
                 return 0
         return sum(cinema._in_parallelo(uno, [f for f in film if f[0]], 4))
-    finally:
-        _al_lavoro.release()

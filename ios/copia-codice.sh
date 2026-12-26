@@ -9,7 +9,7 @@ D="$CODESIGNING_FOLDER_PATH"
 rm -rf "$D/app" "$D/zone"
 mkdir -p "$D/app" "$D/zone/Europe"
 cp "$PROJECT_DIR"/../*.py "$PROJECT_DIR/../index.html" "$PROJECT_DIR"/python/*.py "$D/app/"
-for f in chiave-tmdb.txt tmdb.svg; do [ ! -f "$PROJECT_DIR/../$f" ] || cp "$PROJECT_DIR/../$f" "$D/app/"; done
+for f in chiave-tmdb.txt tmdb.svg; do [ ! -f "$PROJECT_DIR/../$f" ] || install -m 644 "$PROJECT_DIR/../$f" "$D/app/"; done   # 644: su iPhone il file deve poterlo leggere l'app
 cp /etc/ssl/cert.pem "$D/cert.pem"
 cp /usr/share/zoneinfo/Europe/Rome "$D/zone/Europe/Rome"
 install_stdlib Python.xcframework

@@ -75,6 +75,7 @@ def _leggi_cinema(nome):
     # Gli orari si vedono subito; i posti arrivano man mano.
     with blocco:
         stato["cinema"][nome] = {"letto": int(adesso), "errore": False, "spettacoli": nuovi}
+    threading.Thread(target=_leggi_tmdb, daemon=True).start()      # senza aspettare i cinema più lenti
 
 
 # Pausa in secondi tra una lettura dei posti e l'altra: 18tickets ferma chi va più veloce.
