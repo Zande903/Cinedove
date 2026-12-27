@@ -117,6 +117,8 @@ def main():
     for f in ("ponte.js", "casa.js", "sw.js", "manifest.webmanifest", "icona-180.png", "icona-512.png"):
         shutil.copy(os.path.join(WEB, f), sito)
     shutil.copy(app.LOGO_TMDB, sito)
+    if os.path.isdir(os.path.join(QUI, "scena")):   # le immagini del teatro
+        shutil.copytree(os.path.join(QUI, "scena"), os.path.join(sito, "scena"), dirs_exist_ok=True)
     with open(os.path.join(sito, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     testo = json.dumps(p, ensure_ascii=False, separators=(",", ":"))
