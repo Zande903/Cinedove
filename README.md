@@ -1,4 +1,4 @@
-# Cinedove 1.5.2 released
+# Cinedove 1.6.0 released
 
 Una pagina sola per sapere che film ci sono a Padova, dove, quando e con quanti posti.
 
@@ -6,7 +6,7 @@ Cerchi un film per nome, oppure dici quando sei libero e in quanti siete: l'app 
 
 Ti accoglie Ciaki, un corgi sul palco. Scorrendo si va in sala: lui si siede in poltrona e le locandine si sfogliano di lato, con i colori della sala che seguono il film. Toccando una scheda si vedono tutti gli orari, la trama e il trailer. Chi va di fretta trova la lista completa sotto **Elenco**.
 
-Toccando il fumetto Ciaki cambia frase, tenendo premuto Ciaki si sceglie il colore del pelo, e toccandolo in sala fa l'occhiolino o tira fuori i popcorn.
+Toccando il fumetto Ciaki cambia frase, tenendo premuto Ciaki si scelgono lo stile (Comic, Velluto, Cartapesta, Avventura) e il colore del pelo, e toccandolo in sala fa l'occhiolino o tira fuori i popcorn.
 
 ## Come si avvia (Mac)
 
@@ -42,7 +42,7 @@ All'apertura le app Android e iPhone controllano l'ultima *Release* di questo re
 
 1. aumenta il numero di versione: `versionCode` e `versionName` in `android/app/build.gradle.kts`, `CURRENT_PROJECT_VERSION` e `MARKETING_VERSION` in Xcode;
 2. compila l'APK con la stessa `firma.keystore` e l'IPA con `ios/crea-ipa.sh`;
-3. crea una Release con un tag uguale alla versione (per esempio `v1.5.2`) e allega **entrambi** i file. Ogni app cerca il suo: senza APK non avvisa Android, senza IPA non avvisa iPhone. Le *pre-release* non contano.
+3. crea una Release con un tag uguale alla versione (per esempio `v1.6.0`) e allega **entrambi** i file. Ogni app cerca il suo: senza APK non avvisa Android, senza IPA non avvisa iPhone. Le *pre-release* non contano.
 
 ## Come funziona
 
@@ -78,6 +78,8 @@ Per spostare un film di gruppo si modificano gli elenchi `MANUALI` (tipo e gener
 `cinema.py` legge i siti, `app.py` è il server, `motore.py` lo avvia sui telefoni, `versioni.py` cerca gli aggiornamenti, `index.html` è la pagina, `dati/` contiene l'ultima lettura.
 
 **Ciaki e la sala** (`index.html`): il corgi è un modello 3D originale, descritto da formule nello script `ciaki` e disegnato dalla scheda grafica (WebGL); l'app misura quanto costa disegnarlo su quel dispositivo e sceglie una nitidezza che poi resta fissa; se il dispositivo fatica, Ciaki si ridisegna meno spesso. I colori della sala si ricavano dalla locandina, che passa da `/api/locandina` che accetta solo immagini di TMDB: il browser non lascia leggere i colori delle immagini di altri siti. Con *Riduci movimento* attivo le animazioni si fermano.
+
+**Il teatro** (`scena/`): sipario, palco e insegna sono immagini pronte, disegnate con `strumenti/scena`. La sala prende il colore del film fondendo due immagini sulla scheda grafica.
 
 Le prove automatiche stanno in `prove/`: ogni file si lancia con `python3 prove/nome.py .` e scrive una riga `OK` o `NO` per ogni caso.
 
