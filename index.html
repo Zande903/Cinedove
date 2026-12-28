@@ -716,16 +716,21 @@ function menuFiltri() {
   const n = nFiltri();
   for (const id of ["apri-filtri", "filtra-casa"]) { scrivi($(id), n ? `Filtra per${id === "filtra-casa" ? "" : "…"} (${n})` : "Filtra per…"); $(id).classList.toggle("attivo", !!n); }
 }
+function appendi() {   // i menu della prima pagina stanno sotto i loro tasti, anche quando la tastiera si chiude e i tasti si spostano
+  const sotto = e => e.offsetTop + e.offsetHeight, p = Q(".pannello:not([hidden])"), f = $("filtri");
+  if (p) p.style.top = sotto($("menu")) + 4 + "px";
+  if (!f.hidden && filtriInCasa()) { const y = sotto(Q(".barra")) + 6; f.style.top = y + "px"; f.style.maxHeight = `calc(100cqh - ${$("ui").offsetTop + y + 24}px)`; }
+}
+new ResizeObserver(appendi).observe($("ui"));
 const filtriInCasa = () => $("filtri").parentNode === $("ui");
 function mostraFiltri(si, casa) {   // lo stesso menu serve ai due tasti: si sposta sotto quello toccato
   const f = $("filtri");
   if (si) {
-    const sotto = Q(".barra").offsetTop + Q(".barra").offsetHeight + 6;
     if (casa !== filtriInCasa()) (casa ? $("ui") : Q(".filtra")).append(f);
-    f.style.top = casa ? sotto + "px" : ""; f.style.maxHeight = casa ? `calc(100cqh - ${$("ui").offsetTop + sotto + 24}px)` : "";
+    f.style.top = f.style.maxHeight = "";
     if (casa) $("ui").classList.add("sopra");
   }
-  f.hidden = !si;
+  f.hidden = !si; appendi();
   for (const id of ["apri-filtri", "filtra-casa"]) $(id).setAttribute("aria-expanded", !!si && (id === "filtra-casa") === casa);
 }
 async function chiediPosti(g) { // i posti dei giorni lontani si leggono solo quando servono
@@ -1537,7 +1542,7 @@ function apriPannello(b) {
   const p = $(b.dataset.pannello), si = p.hidden;
   chiudiPannelli();
   if (!si) return;
-  p.hidden = false; p.style.top = $("menu").offsetTop + $("menu").offsetHeight + 4 + "px";
+  p.hidden = false; appendi();
   b.setAttribute("aria-expanded", true); $("ui").classList.add("sopra");
 }
 const pannelloAperto = () => !$("pelo").hidden || !!document.querySelector(".pannello:not([hidden])") || !$("filtri").hidden;
