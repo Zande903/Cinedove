@@ -95,7 +95,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #pellicola::before { background: linear-gradient(#0a040a00, #0a040a80 45px, #0a040a59 95px, #0a040a26 130px); }
 #pellicola::after { background: linear-gradient(90deg, #0a040ab8, #0a040a00 32%, #0a040a00 68%, #0a040ab8); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
-#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--sotto, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
+#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
 #invito-giu svg { display: block; margin: 5px auto 0; }
@@ -1439,7 +1439,8 @@ function quadro(ms) {
   metti("--sotto", sotto + "px");
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
-  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)); piede = pel.h ? pel.h + 31 : 48; metti("--piede", piede + sotto + "px");
+  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)); piede = pel.h ? pel.h + 31 + Math.max(0, 6 - sotto) : 48;   // le freccette non toccano la pellicola neanche nel punto più alto
+  metti("--piede", piede + sotto + "px");
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
 
