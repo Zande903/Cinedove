@@ -31,7 +31,7 @@ body { color: #fff; }
 #buio { position: absolute; inset: 0; z-index: 3; background: #08060a; opacity: 0; }
 .polvere { position: absolute; z-index: 2; border-radius: 50%; background: #ffe2a0; pointer-events: none; }
 #cane { position: absolute; z-index: 10; left: 0; top: 0; width: 520px; height: 554.67px; transform-origin: 0 0; pointer-events: none; }
-#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: calc(46px + var(--sotto, 0px)); width: 190px; height: 36cqh; border-radius: 80px; }
+#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: var(--piede, 48px); width: 190px; height: 36cqh; border-radius: 80px; }
 
 /* ---- pagina iniziale ---- */
 #ui { position: absolute; z-index: 7; left: 20px; right: 20px; top: max(6px, env(safe-area-inset-top)); }
@@ -80,7 +80,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #novita a { background: var(--rosso); color: #fff; font-weight: 900; text-decoration: none; border-radius: 13px; padding: 10px 18px; }
 .fumetto { position: absolute; z-index: 6; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 24px; padding: 10px 19px 11px; font-weight: 900; font-size: 21px; line-height: 1.12; width: max-content; max-width: 250px; text-align: center; text-wrap: balance; pointer-events: none; }
 .fumetto::after { content: ""; position: absolute; left: var(--coda, 58%); bottom: -19px; width: 23px; height: 20px; background: #fff; border: solid var(--ink); border-width: 0 4px 4px 0; clip-path: polygon(0 0, 100% 0, 100% 100%); transform: skewX(8deg); }
-#f1 { left: 50%; transform-origin: 60% 120%; pointer-events: auto; font-family: inherit; }
+#f1 { left: 50%; transform-origin: 50% 120%; pointer-events: auto; font-family: inherit; }
 #f2 { z-index: 12; right: calc(29cqw - var(--a, 0) * 3cqw); bottom: max(var(--orecchie) - 28px - var(--a, 0) * 22px, (var(--gemma, 0px) + max(14px, env(safe-area-inset-bottom)) + 10px) * (1 - var(--a, 0))); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; }
 #f2.lungo { white-space: normal; max-width: 62cqw; font-size: 14.5px; line-height: 1.2; }
 @media (max-width: 380px), (max-height: 760px) {   /* schermi piccoli: più stretto, e finché parla tace il genere, così il titolo resta scoperto */
@@ -89,6 +89,14 @@ h1 span { position: absolute; clip-path: inset(50%); }
 }
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
+/* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
+#pellicola { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(var(--piede, 48px) - 2px); overflow: visible; touch-action: pan-y; }
+#pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
+#pellicola::before { background: linear-gradient(#0a040a00, #0a040a80 45px, #0a040a59 95px, #0a040a26 130px); }
+#pellicola::after { background: linear-gradient(90deg, #0a040ab8, #0a040a00 32%, #0a040a00 68%, #0a040ab8); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
+#pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
+#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--sotto, 0px) + 5px); display: flex; justify-content: center; gap: 46px; }
+#pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
 #invito-giu svg { display: block; margin: 5px auto 0; }
 #invito-giu:active { opacity: .6; }
@@ -250,7 +258,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #info h2 { font-weight: 800; letter-spacing: -.01em; }
 #gemma { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#67181fe0, #3a0d13e6); color: var(--panna); border-radius: 24px; padding: 12px 10px 12px 11px; gap: 9px; box-shadow: 0 0 0 .75px #d9aa6766, 0 8px 22px #0000006b; }
 #gemma img { border-radius: 15px; } #gemma > span { font-size: 11.2px; letter-spacing: -.01em; } #gemma small { color: #d9aa67; } #gemma b { font-weight: 800; }
-.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
+.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1::after { left: calc(50% - 13px); width: 26px; height: 21px; bottom: -19px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
 #pelo { background: #14090bf0; color: var(--panna); border: 0; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 1px #d9aa6766, 0 16px 40px #000b; }
 #pelo p { grid-column: 1/-1; font: 700 12px/1 system-ui, sans-serif; color: #d9aa67; padding: 3px 5px 0; }
 #pelo button { border: 1.5px solid #0000; border-radius: 16px; } #pelo button[aria-pressed=true] { border-color: #d9aa67; background: #d9aa6726; }
@@ -321,6 +329,7 @@ dialog .compra { margin-top: 24px; }
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
  <canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
+ <button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="22" height="15" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg><svg width="22" height="15" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg></span></button>
  <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
  <button id="gemma" hidden></button>
  <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli lo stile e il pelo di Ciaki" hidden></div>
@@ -1348,7 +1357,60 @@ const a4 = v => Math.round(v / 4) * 4;
 let larga = 0, intera = 0, fermoCane = 0, occhi = [0, 0], guarda = [0, 0], girata = 0, scelta = 0, prima = 0, ultimoCane = 0, pVecchio = -1;
 const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
 let finoA = 0, insegnaA = 128, tastiA = 80, guardato = -1e4;   // dove finisce la frase, dove stanno insegna e tasti
-const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - 48 - 90 - finoA) / 378 : 1), .22, .9);
+let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di Ciaki: sotto passa la pellicola
+// il fumetto su due righe arriva a pochi punti dalla freccia, quando questa è in basso
+const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 80 : 74) - finoA) / 378 : 1), .22, .9);
+
+/* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
+const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, chi: "", v: 0, carica: 0 };
+function provino(f) {   // la locandina in piccolo; se ne carica una alla volta
+  const c = provini.get(f.id); if (c) return c.pronto ? c : null;
+  if (pel.carica || !indirizzo(f.locandina)) return null;
+  const n = document.createElement("canvas"), im = new Image(); n.width = 168; n.height = 196; provini.set(f.id, n); pel.carica = 1;
+  const fine = () => { pel.carica = 0; pel.v++; };
+  im.referrerPolicy = "no-referrer";
+  im.onload = () => { const k = Math.max(n.width / im.naturalWidth, n.height / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; n.getContext("2d").drawImage(im, (n.width - w) / 2, (n.height - h) * .35, w, h); n.pronto = true; fine(); };
+  im.onerror = () => { if (im.src.includes("/api/")) im.src = f.locandina; else fine(); };
+  im.src = "/api/locandina?film=" + encodeURIComponent(f.id);
+  return null;
+}
+function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la locandina
+  const { h, passo, R } = pel, q = Math.min(devicePixelRatio || 1, 3), w = passo + 8, x = c.getContext("2d"), b = h * .135, a = passo / (2 * (R - h / 2)), sul = (an, r) => [w / 2 + r * Math.sin(an), R - r * Math.cos(an)];
+  c.width = Math.ceil(w * q); c.height = Math.ceil((h + 4) * q); c.style.width = w + "px"; c.style.height = h + 4 + "px"; c.style.marginLeft = -w / 2 + "px"; c.style.transformOrigin = `50% ${R}px`;
+  x.scale(q, q);
+  const m = a + .35 / R; x.beginPath(); x.arc(w / 2, R, R, -Math.PI / 2 - m, -Math.PI / 2 + m); x.arc(w / 2, R, R - h, -Math.PI / 2 + m, -Math.PI / 2 - m, true); x.closePath(); x.fillStyle = "#0d0809"; x.fill();
+  const lw = passo - 5, lh = h - 2 * b, lx = (w - lw) / 2; x.save(); x.beginPath(); x.roundRect(lx, b, lw, lh, 3); x.clip(); x.fillStyle = "#33161c"; x.fillRect(lx, b, lw, lh);
+  const im = f && provino(f);
+  if (im) { const k = Math.max(lw / im.width, lh / im.height); x.drawImage(im, lx + (lw - im.width * k) / 2, b + (lh - im.height * k) / 2, im.width * k, im.height * k); }
+  x.fillStyle = "#1408206b"; x.fillRect(lx, b, lw, lh);
+  x.restore();
+  x.globalCompositeOperation = "destination-out"; const n = 5, bw = passo / n * .56, bh = b * .56;
+  for (const r of [R - b / 2, R - h + b / 2]) for (let i = 0; i < n; i++) { const an = ((i + .5) / n * 2 - 1) * a, [u, y] = sul(an, r); x.save(); x.translate(u, y); x.rotate(an); x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 1.2); x.fill(); x.restore(); }
+  x.globalCompositeOperation = "source-over";
+  c.pronto = !f || !!im || !indirizzo(f.locandina);
+}
+function pellicola(W, H, sotto, t, dt) {
+  const e = $("pellicola"), via = ss(.04, .4, P), no = via >= 1 || !pel.h;
+  e.style.visibility = no ? "hidden" : "visible"; e.inert = P > .3;
+  if (no) return;
+  e.style.opacity = 1 - via; e.style.transform = `translateY(${-P * 150}px)`;
+  const chi = mazzo.map(x => x.f.id).join();
+  if (chi !== pel.chi) { pel.chi = chi; pel.v++; }
+  if (pel.w !== W || pel.fatta !== pel.h) {
+    pel.w = W; pel.fatta = pel.h; pel.passo = pel.h * .74; const freccia = W * .042; pel.R = W * W / 8 / freccia + freccia / 2; pel.n = Math.ceil(W / pel.passo) + 2; pel.v++;
+    pezzi.splice(0).forEach(c => c.remove());
+    for (let i = 0; i < pel.n; i++) { const c = document.createElement("canvas"); pezzi.push(c); e.prepend(c); }
+  }
+  if (!calma) pel.fase += dt * 9 / pel.passo;
+  const b = Math.floor(pel.fase), giro = 2 * Math.asin(.5 * pel.passo / (pel.R - pel.h / 2));
+  let disegni = 2;   // pochi per fotogramma, così non si sente
+  for (let j = 0; j < pel.n; j++) {
+    const k = j - b, c = pezzi[mod(k, pel.n)], f = N ? mazzo[mod(k, N)].f : null, id = k + "|" + (f ? f.id : "");
+    if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
+    c.style.transform = `rotate(${(j - 1 + pel.fase - b - (pel.n - 3) / 2) * giro}rad)`;
+  }
+  [...e.lastElementChild.children].forEach((x, i) => x.style.transform = `translateY(${calma ? 0 : 2.5 * Math.sin(t * 4 - i * .9)}px)`);
+}
 function quadro(ms) {
   requestAnimationFrame(quadro);
   const t = ms / 1000, dt = Math.min(.05, t - prima || .016); prima = t;
@@ -1375,6 +1437,10 @@ function quadro(ms) {
   if (Math.abs(aperto - ap) < .001 && Math.abs(apv) < .01) { ap = aperto; apv = 0; }
   const A = cl(ap), sotto = Math.max(0, H - $("fondo").offsetTop - 8);   // fascia del gesto di sistema su iPhone
   metti("--sotto", sotto + "px");
+  // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
+  if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
+  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .092, 42, 74)); piede = pel.h ? pel.h + 28 : 48; metti("--piede", piede + sotto + "px");
+  pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
 
   // la pagina iniziale esce, la sala entra
@@ -1385,7 +1451,7 @@ function quadro(ms) {
   $("novita").style.opacity = 1 - ss(0, .2, P); $("novita").style.visibility = P > .25 ? "hidden" : "visible";
   if (inSala) tornato = true; else if (P < .12 && tornato) { tornato = false; parla(); }
   const via = ss(0, .16, P), spunta = calma ? 1 : cl((ms - nato) / 260), molla = 1 + .12 * Math.sin(spunta * Math.PI);
-  $("f1").style.cssText = `bottom:${48 + sotto + 378 * S0(H - sotto) + 15}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
+  $("f1").style.cssText = `bottom:${piede + sotto + 378 * S0(H - sotto) + 7}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
   $("invito-giu").lastElementChild.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;
   const su = Math.round(H * .17 + 6), s1 = Math.min(.5, W / 780, H / 1640), basso = 78 * s1, tit = H < 720 ? 70 : 80, alt2 = H - 8 - 481 * s1 + basso - tit - su, cw = W * .7;
   metti("--su", su + "px"); metti("--alt", alt2 + "px");
@@ -1404,11 +1470,11 @@ function quadro(ms) {
   // Ciaki scivola da seduto verso la poltrona, girandosi: insegue lo scorrimento con un filo di ritardo, così non va a scatti
   Pc = calma || Pc < 0 || Math.abs(P - Pc) < .0008 ? P : mix(Pc, P, 1 - Math.exp(-dt * 13));
   const scivola = Pc !== P, m = ss(.06, .9, Pc), s0 = S0(H - sotto), piccolo = 1 - .42 * A, sc = mix(s0, s1, m) * piccolo, piega = calma ? 0 : -5 * Math.sin(Math.PI * m);   // si inclina appena all'indietro
-  const x0 = W / 2 - 260 * s0, y0 = H - sotto - 48 - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
+  const x0 = W / 2 - 260 * s0, y0 = H - sotto - piede - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
   metti("--orecchie", 8 + 481 * s1 * piccolo - 18 * A - basso * (1 - A) + "px");
   cane.style.transform = `translate(${x + 260 * sc}px,${yy + 436 * sc}px) rotate(${piega}deg) scale(${sc}) translate(-260px,-436px)`;
 
-  disegnaTeatro(W, H, luceFilm, insegnaA, H - sotto - 48, tastiA);
+  disegnaTeatro(W, H, luceFilm, insegnaA, H - sotto - piede, tastiA);
   polvere.forEach(o => {
     if (!calma) o.y -= o.v * dt;
     if (o.y < 0) o.y = 1;
@@ -1631,7 +1697,7 @@ document.addEventListener("click", async e => {
   if (!b) { if (aperto && e.target.closest("#sala")) chiudiFoglio(); return; }
   if (b.dataset.pannello) return apriPannello(b);
   if ("fatto" in b.dataset) return chiudiPannelli();
-  if (b.id === "invito-giu") return vaiAiFilm();
+  if (b.id === "invito-giu" || b.id === "pellicola") return vaiAiFilm();
   if (b.id === "tocca") return consiglio();
   if (b.id === "f1") return forse && b.textContent === forse ? vaiAiFilm() : parla();
   if (b.dataset.stile) return cambiaStile(b.dataset.stile);
