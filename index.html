@@ -95,7 +95,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #pellicola::before { background: linear-gradient(#0a040a00, #0a040a80 45px, #0a040a59 95px, #0a040a26 130px); }
 #pellicola::after { background: linear-gradient(90deg, #0a040ab8, #0a040a00 32%, #0a040a00 68%, #0a040ab8); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
-#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--sotto, 0px) + 5px); display: flex; justify-content: center; gap: 46px; }
+#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--sotto, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
 #invito-giu svg { display: block; margin: 5px auto 0; }
@@ -258,7 +258,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #info h2 { font-weight: 800; letter-spacing: -.01em; }
 #gemma { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#67181fe0, #3a0d13e6); color: var(--panna); border-radius: 24px; padding: 12px 10px 12px 11px; gap: 9px; box-shadow: 0 0 0 .75px #d9aa6766, 0 8px 22px #0000006b; }
 #gemma img { border-radius: 15px; } #gemma > span { font-size: 11.2px; letter-spacing: -.01em; } #gemma small { color: #d9aa67; } #gemma b { font-weight: 800; }
-.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1::after { left: calc(50% - 13px); width: 26px; height: 21px; bottom: -19px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
+.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1 { font-size: 16.5px; padding: 8px 17px 9px; border-radius: 20px; max-width: 224px; } #f1.lungo { font-size: 13.5px; } #f2 { font-size: 14px; } #f2.lungo { font-size: 13.5px; } #f1::after { left: calc(50% - 12px); width: 24px; height: 18px; bottom: -16px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
 #pelo { background: #14090bf0; color: var(--panna); border: 0; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 1px #d9aa6766, 0 16px 40px #000b; }
 #pelo p { grid-column: 1/-1; font: 700 12px/1 system-ui, sans-serif; color: #d9aa67; padding: 3px 5px 0; }
 #pelo button { border: 1.5px solid #0000; border-radius: 16px; } #pelo button[aria-pressed=true] { border-color: #d9aa67; background: #d9aa6726; }
@@ -272,7 +272,7 @@ dialog .compra { margin-top: 24px; }
 @media (max-width: 380px) { #ui #filtra-casa { width: 140px; } }
 @media (max-height: 720px) {
   h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .barra { margin: 11px 0 8px; } #ui #cerca { padding: 11px 15px; } #ui #filtra-casa { width: 120px; font-size: 16.5px; }
-  .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; }
+  .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; } #f1 { font-size: 15px; padding: 6px 13px 7px; }
   .sch .ora, #foglio .ora, .film .ora { min-width: 56px; padding: 7px 10px; font-size: 14px; } .luogo .ora span { font-size: 9.5px; }
   .luogo { gap: 5px; margin-top: 6px; } .luogo > p { font-size: 13px; } .luogo > p small { font-size: 11px; } .piu { margin-top: 6px; font-size: 12px; }
   #gemma { gap: 8px; padding: 7px; } #gemma img { width: 52px; height: 78px; } #gemma > span { font-size: 11px; gap: 2px; } #gemma small { font-size: 10.5px; } #gemma b { font-size: 14px; } .fumetto.lungo { font-size: 13px; }
@@ -329,7 +329,7 @@ dialog .compra { margin-top: 24px; }
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
  <canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
- <button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="22" height="15" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg><svg width="22" height="15" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg></span></button>
+ <button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg></span></button>
  <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
  <button id="gemma" hidden></button>
  <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli lo stile e il pelo di Ciaki" hidden></div>
@@ -1359,7 +1359,7 @@ const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
 let finoA = 0, insegnaA = 128, tastiA = 80, guardato = -1e4;   // dove finisce la frase, dove stanno insegna e tasti
 let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di Ciaki: sotto passa la pellicola
 // il fumetto su due righe arriva a pochi punti dalla freccia, quando questa è in basso
-const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 80 : 74) - finoA) / 378 : 1), .22, .9);
+const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 66 : 61) - finoA) / 378 : 1), .22, .9);
 
 /* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
 const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, chi: "", v: 0, carica: 0 };
@@ -1409,7 +1409,7 @@ function pellicola(W, H, sotto, t, dt) {
     if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
     c.style.transform = `rotate(${(j - 1 + pel.fase - b - (pel.n - 3) / 2) * giro}rad)`;
   }
-  [...e.lastElementChild.children].forEach((x, i) => x.style.transform = `translateY(${calma ? 0 : 2.5 * Math.sin(t * 4 - i * .9)}px)`);
+  for (const x of e.lastElementChild.children) x.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;   // insieme a quella al centro
 }
 function quadro(ms) {
   requestAnimationFrame(quadro);
@@ -1439,7 +1439,7 @@ function quadro(ms) {
   metti("--sotto", sotto + "px");
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
-  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .092, 42, 74)); piede = pel.h ? pel.h + 28 : 48; metti("--piede", piede + sotto + "px");
+  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)); piede = pel.h ? pel.h + 31 : 48; metti("--piede", piede + sotto + "px");
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
 
@@ -1451,7 +1451,7 @@ function quadro(ms) {
   $("novita").style.opacity = 1 - ss(0, .2, P); $("novita").style.visibility = P > .25 ? "hidden" : "visible";
   if (inSala) tornato = true; else if (P < .12 && tornato) { tornato = false; parla(); }
   const via = ss(0, .16, P), spunta = calma ? 1 : cl((ms - nato) / 260), molla = 1 + .12 * Math.sin(spunta * Math.PI);
-  $("f1").style.cssText = `bottom:${piede + sotto + 378 * S0(H - sotto) + 7}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
+  $("f1").style.cssText = `bottom:${piede + sotto + 378 * S0(H - sotto) + 5}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
   $("invito-giu").lastElementChild.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;
   const su = Math.round(H * .17 + 6), s1 = Math.min(.5, W / 780, H / 1640), basso = 78 * s1, tit = H < 720 ? 70 : 80, alt2 = H - 8 - 481 * s1 + basso - tit - su, cw = W * .7;
   metti("--su", su + "px"); metti("--alt", alt2 + "px");
