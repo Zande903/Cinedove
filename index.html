@@ -90,7 +90,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
-#pellicola { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(var(--piede, 48px) - 2px); overflow: visible; touch-action: pan-y; }
+#pellicola { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(var(--pel, 48px) - 2px); overflow: visible; touch-action: pan-y; }
 #pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
 #pellicola::before { background: linear-gradient(#0a040a00, #0a040a80 45px, #0a040a59 95px, #0a040a26 130px); }
 #pellicola::after { background: linear-gradient(90deg, #0a040ab8, #0a040a00 32%, #0a040a00 68%, #0a040ab8); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
@@ -98,10 +98,10 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
-#invito-giu svg { display: block; margin: 5px auto 0; }
+#invito-giu svg { display: block; margin: 3px auto 0; }
 #invito-giu:active { opacity: .6; }
 
-#invito-giu { display: block; max-width: 330px; margin: 3px auto 0; padding: 6px 14px 4px; white-space: pre-line; text-wrap: balance; font: 800 15px/1.25 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000, 0 0 10px #000c; }
+#invito-giu { display: block; max-width: 330px; margin: 1px auto 0; padding: 5px 14px 4px; white-space: pre-line; text-wrap: balance; font: 800 15px/1.25 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000, 0 0 10px #000c; }
 
 /* ---- in sala ---- */
 #alto { position: absolute; z-index: 14; left: 10px; right: 10px; top: max(16px, env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -258,7 +258,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #info h2 { font-weight: 800; letter-spacing: -.01em; }
 #gemma { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#67181fe0, #3a0d13e6); color: var(--panna); border-radius: 24px; padding: 12px 10px 12px 11px; gap: 9px; box-shadow: 0 0 0 .75px #d9aa6766, 0 8px 22px #0000006b; }
 #gemma img { border-radius: 15px; } #gemma > span { font-size: 11.2px; letter-spacing: -.01em; } #gemma small { color: #d9aa67; } #gemma b { font-weight: 800; }
-.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1 { font-size: 16.5px; padding: 8px 17px 9px; border-radius: 20px; max-width: 224px; } #f1.lungo { font-size: 13.5px; } #f2 { font-size: 14px; } #f2.lungo { font-size: 13.5px; } #f1::after { left: calc(50% - 12px); width: 24px; height: 18px; bottom: -16px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
+.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1 { font-size: 16.5px; padding: 7px 17px 8px; border-radius: 20px; max-width: 224px; } #f1.lungo { font-size: 13.5px; } #f2 { font-size: 14px; } #f2.lungo { font-size: 13.5px; } #f1::after { left: calc(50% - 12px); width: 24px; height: 18px; bottom: -16px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
 #pelo { background: #14090bf0; color: var(--panna); border: 0; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 1px #d9aa6766, 0 16px 40px #000b; }
 #pelo p { grid-column: 1/-1; font: 700 12px/1 system-ui, sans-serif; color: #d9aa67; padding: 3px 5px 0; }
 #pelo button { border: 1.5px solid #0000; border-radius: 16px; } #pelo button[aria-pressed=true] { border-color: #d9aa67; background: #d9aa6726; }
@@ -1359,7 +1359,7 @@ const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
 let finoA = 0, insegnaA = 128, tastiA = 80, guardato = -1e4;   // dove finisce la frase, dove stanno insegna e tasti
 let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di Ciaki: sotto passa la pellicola
 // il fumetto su due righe arriva a pochi punti dalla freccia, quando questa è in basso
-const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 66 : 61) - finoA) / 378 : 1), .22, .9);
+const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 63 : 61) - finoA) / 378 : 1), .22, .9);
 
 /* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
 const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, chi: "", v: 0, carica: 0 };
@@ -1440,7 +1440,7 @@ function quadro(ms) {
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
   pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)); piede = pel.h ? pel.h + 31 + Math.max(0, 6 - sotto) : 48;   // le freccette non toccano la pellicola neanche nel punto più alto
-  metti("--piede", piede + sotto + "px");
+  metti("--pel", piede + sotto + "px"); if (pel.h) piede += H > 720 ? 8 : 4; metti("--piede", piede + sotto + "px");   // Ciaki sta un po' staccato dalla pellicola
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
 
