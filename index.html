@@ -44,7 +44,8 @@ h1 { position: relative; width: 246px; height: 70px; margin: 9px auto 3px; }
 h1 img { position: absolute; left: -10.57%; top: -37.14%; width: 121.14%; height: auto; pointer-events: none; }
 h1 span { position: absolute; clip-path: inset(50%); }
 .insegna { padding: 0 0 12px; }
-#cerca { display: block; width: 100%; margin: 16px 0 11px; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
+.barra { display: flex; gap: 8px; margin: 16px 0 11px; }
+#cerca { flex: 1; min-width: 0; margin: 0; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
 #cerca::placeholder { color: var(--tenue); opacity: 1; }
 #ui #cerca, #ui .scelta, #ui .pannello { font-family: system-ui, sans-serif; }
 .riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 7px; padding: 1px 20px 5px; }
@@ -224,6 +225,8 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #ui .scelta { padding: 10px 18px; }
 #ui .scelta[aria-pressed=true], #ui .scelta.menu.attivo, .sch .ora.si { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#8a2029eb, #67181feb 60%, #54121aeb); color: var(--panna); }
 #ui #cerca { border-radius: 99px; padding: 15px 24px; font-weight: 500; } #ui #cerca::placeholder { color: #14090bb8; }
+#ui #cerca { padding: 15px 18px; } #ui #filtra-casa { flex: none; width: 138px; padding: 0; font-size: 15.5px; } #cerca:placeholder-shown::-webkit-search-cancel-button { display: none; }
+#ui > #filtri { width: 100%; } #ui #filtri .scelta { padding: 8px 15px; background: #fff6dc; box-shadow: 0 0 0 1px #67181f59; } #ui #filtri .scelta[aria-pressed=true] { background: linear-gradient(#8a2029, #67181f 60%, #54121a); } #ui #filtri .scelta:disabled { box-shadow: 0 0 0 1px #67181f26; }
 #alto > .scelta, .filtra > .scelta { height: 42px; padding: 0 18px; font-size: 14.5px; } #data { font-weight: 700; font-size: 16px; padding: 13px 20px; top: 0; }
 .pannello, #filtri, #novita, #vuoto, dialog { background: var(--crema); color: var(--ink); border: 0; border-radius: 26px; box-shadow: 0 0 0 1px #d9aa67, 0 18px 44px #000b; font-weight: 600; }
 .pannello h2, #novita b, #filtri legend { font-weight: 800; }
@@ -252,8 +255,9 @@ dialog .compra { margin-top: 24px; }
 #foglio .ora, .film .ora { background: linear-gradient(#7d1c25, #54121a); color: var(--panna); border-radius: 14px; padding: 6px 11px 7px; font-weight: 700; } #foglio .ora b, .film .ora b { font-weight: 700; }
 #elenco, .cima { background: #1c0a0f; } #chiudi-elenco { background: var(--panna); }
 
+@media (max-width: 380px) { #ui #filtra-casa { width: 124px; font-size: 14.5px; } }
 @media (max-height: 720px) {
-  h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } #cerca { margin: 11px 0 8px; }
+  h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .barra { margin: 11px 0 8px; } #ui #cerca { padding: 11px 15px; } #ui #filtra-casa { width: 112px; font-size: 13px; }
   .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; }
   .sch .ora, #foglio .ora, .film .ora { min-width: 56px; padding: 7px 10px; font-size: 14px; } .luogo .ora span { font-size: 9.5px; }
   .luogo { gap: 5px; margin-top: 6px; } .luogo > p { font-size: 13px; } .luogo > p small { font-size: 11px; } .piu { margin-top: 6px; font-size: 12px; }
@@ -272,7 +276,7 @@ dialog .compra { margin-top: 24px; }
  <div id="ui">
   <div id="aggiornato" role="status"></div>
   <div class="insegna"><h1><span>Cinedove</span><img src="scena/insegna.png" alt="" width="298" height="122"></h1></div>
-  <input id="cerca" type="search" enterkeyhint="search" placeholder="Che film cerchi?" aria-label="Cerca un film" autocomplete="off">
+  <div class="barra"><input id="cerca" type="search" enterkeyhint="search" placeholder="Che film cerchi?" aria-label="Cerca un film" autocomplete="off"><button class="scelta menu" id="filtra-casa" aria-expanded="false" aria-controls="filtri">Filtra per…</button></div>
   <div class="riga" id="giorni" role="group" aria-label="Giorno"></div>
   <div class="riga" id="menu">
    <button class="scelta menu" data-pannello="p-orario" aria-expanded="false">Orario</button>
@@ -710,10 +714,20 @@ function menuFiltri() {
     + `<div class="fondo"><button class="link" id="azzera">Togli filtri</button><button class="pieno-b" id="chiudi-filtri">Mostra i film</button></div>`;
   $("filtri").scrollTop = alto;
   const n = nFiltri();
-  $("apri-filtri").textContent = n ? `Filtra per… (${n})` : "Filtra per…";
-  $("apri-filtri").classList.toggle("attivo", !!n);
+  for (const id of ["apri-filtri", "filtra-casa"]) { scrivi($(id), n ? `Filtra per… (${n})` : "Filtra per…"); $(id).classList.toggle("attivo", !!n); }
 }
-function mostraFiltri(si) { $("filtri").hidden = !si; $("apri-filtri").setAttribute("aria-expanded", si); }
+const filtriInCasa = () => $("filtri").parentNode === $("ui");
+function mostraFiltri(si, casa) {   // lo stesso menu serve ai due tasti: si sposta sotto quello toccato
+  const f = $("filtri");
+  if (si) {
+    const sotto = Q(".barra").offsetTop + Q(".barra").offsetHeight + 6;
+    if (casa !== filtriInCasa()) (casa ? $("ui") : Q(".filtra")).append(f);
+    f.style.top = casa ? sotto + "px" : ""; f.style.maxHeight = casa ? `calc(100cqh - ${$("ui").offsetTop + sotto + 24}px)` : "";
+    if (casa) $("ui").classList.add("sopra");
+  }
+  f.hidden = !si;
+  for (const id of ["apri-filtri", "filtra-casa"]) $(id).setAttribute("aria-expanded", !!si && (id === "filtra-casa") === casa);
+}
 async function chiediPosti(g) { // i posti dei giorni lontani si leggono solo quando servono
   if (Date.now() - (chiesti[g] || 0) < 6e5) return;
   chiesti[g] = Date.now();
@@ -875,7 +889,7 @@ function disegna() {
   $("ignoti-riga").hidden = !gruppo;
   scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
-  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? "nessun film trovato" : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
+  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
     : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
     : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film,\nscorri verso l'alto per vedere qual${liberi === 1 ? "e" : "i"}!`);
   scrivi($("data"), new Date(giorno + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }));
@@ -1027,7 +1041,7 @@ const cuciti_ = new WeakSet(), sarto = new ResizeObserver(voci => {
     e.style.setProperty("--cuc", c[0]); e.style.setProperty("--cuc2", c[1]);
   }
 });
-function cuci() { for (const e of document.querySelectorAll("#ui .riga .scelta, #cerca, #alto > .scelta, .filtra > .scelta, #data, .sch .ora, #gemma")) if (!cuciti_.has(e)) { cuciti_.add(e); sarto.observe(e); } }
+function cuci() { for (const e of document.querySelectorAll("#ui .riga .scelta, #cerca, #filtra-casa, #alto > .scelta, .filtra > .scelta, #data, .sch .ora, #gemma")) if (!cuciti_.has(e)) { cuciti_.add(e); sarto.observe(e); } }
 
 const FRASI = ["che guardiamo oggi?", "buon cinema!", "finalmente si guarda un film!", "absolute cinema!", "si va in scena!"];
 let frase = -1, tornato = false, nato = 0;
@@ -1563,7 +1577,7 @@ async function carica() {
 
 document.addEventListener("click", async e => {
   const b = e.target.closest("button");
-  if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, [data-pannello]")) chiudiPannelli();
+  if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, #filtri, #filtra-casa, [data-pannello]")) chiudiPannelli();
   if (!b) { if (aperto && e.target.closest("#sala")) chiudiFoglio(); return; }
   if (b.dataset.pannello) return apriPannello(b);
   if ("fatto" in b.dataset) return chiudiPannelli();
@@ -1580,8 +1594,8 @@ document.addEventListener("click", async e => {
   if (b.id === "chiudi-foglio") return chiudiFoglio();
   if ("apri" in b.dataset) return apriFoglio();
   if (b.id === "dopo") { dopo = dati.app_nuova?.versione || ""; return invito(); }
-  if (b.id === "apri-filtri") { const si = $("filtri").hidden; chiudiPannelli(); return mostraFiltri(si); }
-  if (b.id === "chiudi-filtri") { mostraFiltri(false); return $("apri-filtri").focus(); }
+  if (b.id === "apri-filtri" || b.id === "filtra-casa") { const casa = b.id === "filtra-casa", si = $("filtri").hidden || filtriInCasa() !== casa; chiudiPannelli(); return mostraFiltri(si, casa); }
+  if (b.id === "chiudi-filtri") { const casa = filtriInCasa(); chiudiPannelli(); return casa ? vaiAiFilm() : $("apri-filtri").focus(); }
   if (b.id === "azzera") { tipi.clear(); origini.clear(); generi.clear(); return disegna(); }
   const scelto = [["tipo", tipi], ["origine", origini], ["genere", generi]].find(([k]) => b.dataset[k]);
   if (scelto) {
