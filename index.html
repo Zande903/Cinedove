@@ -48,7 +48,8 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #cerca { flex: 1; min-width: 0; margin: 0; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
 #cerca::placeholder { color: var(--tenue); opacity: 1; }
 #ui #cerca, #ui .scelta, #ui .pannello { font-family: system-ui, sans-serif; }
-.riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 7px; padding: 1px 20px 5px; }
+.riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -11px -20px -25px; padding: 12px 20px 26px; }   /* il margine interno lascia posto alle ombre: senza, la fila le taglia e resta una striscia */
+#menu { margin-bottom: -17px; } .riga { pointer-events: none; } .riga > * { pointer-events: auto; }
 .riga::-webkit-scrollbar { display: none; }
 .scelta { flex: none; background: var(--panna); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; font-size: 15px; line-height: 1.35; padding: 6px 13px; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; }
 .scelta[aria-pressed=true] { background: var(--luce); }
@@ -80,7 +81,12 @@ h1 span { position: absolute; clip-path: inset(50%); }
 .fumetto { position: absolute; z-index: 6; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 24px; padding: 10px 19px 11px; font-weight: 900; font-size: 21px; line-height: 1.12; width: max-content; max-width: 250px; text-align: center; text-wrap: balance; pointer-events: none; }
 .fumetto::after { content: ""; position: absolute; left: var(--coda, 58%); bottom: -19px; width: 23px; height: 20px; background: #fff; border: solid var(--ink); border-width: 0 4px 4px 0; clip-path: polygon(0 0, 100% 0, 100% 100%); transform: skewX(8deg); }
 #f1 { left: 50%; transform-origin: 60% 120%; pointer-events: auto; font-family: inherit; }
-#f2 { z-index: 12; right: calc(41cqw - var(--a, 0) * 15cqw); bottom: calc(var(--orecchie) - 50px); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; --coda: 82%; }
+#f2 { z-index: 12; right: calc(29cqw - var(--a, 0) * 3cqw); bottom: max(var(--orecchie) - 28px - var(--a, 0) * 22px, (var(--gemma, 0px) + max(14px, env(safe-area-inset-bottom)) + 10px) * (1 - var(--a, 0))); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; }
+#f2.lungo { white-space: normal; max-width: 62cqw; font-size: 14.5px; line-height: 1.2; }
+@media (max-width: 380px), (max-height: 760px) {   /* schermi piccoli: più stretto, e finché parla tace il genere, così il titolo resta scoperto */
+  #tel #f2.lungo { font-size: 13px; line-height: 1.15; padding: 5px 12px 6px; max-width: 66cqw; margin-bottom: -5px; }
+  #tel:has(#f2.lungo.su) #info > :not(h2) { opacity: 0; }
+}
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
@@ -138,7 +144,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #vuoto { z-index: 4; padding: 20px; font-weight: 700; --w: 80cqw; }
 .niente p { margin-bottom: 8px; }
 .altri { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; font-size: 14px; font-weight: 700; }
-.altri button { background: var(--luce); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 800; }
+.altri button { background: var(--luce); color: #14090b; border-radius: 10px; padding: 6px 10px; font-weight: 800; }
 
 /* ---- il film da scoprire, accanto a Ciaki ---- */
 #gemma { position: absolute; z-index: 5; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: calc(100% - var(--poltrona) - 22px); display: flex; gap: 11px; align-items: center; text-align: left; background: #0d0b10b8; color: #fff; border-radius: 16px; padding: 9px; }
@@ -221,7 +227,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #tel, #tel button, #tel input, dialog { font-family: system-ui, -apple-system, "SF Pro Text", sans-serif; }
 .scelta { border: 0; border-radius: 99px; background: #fff6dc; color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px #67181f59; padding: 8px 15px; }
 .scelta[aria-pressed=true], .scelta.menu.attivo { background: linear-gradient(#8a2029, #67181f 60%, #54121a); color: var(--panna); }
-#ui .scelta, #alto > .scelta, .filtra > .scelta, #data, #ui #cerca, .sch .ora { background: var(--cuc, none) 0 0/100% 100% no-repeat, linear-gradient(#fff6dce0, #fbeac0d4 45%, #ecd196d9); color: var(--ink); border: 0; box-shadow: 0 0 0 .75px #67181f80, 0 5px 14px #0000006b, 0 1px 2px #00000059; }
+#ui .scelta, #alto > .scelta, .filtra > .scelta, #data, #ui #cerca, .sch .ora { background: var(--cuc, none) 0 0/100% 100% no-repeat, linear-gradient(#fff6dce0, #fbeac0d4 45%, #ecd196d9); color: var(--ink); border: 0; box-shadow: 0 0 0 .75px #67181f80, 0 3px 7px #00000080; }
 #ui .scelta { padding: 10px 18px; }
 #ui .scelta[aria-pressed=true], #ui .scelta.menu.attivo, .sch .ora.si { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#8a2029eb, #67181feb 60%, #54121aeb); color: var(--panna); }
 #ui #cerca { border-radius: 99px; padding: 15px 24px; font-weight: 500; } #ui #cerca::placeholder { color: #14090bb8; }
@@ -244,7 +250,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #info h2 { font-weight: 800; letter-spacing: -.01em; }
 #gemma { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#67181fe0, #3a0d13e6); color: var(--panna); border-radius: 24px; padding: 12px 10px 12px 11px; gap: 9px; box-shadow: 0 0 0 .75px #d9aa6766, 0 8px 22px #0000006b; }
 #gemma img { border-radius: 15px; } #gemma > span { font-size: 11.2px; letter-spacing: -.01em; } #gemma small { color: #d9aa67; } #gemma b { font-weight: 800; }
-.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; }
+.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
 #pelo { background: #14090bf0; color: var(--panna); border: 0; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 1px #d9aa6766, 0 16px 40px #000b; }
 #pelo p { grid-column: 1/-1; font: 700 12px/1 system-ui, sans-serif; color: #d9aa67; padding: 3px 5px 0; }
 #pelo button { border: 1.5px solid #0000; border-radius: 16px; } #pelo button[aria-pressed=true] { border-color: #d9aa67; background: #d9aa6726; }
@@ -671,19 +677,45 @@ function nomeGiorno(g, lungo) {
 
 /* ---- ricerca tollerante agli errori di battitura ---- */
 const semplice = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-function distanza(a, b) {
-  let r = [...Array(b.length + 1).keys()];
+function distanza(a, b) {   // lettere sbagliate, mancanti, in più o scambiate tra loro
+  let prima, r = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) {
-    let p = r[0]; r[0] = i;
-    for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(r[j] + 1, r[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; }
+    const n = [i];
+    for (let j = 1; j <= b.length; j++) {
+      n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], prima[j - 2] + 1);
+    }
+    prima = r; r = n;
   }
   return r[b.length];
 }
-function corrisponde(film, domanda) {
-  const testo = semplice([...film.alias, film.regia].join(" ")), parole = testo.split(" ");
-  return semplice(domanda).split(" ").every(q => testo.includes(q) || (q.length > 3 &&
-    parole.some(p => distanza(q, p.slice(0, Math.max(q.length, Math.min(p.length, q.length + 1)))) <= (q.length > 6 ? 2 : 1))));
+function corrisponde(film, domanda) {   // scritto giusto, anche solo in parte o senza spazi
+  const testo = semplice([...film.alias, film.regia].join(" ")), q = semplice(domanda), unito = q.replace(/ /g, "");
+  return q.split(" ").every(p => testo.includes(p)) || (unito.length > 3 && testo.replace(/ /g, "").includes(unito));
 }
+const errori = n => n < 4 ? 0 : n < 6 ? 1 : n < 9 ? 2 : 3;   // quanti se ne perdonano in una parola lunga n
+function vicinanza(testo, domanda) {   // 0 = uguale, più alto = più diverso, Infinity = un'altra cosa
+  const parole = semplice(testo).split(" ").filter(Boolean), tutte = semplice(domanda).split(" "), q = tutte.filter(p => p.length > 3);
+  let somma = 0;
+  for (const p of q) {
+    let d = Infinity;
+    for (const w of parole) if (w.length > 2) for (const n of new Set([p.length - 1, p.length, p.length + 1, w.length]))   // anche la parola scritta a metà
+      if (n >= Math.min(p.length, 4) - 1 && n <= w.length) d = Math.min(d, distanza(p, w.slice(0, n)) + (w[0] !== p[0]) * .5);
+    if (d > errori(p.length) + .5) return Infinity;
+    somma += d / p.length;
+  }
+  return q.length && somma / q.length < .28 ? somma / q.length : Infinity;
+}
+function simili(domanda, film) {   // quando nessun titolo è scritto così: i più vicini e che cosa si voleva dire
+  const v = film.map(f => {
+    const voci = [...f.alias.map(a => ({ d: vicinanza(a, domanda), nome: bello(f.titolo) })), ...(f.regia || "").split(",").map(n => ({ d: vicinanza(n, domanda) + .02, nome: n.trim() }))];
+    return { f, ...voci.reduce((x, y) => y.d < x.d ? y : x) };
+  });
+  const meglio = Math.min(...v.map(x => x.d));
+  return meglio === Infinity ? [] : v.filter(x => x.d <= meglio + .03).sort((x, y) => x.d - y.d);
+}
+const corto_ = t => t.length > 26 ? t.split(/[:.(]| [-–] /)[0].trim() : t;
+let forse = "", forseDetto = "";
 
 /* ---- filtri ---- */
 const euro = n => n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -718,10 +750,11 @@ function menuFiltri() {
 }
 function appendi() {   // i menu della prima pagina stanno sotto i loro tasti, anche quando la tastiera si chiude e i tasti si spostano
   const sotto = e => e.offsetTop + e.offsetHeight, p = Q(".pannello:not([hidden])"), f = $("filtri");
-  if (p) p.style.top = sotto($("menu")) + 4 + "px";
+  if (p) p.style.top = sotto($("menu")) - 17 + "px";
   if (!f.hidden && filtriInCasa()) { const y = sotto(Q(".barra")) + 6; f.style.top = y + "px"; f.style.maxHeight = `calc(100cqh - ${$("ui").offsetTop + y + 24}px)`; }
 }
 new ResizeObserver(appendi).observe($("ui"));
+new ResizeObserver(() => $("tel").style.setProperty("--gemma", $("gemma").offsetHeight + "px")).observe($("gemma"));
 const filtriInCasa = () => $("filtri").parentNode === $("ui");
 function mostraFiltri(si, casa) {   // lo stesso menu serve ai due tasti: si sposta sotto quello toccato
   const f = $("filtri");
@@ -875,9 +908,10 @@ function disegna() {
   bPosti.textContent = `Posti: ${quanti()}`; bPosti.classList.toggle("attivo", quanti() > 1);
   bDove.textContent = `Dove? ${tutti ? "ovunque" : accesi === 1 ? "1 cinema" : `${accesi} cinema`}`; bDove.classList.toggle("attivo", !tutti);
 
-  const schede = [];
+  const schede = [], inCartellone = new Set(futuri.map(s => s.film)), quasi = !semplice(q) || dati.film.some(f => inCartellone.has(f.id) && corrisponde(f, q)) ? null
+    : simili(q, dati.film.filter(f => inCartellone.has(f.id)));
   for (const f of dati.film) {
-    if ((q && !corrisponde(f, q)) || !piace(f)) continue;
+    if ((q && !(quasi ? quasi.some(x => x.f === f) : corrisponde(f, q))) || !piace(f)) continue;
     const suoi = futuri.filter(s => s.film === f.id && !spente.has(s.cinema));
     const ora_ = suoi.filter(s => passa(s, giorno));
     const altri = q ? [...new Set(suoi.map(s => s.giorno))].filter(g => g !== giorno && suoi.some(s => passa(s, g))) : [];
@@ -885,6 +919,9 @@ function disegna() {
   }
   const gruppo = quanti() > 1, sicuro = x => x.ora_.some(s => bastano(s));
   schede.sort((x, y) => (!x.ora_.length - !y.ora_.length) || (gruppo ? sicuro(y) - sicuro(x) : 0) || y.ora_.length - x.ora_.length || x.f.titolo.localeCompare(y.f.titolo, "it"));
+
+  if (quasi) schede.sort((x, y) => quasi.findIndex(z => z.f === x.f) - quasi.findIndex(z => z.f === y.f));
+  proponi(quasi && schede.length ? quasi.find(z => z.f === schede[0].f).nome : "");
 
   const conPosto = schede.filter(x => x.ora_.length).length;
   const quando = nomeGiorno(giorno, true).toLowerCase();
@@ -894,7 +931,7 @@ function disegna() {
   $("ignoti-riga").hidden = !gruppo;
   scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
-  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
+  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : forse ? `${schede.length} film ${schede.length === 1 ? "simile: scorri verso l'alto per vederlo" : "simili: scorri verso l'alto per vederli"}` : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
     : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
     : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film,\nscorri verso l'alto per vedere qual${liberi === 1 ? "e" : "i"}!`);
   scrivi($("data"), new Date(giorno + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }));
@@ -1051,7 +1088,13 @@ function cuci() { for (const e of document.querySelectorAll("#ui .riga .scelta, 
 const FRASI = ["che guardiamo oggi?", "buon cinema!", "finalmente si guarda un film!", "absolute cinema!", "si va in scena!"];
 let frase = -1, tornato = false, nato = 0;
 try { frase = +(localStorage.getItem("frase") ?? -1); } catch {}
+function proponi(nome) {   // il titolo era scritto male: Ciaki dice quello che ha capito
+  const t = nome && `forse intendevi ${corto_(nome)}?`;
+  if (t === forse) return;
+  forse = t; forseDetto = ""; if ($("f2").textContent.startsWith("forse")) $("f2").classList.remove("su"); parla();
+}
 function parla() { // una frase diversa ogni volta
+  if (forse) { nato = performance.now(); $("f1").textContent = forse; $("f1").classList.remove("lungo"); return; }
   let n;
   do n = Math.floor(Math.random() * FRASI.length); while (n === frase);
   frase = n; nato = performance.now();
@@ -1379,7 +1422,8 @@ function quadro(ms) {
   if (corre) fermoCane = ms;
   if (P < .4) popcorn = 0;
   const triste = !N && P > .85 && !!dati?.spettacoli.length;
-  if (triste) { if (!$("f2").classList.contains("su")) { $("f2").textContent = "peccato!"; $("f2").classList.add("su"); } } else if (eraTriste) zitto();
+  if (triste) { if (!$("f2").classList.contains("su")) dici("peccato!"); } else if (eraTriste) zitto();
+  if (P < .5) forseDetto = ""; else if (forse && P > .85 && forseDetto !== forse) { forseDetto = forse; zitto(); dici(forse); clearTimeout(attesa); attesa = setTimeout(() => $("f2").classList.remove("su"), 6000); }
   eraTriste = triste; giu = calma ? +triste : mix(giu, +triste, .12);
   popv += ((popcorn - pop) * 170 - popv * 19) * dt; pop = cl(pop + popv * dt, 0, 1.08); if (!popcorn && pop < .01) pop = popv = 0;
   const am = (ms - ammicca) / 1000, sguardo = am < 1.7 ? ss(0, .3, am) * (1 - ss(1.3, 1.7, am)) : 0, occ = am < 1.7 ? ss(.45, .56, am) * (1 - ss(1, 1.12, am)) : 0, mangia = pop > .5 ? Math.exp(-(((t * .55 % 1 - .64) / .07) ** 2)) : 0;
@@ -1465,12 +1509,13 @@ function mostraElenco(si) {
 
 /* ---- Ciaki risponde quando scegli un orario ---- */
 let attesa;
+function dici(t) { $("f2").textContent = t; $("f2").classList.toggle("lungo", t.length > 27); $("f2").classList.add("su"); }
 function zitto() { $("f2").classList.remove("su"); scelta = 0; document.querySelectorAll(".ora.si").forEach(x => x.classList.remove("si")); }
 function ciSto(s) {
   zitto(); clearTimeout(attesa);
   document.querySelectorAll(`.ora[data-id="${CSS.escape(s.id)}"]`).forEach(x => x.classList.add("si"));
-  $("f2").textContent = s.stato === "esaurito" ? "uffa, è esaurito!" : s.acquisto === "cassa" ? `${s.ora}: si paga in cassa!` : `alle ${s.ora}? ci sto!`;
-  $("f2").classList.add("su"); scelta = s.stato === "esaurito" ? 0 : 1;
+  dici(s.stato === "esaurito" ? "uffa, è esaurito!" : s.acquisto === "cassa" ? `${s.ora}: si paga in cassa!` : `alle ${s.ora}? ci sto!`);
+  scelta = s.stato === "esaurito" ? 0 : 1;
   attesa = setTimeout(() => $("f2").classList.remove("su"), 4000);
 }
 
@@ -1588,7 +1633,7 @@ document.addEventListener("click", async e => {
   if ("fatto" in b.dataset) return chiudiPannelli();
   if (b.id === "invito-giu") return vaiAiFilm();
   if (b.id === "tocca") return consiglio();
-  if (b.id === "f1") return parla();
+  if (b.id === "f1") return forse && b.textContent === forse ? vaiAiFilm() : parla();
   if (b.dataset.stile) return cambiaStile(b.dataset.stile);
   if (b.dataset.pelo) return vesti(b.dataset.pelo);
   if (b.id === "tocca2") return gioca();
