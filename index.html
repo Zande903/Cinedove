@@ -225,7 +225,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 #ui .scelta { padding: 10px 18px; }
 #ui .scelta[aria-pressed=true], #ui .scelta.menu.attivo, .sch .ora.si { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#8a2029eb, #67181feb 60%, #54121aeb); color: var(--panna); }
 #ui #cerca { border-radius: 99px; padding: 15px 24px; font-weight: 500; } #ui #cerca::placeholder { color: #14090bb8; }
-#ui #cerca { padding: 15px 18px; } #ui #filtra-casa { flex: none; width: 138px; padding: 0; font-size: 15.5px; } #cerca:placeholder-shown::-webkit-search-cancel-button { display: none; }
+#ui #cerca { padding: 15px 18px; } #ui #filtra-casa { flex: none; width: 148px; padding: 0; font-size: 18px; } #cerca:placeholder-shown::-webkit-search-cancel-button { display: none; }
 #ui > #filtri { width: 100%; } #ui #filtri .scelta { padding: 8px 15px; background: #fff6dc; box-shadow: 0 0 0 1px #67181f59; } #ui #filtri .scelta[aria-pressed=true] { background: linear-gradient(#8a2029, #67181f 60%, #54121a); } #ui #filtri .scelta:disabled { box-shadow: 0 0 0 1px #67181f26; }
 #alto > .scelta, .filtra > .scelta { height: 42px; padding: 0 18px; font-size: 14.5px; } #data { font-weight: 700; font-size: 16px; padding: 13px 20px; top: 0; }
 .pannello, #filtri, #novita, #vuoto, dialog { background: var(--crema); color: var(--ink); border: 0; border-radius: 26px; box-shadow: 0 0 0 1px #d9aa67, 0 18px 44px #000b; font-weight: 600; }
@@ -255,9 +255,9 @@ dialog .compra { margin-top: 24px; }
 #foglio .ora, .film .ora { background: linear-gradient(#7d1c25, #54121a); color: var(--panna); border-radius: 14px; padding: 6px 11px 7px; font-weight: 700; } #foglio .ora b, .film .ora b { font-weight: 700; }
 #elenco, .cima { background: #1c0a0f; } #chiudi-elenco { background: var(--panna); }
 
-@media (max-width: 380px) { #ui #filtra-casa { width: 124px; font-size: 14.5px; } }
+@media (max-width: 380px) { #ui #filtra-casa { width: 140px; } }
 @media (max-height: 720px) {
-  h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .barra { margin: 11px 0 8px; } #ui #cerca { padding: 11px 15px; } #ui #filtra-casa { width: 112px; font-size: 13px; }
+  h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .barra { margin: 11px 0 8px; } #ui #cerca { padding: 11px 15px; } #ui #filtra-casa { width: 120px; font-size: 16.5px; }
   .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; }
   .sch .ora, #foglio .ora, .film .ora { min-width: 56px; padding: 7px 10px; font-size: 14px; } .luogo .ora span { font-size: 9.5px; }
   .luogo { gap: 5px; margin-top: 6px; } .luogo > p { font-size: 13px; } .luogo > p small { font-size: 11px; } .piu { margin-top: 6px; font-size: 12px; }
@@ -714,7 +714,7 @@ function menuFiltri() {
     + `<div class="fondo"><button class="link" id="azzera">Togli filtri</button><button class="pieno-b" id="chiudi-filtri">Mostra i film</button></div>`;
   $("filtri").scrollTop = alto;
   const n = nFiltri();
-  for (const id of ["apri-filtri", "filtra-casa"]) { scrivi($(id), n ? `Filtra per… (${n})` : "Filtra per…"); $(id).classList.toggle("attivo", !!n); }
+  for (const id of ["apri-filtri", "filtra-casa"]) { scrivi($(id), n ? `Filtra per${id === "filtra-casa" ? "" : "…"} (${n})` : "Filtra per…"); $(id).classList.toggle("attivo", !!n); }
 }
 const filtriInCasa = () => $("filtri").parentNode === $("ui");
 function mostraFiltri(si, casa) {   // lo stesso menu serve ai due tasti: si sposta sotto quello toccato
