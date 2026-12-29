@@ -951,9 +951,9 @@ function disegna() {
   $("ignoti-riga").hidden = !gruppo;
   scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}${perOrario && conPosto > 1 ? `, in ordine di orario:\n${giorno === oggi ? "per primo quello che comincia tra meno" : "dal primo che comincia all'ultimo"}` : ""}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
-  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : forse ? `${schede.length} film ${schede.length === 1 ? "simile: scorri verso l'alto per vederlo" : "simili: scorri verso l'alto per vederli"}` : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
-    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
-    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film,\nscorri verso l'alto per vedere qual${liberi === 1 ? "e" : "i"}!`);
+  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : forse ? `${schede.length} film ${schede.length === 1 ? "simile" : "simili"}` : q ? `${schede.length} ${schede.length === 1 ? "film trovato" : "film trovati"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
+    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"}`
+    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film`);
   scrivi($("data"), new Date(giorno + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }));
   if (mancano) chiediPosti(giorno);
   menuFiltri(); gemma();
@@ -1423,7 +1423,7 @@ function pellicola(W, H, sotto, t, dt) {
     if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
     c.style.transform = `rotate(${(j - 1 + pel.fase - b - (pel.n - 3) / 2) * giro}rad)`;
   }
-  for (const x of e.lastElementChild.children) x.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;   // insieme a quella al centro
+  for (const x of e.lastElementChild.children) x.style.transform = `translateY(${calma ? 0 : 2.5 * Math.sin(t * 4) - 2.5}px)`;   // insieme a quella al centro, ma in basso si ferma 3 punti prima
 }
 function quadro(ms) {
   requestAnimationFrame(quadro);
@@ -1453,7 +1453,7 @@ function quadro(ms) {
   metti("--sotto", sotto + "px");
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
-  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)); piede = pel.h ? pel.h + 31 + Math.max(0, 6 - sotto) : 48;   // le freccette non toccano la pellicola neanche nel punto più alto
+  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)) + 18; piede = pel.h ? pel.h + 31 + Math.max(0, 6 - sotto) : 48;   // le freccette non toccano la pellicola neanche nel punto più alto
   metti("--pel", piede + sotto + "px"); if (pel.h) piede += H > 720 ? 8 : 4; metti("--piede", piede + sotto + "px");   // Ciaki sta un po' staccato dalla pellicola
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
