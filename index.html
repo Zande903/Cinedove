@@ -99,8 +99,8 @@ h1 span { position: absolute; clip-path: inset(50%); }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
 #pellicola { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(var(--pel, 48px) - 2px); overflow: visible; touch-action: pan-y; }
 #pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
-#pellicola::before { background: linear-gradient(#0a040a00, #0a040a59 45px, #0a040a40 95px, #0a040a1f 130px); }
-#pellicola::after { background: linear-gradient(90deg, #0a040a70, #0a040a00 24%, #0a040a00 76%, #0a040a70); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
+#pellicola::before { --giu: 14px; background: radial-gradient(circle at 50% calc(26px + var(--pr, 500px) + var(--giu)), #0a040a00 calc(var(--pr, 500px) - var(--ph, 48px) - 16px), #0a040a59 calc(var(--pr, 500px) - var(--ph, 48px) - 7px), #0a040ab3 calc(var(--pr, 500px) - var(--ph, 48px) + 4px), #0a040ab3 calc(var(--pr, 500px) - 10px), #0a040a59 calc(var(--pr, 500px) + 2px), #0a040a00 calc(var(--pr, 500px) + 12px)); }   /* l'ombra della pellicola sul palco: stessa curva, un po' più in basso */
+#pellicola::after { background: linear-gradient(90deg, #0a040a40, #0a040a00 14%, #0a040a00 86%, #0a040a40); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
 #pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
@@ -1395,10 +1395,10 @@ function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la loc
   const lw = passo - 5, lh = h - 2 * b, lx = (w - lw) / 2; x.save(); x.beginPath(); x.roundRect(lx, b, lw, lh, 3); x.clip(); x.fillStyle = "#33161c"; x.fillRect(lx, b, lw, lh);
   const im = f && provino(f);
   if (im) { const k = Math.max(lw / im.width, lh / im.height); x.drawImage(im, lx + (lw - im.width * k) / 2, b + (lh - im.height * k) / 2, im.width * k, im.height * k); }
-  x.fillStyle = "#14082021"; x.fillRect(lx, b, lw, lh);   // un filo di penombra
   x.restore();
   x.globalCompositeOperation = "destination-out"; const n = 5, bw = passo / n * .56, bh = b * .56;
   for (const r of [R - b / 2, R - h + b / 2]) for (let i = 0; i < n; i++) { const an = ((i + .5) / n * 2 - 1) * a, [u, y] = sul(an, r); x.save(); x.translate(u, y); x.rotate(an); x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 1.2); x.fill(); x.restore(); }
+  x.globalCompositeOperation = "source-atop"; x.lineWidth = 1.6; x.strokeStyle = "#ffe9c04d"; x.beginPath(); x.arc(w / 2, R, R - .6, -Math.PI / 2 - m, -Math.PI / 2 + m); x.stroke();   // la luce del palco sul bordo
   x.globalCompositeOperation = "source-over";
   c.pronto = !f || !!im || !indirizzo(f.locandina);
 }
@@ -1410,7 +1410,7 @@ function pellicola(W, H, sotto, t, dt) {
   const chi = mazzo.map(x => x.f.id).join();
   if (chi !== pel.chi) { pel.chi = chi; pel.v++; }
   if (pel.w !== W || pel.fatta !== pel.h) {
-    pel.w = W; pel.fatta = pel.h; pel.passo = pel.h * .74; const freccia = W * .042; pel.R = W * W / 8 / freccia + freccia / 2; pel.n = Math.ceil(W / pel.passo) + 2; pel.v++;
+    pel.w = W; pel.fatta = pel.h; pel.passo = pel.h * .74; const freccia = W * .042; pel.R = W * W / 8 / freccia + freccia / 2; pel.n = Math.ceil(W / pel.passo) + 2; pel.v++; e.style.setProperty("--pr", pel.R + "px"); e.style.setProperty("--ph", pel.h + "px");
     pezzi.splice(0).forEach(c => c.remove());
     for (let i = 0; i < pel.n; i++) { const c = document.createElement("canvas"); pezzi.push(c); e.prepend(c); }
   }
