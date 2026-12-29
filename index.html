@@ -98,7 +98,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
 #f1 { z-index: 9; }   /* davanti all'ombra della pellicola */
-#dietro { position: absolute; inset: 0; z-index: 8; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
+#dietro { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: transform; z-index: 5; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
 #pellicola { pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 10px); overflow: visible; touch-action: pan-y; }
 #pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
 #pellicola::before { --giu: 14px; background: radial-gradient(circle at 50% calc(26px + var(--pr, 500px) + var(--giu)), #0a040a00 calc(var(--pr, 500px) - var(--ph, 48px) - 16px), #0a040a59 calc(var(--pr, 500px) - var(--ph, 48px) - 7px), #0a040ab3 calc(var(--pr, 500px) - var(--ph, 48px) + 4px), #0a040ab3 calc(var(--pr, 500px) - 10px), #0a040a59 calc(var(--pr, 500px) + 2px), #0a040a00 calc(var(--pr, 500px) + 12px)); }   /* l'ombra della pellicola sul palco: stessa curva, un po' più in basso */
@@ -1407,25 +1407,33 @@ function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la loc
 }
 /* il bordo interno delle tende rosse in scena/casa.jpg (904 x 1965): altezza e distanza dal lato, uguale a destra e a sinistra */
 const TENDA = [345,246,425,231,505,216,553,205,601,193,649,181,697,169,745,156,793,144,841,133,889,122,937,113,985,105,1033,99,1081,98,1097,103,1112,100,1129,93,1177,94,1225,98,1273,107,1321,116,1369,126,1417,133,1465,140,1513,145,1561,149,1760,153];
+/* il bordo dorato del drappo in alto, tra una tenda e l'altra, sulla stessa immagine */
+const DRAPPO = [246,328,256,323,270,345,284,332,298,316,312,321,326,341,341,290,354,312,368,319,382,329,396,338,410,342,424,343,438,346,452,348,466,349,480,345,494,339,508,334,522,330,536,322,550,310,564,268,578,339,592,320,606,317,620,333,634,343,648,323,658,328];
 let eraTenda = "";
-function dietroLeTende(W, H, piedi) {   // porta il bordo dall'immagine allo schermo con gli stessi conti di `disegnaTeatro`
-  const chi = [W, H, piedi, insegnaA, Math.round(pel.y), pel.h, calma ? 0 : P.toFixed(3)].join(); if (chi === eraTenda) return; eraTenda = chi;
-  const u = W / 402, z = 1 + .1 * (calma ? 0 : P), su = insegnaA / u - 128, giu = piedi / u - 800, a = 190 + su, b = Math.max(640 + giu, a + 1), cy = H / u * .45, v = [];
-  for (let i = 0; i < TENDA.length; i += 2) { const y = TENDA[i] * 874 / 1965, q = y < 190 ? y + su : y > 640 ? y + giu : mix(a, b, (y - 190) / 450); v.push([((TENDA[i + 1] * 402 / 904 - 201) * z + 201) * u, ((q - cy) * z + cy) * u]); }
-  const px = n => n.toFixed(1) + "px", sin = [[v[0][0], 0], ...v, [v.at(-1)[0], H]];
-  $("dietro").style.clipPath = `polygon(${[...sin, ...sin.map(([x, y]) => [W - x, y]).reverse()].map(([x, y]) => px(x) + " " + px(y)).join()})`;
+function dietroLeTende(W, H, piedi) {   // porta i bordi dall'immagine allo schermo con gli stessi conti di `disegnaTeatro`; lo zoom della sala lo fa la trasformazione, così scorrendo non si ricalcola niente
+  $("dietro").style.transform = `scale(${1 + .1 * (calma ? 0 : P)})`;
+  const chi = [W, H, piedi, insegnaA, Math.round(pel.y), pel.h].join(); if (chi === eraTenda) return; eraTenda = chi;
+  const u = W / 402, su = insegnaA / u - 128, giu = piedi / u - 800, a = 190 + su, b = Math.max(640 + giu, a + 1), v = [], sopra = [];
+  const alto = n => { const y = n * 874 / 1965; return (y < 190 ? y + su : y > 640 ? y + giu : mix(a, b, (y - 190) / 450)) * u; }, largo = n => n * W / 904;
+  for (let i = 0; i < TENDA.length; i += 2) v.push([largo(TENDA[i + 1]), alto(TENDA[i])]);
+  for (let i = 0; i < DRAPPO.length; i += 2) sopra.push([largo(DRAPPO[i]), alto(DRAPPO[i + 1])]);
+  const px = n => n.toFixed(1) + "px", sin = [...v, [v.at(-1)[0], H]];
+  $("dietro").style.clipPath = `polygon(${[...sopra, ...sin.map(([x, y]) => [W - x, y]), ...sin.reverse()].map(([x, y]) => px(x) + " " + px(y)).join()})`;
   const m = pel.y + pel.h * .6, k = Math.max(1, v.findIndex(q => q[1] > m)), A = v[k - 1], B = v[k]; $("pellicola").style.setProperty("--te", px(mix(A[0], B[0], cl((m - A[1]) / (B[1] - A[1])))));
 }
 function pellicola(W, H, sotto, t, dt) {
-  const e = $("pellicola"), via = ss(.1, .5, P), no = via >= 1 || !pel.h || !finoA;
+  const e = $("pellicola"), via = ss(.1, .5, P), no = P >= .62 || !pel.h || !finoA;
   e.style.visibility = $("frecce").style.visibility = no ? "hidden" : "visible"; e.inert = $("frecce").inert = P > .3; $("frecce").style.opacity = 1 - via;
   if (no) return;
   pel.y = pel.y ? mix(finoA + 6, pel.y, Math.exp(-dt * 14)) : finoA + 6;   // sta sotto la frase e la segue se cambia di altezza
-  e.style.opacity = 1 - via; e.style.transform = `translateY(${pel.y - ss(.08, .62, P) * 340}px)`;
+  // sale insieme ai tasti, poi continua finché non è tutta dietro al drappo, e intanto si dissolve
+  const resto = Math.max(0, pel.y + pel.h + 14 - insegnaA - W / 40 - 340);
+  e.style.opacity = 1 - ss(.2, .6, P); e.style.transform = `translateY(${pel.y - ss(.08, .62, P) * 340 - ss(.36, .62, P) * resto}px)`;
   dietroLeTende(W, H, H - sotto - piede);
   const chi = mazzo.map(x => x.f.id).join();
   if (chi !== pel.chi) { pel.chi = chi; pel.v++; }
-  if (pel.w !== W || pel.fatta !== pel.h) {
+  const nuova = pel.w !== W || pel.fatta !== pel.h;
+  if (nuova) {
     pel.w = W; pel.fatta = pel.h; pel.passo = pel.h * .74; const freccia = W * .042; pel.R = W * W / 8 / freccia + freccia / 2; pel.n = Math.ceil(W / pel.passo) + 2; pel.v++; e.style.setProperty("--pr", pel.R + "px"); e.style.setProperty("--ph", pel.h + "px");
     pezzi.splice(0).forEach(c => c.remove());
     for (let i = 0; i < pel.n; i++) { const c = document.createElement("canvas"); pezzi.push(c); e.prepend(c); }
@@ -1433,7 +1441,7 @@ function pellicola(W, H, sotto, t, dt) {
   const piano = calma ? 0 : 4.5 / pel.passo;   // da sola va piano; lanciata col dito rallenta fino a tornare al suo passo
   if (!tiro) { pel.vel = mix(piano, pel.vel, Math.exp(-dt * 2.6)); pel.fase += pel.vel * dt; }
   const b = Math.floor(pel.fase), giro = pel.giro = 2 * Math.asin(.5 * pel.passo / (pel.R - pel.h / 2));
-  let disegni = 2;   // pochi per fotogramma, così non si sente
+  let disegni = nuova ? pel.n : 2;   // pochi per fotogramma, così non si sente; tutti insieme quando si rifà, se no per un attimo sparirebbe
   for (let j = 0; j < pel.n; j++) {
     const k = j - b, c = pezzi[mod(k, pel.n)], f = N ? mazzo[mod(k, N)].f : null, id = k + "|" + (f ? f.id : "");
     if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
@@ -1469,7 +1477,10 @@ function quadro(ms) {
   metti("--sotto", sotto + "px");
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
-  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70) + cl((H - sotto - 520) * .3, 22, 48)); piede = H > 720 ? 16 : 10;
+  // la grandezza si decide a pagina ferma in cima: scorrendo, la barra di Safari cambia l'altezza e la pellicola non deve rifarsi sotto al dito
+  if (H !== pel.H) { pel.H = H; pel.da = ms; }
+  if (W !== pel.w || (P < .02 && ms - pel.da > 150)) pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70) + cl((H - sotto - 520) * .3, 22, 48));
+  piede = H > 720 ? 16 : 10;
   metti("--piede", piede + sotto + "px"); metti("--cane", 378 * S0(H - sotto) + "px");
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
