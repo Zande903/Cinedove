@@ -28,7 +28,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 ROMA = ZoneInfo("Europe/Rome")
-UA = "Mozilla/5.0 (compatible; Cinedove/1.6.3)"
+UA = "Mozilla/5.0 (compatible; Cinedove/1.6.4)"
 PUBBLICITA_MIN = 15   # minuti aggiunti alla fine quando il cinema non la dichiara
 
 CINEMA = {
