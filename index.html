@@ -97,9 +97,11 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
-#pellicola { position: absolute; z-index: 9; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 36px); overflow: visible; touch-action: pan-y; }
-#pellicola::before { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
+#dietro { position: absolute; inset: 0; z-index: 9; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
+#pellicola { pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 36px); overflow: visible; touch-action: pan-y; }
+#pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
 #pellicola::before { --giu: 14px; background: radial-gradient(circle at 50% calc(26px + var(--pr, 500px) + var(--giu)), #0a040a00 calc(var(--pr, 500px) - var(--ph, 48px) - 16px), #0a040a59 calc(var(--pr, 500px) - var(--ph, 48px) - 7px), #0a040ab3 calc(var(--pr, 500px) - var(--ph, 48px) + 4px), #0a040ab3 calc(var(--pr, 500px) - 10px), #0a040a59 calc(var(--pr, 500px) + 2px), #0a040a00 calc(var(--pr, 500px) + 12px)); }   /* l'ombra della pellicola sul palco: stessa curva, un po' più in basso */
+#pellicola::after { --te: 50px; background: linear-gradient(90deg, #0a040ad9 var(--te), #0a040a00 calc(var(--te) + 30px), #0a040a00 calc(100% - var(--te) - 30px), #0a040ad9 calc(100% - var(--te))); --an: radial-gradient(circle at 50% calc(26px + var(--pr, 500px)), #0000 calc(var(--pr, 500px) - var(--ph, 48px)), #000 calc(var(--pr, 500px) - var(--ph, 48px) + 1px), #000 calc(var(--pr, 500px) - 1px), #0000 var(--pr, 500px)); -webkit-mask: var(--an); mask: var(--an); }   /* l'ombra delle tende sulla pellicola */
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
 #pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--ph, 48px) + 12px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
@@ -336,7 +338,7 @@ dialog .compra { margin-top: 24px; }
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
  <canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
- <button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></span></button>
+ <div id="dietro"><button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></span></button></div>
  <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
  <button id="gemma" hidden></button>
  <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli lo stile e il pelo di Ciaki" hidden></div>
@@ -1401,12 +1403,24 @@ function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la loc
   x.globalCompositeOperation = "source-over";
   c.pronto = !f || !!im || !indirizzo(f.locandina);
 }
+/* il bordo interno delle tende rosse in scena/casa.jpg (904 x 1965): altezza e distanza dal lato, uguale a destra e a sinistra */
+const TENDA = [345,246,425,231,505,216,553,205,601,193,649,181,697,169,745,156,793,144,841,133,889,122,937,113,985,105,1033,99,1081,98,1097,103,1112,100,1129,93,1177,94,1225,98,1273,107,1321,116,1369,126,1417,133,1465,140,1513,145,1561,149,1760,153];
+let eraTenda = "";
+function dietroLeTende(W, H, piedi) {   // porta il bordo dall'immagine allo schermo con gli stessi conti di `disegnaTeatro`
+  const chi = [W, H, piedi, insegnaA, Math.round(pel.y), pel.h, calma ? 0 : P.toFixed(3)].join(); if (chi === eraTenda) return; eraTenda = chi;
+  const u = W / 402, z = 1 + .1 * (calma ? 0 : P), su = insegnaA / u - 128, giu = piedi / u - 800, a = 190 + su, b = Math.max(640 + giu, a + 1), cy = H / u * .45, v = [];
+  for (let i = 0; i < TENDA.length; i += 2) { const y = TENDA[i] * 874 / 1965, q = y < 190 ? y + su : y > 640 ? y + giu : mix(a, b, (y - 190) / 450); v.push([((TENDA[i + 1] * 402 / 904 - 201) * z + 201) * u, ((q - cy) * z + cy) * u]); }
+  const px = n => n.toFixed(1) + "px", sin = [[v[0][0], 0], ...v, [v.at(-1)[0], H]];
+  $("dietro").style.clipPath = `polygon(${[...sin, ...sin.map(([x, y]) => [W - x, y]).reverse()].map(([x, y]) => px(x) + " " + px(y)).join()})`;
+  const m = pel.y + pel.h * .6, k = Math.max(1, v.findIndex(q => q[1] > m)), A = v[k - 1], B = v[k]; $("pellicola").style.setProperty("--te", px(mix(A[0], B[0], cl((m - A[1]) / (B[1] - A[1])))));
+}
 function pellicola(W, H, sotto, t, dt) {
   const e = $("pellicola"), via = ss(.1, .5, P), no = via >= 1 || !pel.h || !finoA;
   e.style.visibility = no ? "hidden" : "visible"; e.inert = P > .3;
   if (no) return;
   pel.y = pel.y ? mix(finoA + 6, pel.y, Math.exp(-dt * 14)) : finoA + 6;   // sta sotto la frase e la segue se cambia di altezza
   e.style.opacity = 1 - via; e.style.transform = `translateY(${pel.y - ss(.08, .62, P) * 340}px)`;
+  dietroLeTende(W, H, H - sotto - piede);
   const chi = mazzo.map(x => x.f.id).join();
   if (chi !== pel.chi) { pel.chi = chi; pel.v++; }
   if (pel.w !== W || pel.fatta !== pel.h) {
