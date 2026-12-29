@@ -62,6 +62,13 @@ h1 span { position: absolute; clip-path: inset(50%); }
 .orario { display: flex; align-items: center; gap: 8px; }
 .pannello input[type=time], .persone span { border: 3px solid var(--ink); border-radius: 12px; background: #fff; min-height: 44px; }
 .pannello input[type=time] { padding: 4px 8px; min-width: 104px; }
+.pannello input.ora-app { width: 84px; min-height: 44px; border: 1.5px solid #67181f66; border-radius: 14px; background: #fff; color: var(--ink); text-align: center; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pannello input.ora-app.scelta-ora { border-color: #8a2029; box-shadow: 0 0 0 2px #8a2029; }
+#ruote { display: flex; align-items: center; gap: 8px; font-size: 21px; } #ruote[hidden] { display: none; } #ruote #ok-ora { margin-left: auto; min-width: 84px; min-height: 48px; font-size: 17px; }
+#p-orario:has(#ruote:not([hidden])) > :is(.spunta, #ruote ~ .giro) { display: none; }   /* mentre si sceglie l'ora c'è solo OK */
+.ruota { position: relative; width: 66px; height: 126px; overflow-y: scroll; overscroll-behavior: contain; scroll-snap-type: y mandatory; touch-action: pan-y; scrollbar-width: none; border-radius: 14px; background: linear-gradient(#0000 42px, #8a202926 42px 84px, #0000 84px), #fff; box-shadow: inset 0 0 0 1.5px #67181f40; }
+.ruota::-webkit-scrollbar { display: none; } .ruota::before, .ruota::after { content: ""; display: block; height: 42px; }
+.ruota button { display: block; width: 100%; height: 42px; scroll-snap-align: center; font: 700 21px/42px system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); opacity: .38; } .ruota button[aria-selected=true] { opacity: 1; }
 .spunta { display: flex; gap: 9px; align-items: center; font-size: 15px; }
 .spunta:has(input:disabled) { opacity: .5; }
 .spunta input { width: 21px; height: 21px; accent-color: var(--rosso); flex: none; }
@@ -92,8 +99,8 @@ h1 span { position: absolute; clip-path: inset(50%); }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
 #pellicola { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(var(--pel, 48px) - 2px); overflow: visible; touch-action: pan-y; }
 #pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
-#pellicola::before { background: linear-gradient(#0a040a00, #0a040a80 45px, #0a040a59 95px, #0a040a26 130px); }
-#pellicola::after { background: linear-gradient(90deg, #0a040ab8, #0a040a00 32%, #0a040a00 68%, #0a040ab8); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
+#pellicola::before { background: linear-gradient(#0a040a00, #0a040a59 45px, #0a040a40 95px, #0a040a1f 130px); }
+#pellicola::after { background: linear-gradient(90deg, #0a040a70, #0a040a00 24%, #0a040a00 76%, #0a040a70); -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
 #pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
@@ -300,6 +307,7 @@ dialog .compra { margin-top: 24px; }
   <button id="invito-giu"><span id="invito-testo">sto leggendo i cinema…</span><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></button>
   <div class="pannello" id="p-orario" role="group" aria-label="Orario" hidden>
    <div class="giro"><label class="orario">dalle <input id="da" type="time"></label><label class="orario">alle <input id="a" type="time"></label></div>
+   <div id="ruote" hidden><div class="ruota" data-ruota="0" role="listbox" aria-label="Ore" tabindex="0"></div><b aria-hidden="true">:</b><div class="ruota" data-ruota="1" role="listbox" aria-label="Minuti" tabindex="0"></div><button class="pieno-b" id="ok-ora">OK</button></div>
    <label class="spunta"><input id="finire" type="checkbox" checked> <span id="finire-testo"></span></label>
    <div class="giro"><button class="pieno-b" data-fatto>Fatto</button><button class="link" id="togli" hidden>Togli orario</button></div>
   </div>
@@ -1362,7 +1370,8 @@ let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di
 const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (tel.clientWidth > 380 && H > 720 ? 63 : 61) - finoA) / 378 : 1), .22, .9);
 
 /* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
-const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, chi: "", v: 0, carica: 0 };
+const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, vel: 0, giro: 1, chi: "", v: 0, carica: 0 };
+let tiro = null;   // il dito che trascina la pellicola
 function provino(f) {   // la locandina in piccolo; se ne carica una alla volta
   const c = provini.get(f.id); if (c) return c.pronto ? c : null;
   if (pel.carica || !indirizzo(f.locandina)) return null;
@@ -1382,7 +1391,7 @@ function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la loc
   const lw = passo - 5, lh = h - 2 * b, lx = (w - lw) / 2; x.save(); x.beginPath(); x.roundRect(lx, b, lw, lh, 3); x.clip(); x.fillStyle = "#33161c"; x.fillRect(lx, b, lw, lh);
   const im = f && provino(f);
   if (im) { const k = Math.max(lw / im.width, lh / im.height); x.drawImage(im, lx + (lw - im.width * k) / 2, b + (lh - im.height * k) / 2, im.width * k, im.height * k); }
-  x.fillStyle = "#1408206b"; x.fillRect(lx, b, lw, lh);
+  x.fillStyle = "#14082021"; x.fillRect(lx, b, lw, lh);   // un filo di penombra
   x.restore();
   x.globalCompositeOperation = "destination-out"; const n = 5, bw = passo / n * .56, bh = b * .56;
   for (const r of [R - b / 2, R - h + b / 2]) for (let i = 0; i < n; i++) { const an = ((i + .5) / n * 2 - 1) * a, [u, y] = sul(an, r); x.save(); x.translate(u, y); x.rotate(an); x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 1.2); x.fill(); x.restore(); }
@@ -1401,8 +1410,9 @@ function pellicola(W, H, sotto, t, dt) {
     pezzi.splice(0).forEach(c => c.remove());
     for (let i = 0; i < pel.n; i++) { const c = document.createElement("canvas"); pezzi.push(c); e.prepend(c); }
   }
-  if (!calma) pel.fase += dt * 9 / pel.passo;
-  const b = Math.floor(pel.fase), giro = 2 * Math.asin(.5 * pel.passo / (pel.R - pel.h / 2));
+  const piano = calma ? 0 : 4.5 / pel.passo;   // da sola va piano; lanciata col dito rallenta fino a tornare al suo passo
+  if (!tiro) { pel.vel = mix(piano, pel.vel, Math.exp(-dt * 2.6)); pel.fase += pel.vel * dt; }
+  const b = Math.floor(pel.fase), giro = pel.giro = 2 * Math.asin(.5 * pel.passo / (pel.R - pel.h / 2));
   let disegni = 2;   // pochi per fotogramma, così non si sente
   for (let j = 0; j < pel.n; j++) {
     const k = j - b, c = pezzi[mod(k, pel.n)], f = N ? mazzo[mod(k, N)].f : null, id = k + "|" + (f ? f.id : "");
@@ -1622,6 +1632,27 @@ function lascia(v) {
   }
   if (inSospeso) { inSospeso = false; disegna(); }
 }
+/* la pellicola segue il dito; toccando una locandina si scende alla scheda di quel film */
+function toccata(x, y) {   // quale film c'è sotto il dito, null se è fuori dalla pellicola
+  const q = $("pellicola").getBoundingClientRect(), dx = x - q.left - q.width / 2, dy = pel.R - (y - q.top), r = Math.hypot(dx, dy);
+  if (!N || !pel.h || r > pel.R + 6 || r < pel.R - pel.h - 4) return null;
+  const b = Math.floor(pel.fase); return mod(Math.round(Math.atan2(dx, dy) / pel.giro + 1 - (pel.fase - b) + (pel.n - 3) / 2) - b, N);
+}
+function vaiAlFilm(k) { pos = meta = k; vel = 0; attuale = k; testo(k); vaiAiFilm(); }
+$("pellicola").addEventListener("pointerdown", v => { if (!v.button && v.isPrimary && P < .1) tiro = { id: v.pointerId, x: v.clientX, u: v.clientX, t: v.timeStamp, f: pel.fase, ve: 0, mosso: 0 }; });
+$("pellicola").addEventListener("pointermove", v => {
+  if (!tiro || v.pointerId !== tiro.id) return;
+  const dt = v.timeStamp - tiro.t, dx = v.clientX - tiro.x;
+  if (dt > 0) { tiro.ve = mix(tiro.ve, (v.clientX - tiro.u) / dt, dt > 80 ? 1 : .6); tiro.u = v.clientX; tiro.t = v.timeStamp; }
+  tiro.mosso = Math.max(tiro.mosso, Math.abs(dx)); if (tiro.mosso < 8) return;
+  if (!tiro.tiene) { tiro.tiene = true; try { $("pellicola").setPointerCapture(v.pointerId); } catch {} }
+  pel.fase = tiro.f + dx / pel.passo;
+});
+for (const n of ["pointerup", "pointercancel"]) $("pellicola").addEventListener(n, v => {
+  if (!tiro || v.pointerId !== tiro.id) return;
+  if (tiro.tiene) { trascinato = v.timeStamp; pel.vel = v.timeStamp - tiro.t > 90 ? 0 : cl(tiro.ve * 1000 / pel.passo, -26, 26); }   // fermato prima di alzare il dito: resta lì
+  tiro = null;
+});
 for (const el of [pila, $("gemma"), $("tocca2")]) {
   el.addEventListener("pointerdown", prendi);
   el.addEventListener("pointermove", v => { if (presa && v.pointerId === presa.id) muovi(v); });
@@ -1645,7 +1676,36 @@ addEventListener("focusout", libera);
 addEventListener("resize", () => { if (innerWidth !== largo) { largo = innerWidth; libera(); } });
 
 /* ---- pannelli della ricerca ---- */
+/* ---- l'orario su Android: due ruote dentro l'app. La finestra del telefono su alcuni Samsung non lascia confermare ---- */
+let qualeOra = null;
+const ruote = [...document.querySelectorAll(".ruota")], RIGA = 42, due = n => String(n).padStart(2, "0");
+const sulla = r => cl(Math.round(r.scrollTop / RIGA), 0, r.children.length - 1);
+function segnaRuote(scrive) {
+  const v = ruote.map(r => { const k = sulla(r); [...r.children].forEach((b, i) => attr(b, "aria-selected", i === k)); return r.children[k].textContent; }).join(":");
+  if (scrive && qualeOra && qualeOra.value !== v) { qualeOra.value = v; disegna(); }
+}
+function apriRuote(campo) {
+  qualeOra = campo; $("ruote").hidden = false; for (const r of ruote) r.toccata = false;
+  for (const i of [$("da"), $("a")]) i.classList.toggle("scelta-ora", i === campo);
+  const ora = new Date().toLocaleTimeString("it-IT", { ...fuso, hour: "2-digit", minute: "2-digit" }), di = giorno === chiaveGiorno(Date.now()) ? ora : "18:00";
+  const [h, m] = (campo.value || (campo.id === "a" && $("da").value ? due((+$("da").value.slice(0, 2) + 3) % 24) + $("da").value.slice(2) : campo.id === "a" ? "23:00" : di)).split(":").map(Number);
+  ruote[0].scrollTop = h * RIGA; ruote[1].scrollTop = Math.min(11, Math.round(m / 5)) * RIGA; segnaRuote(false);
+}
+function chiudiRuote() { qualeOra = null; $("ruote").hidden = true; $("da").classList.remove("scelta-ora"); $("a").classList.remove("scelta-ora"); }
+if (/Android/.test(navigator.userAgent)) {
+  ruote[0].innerHTML = [...Array(24)].map((_, i) => `<button role="option" tabindex="-1">${due(i)}</button>`).join("");
+  ruote[1].innerHTML = [...Array(12)].map((_, i) => `<button role="option" tabindex="-1">${due(i * 5)}</button>`).join("");
+  for (const i of [$("da"), $("a")]) { i.type = "text"; i.readOnly = true; i.inputMode = "none"; i.placeholder = "--:--"; i.className = "ora-app"; i.addEventListener("click", () => qualeOra === i ? confermaOra() : apriRuote(i)); }
+  for (const r of ruote) {
+    r.addEventListener("scroll", () => segnaRuote(r.toccata), { passive: true });
+    for (const n of ["pointerdown", "wheel", "keydown"]) r.addEventListener(n, () => r.toccata = true, { passive: true });   // finché non la si tocca non cambia nulla
+    r.addEventListener("click", v => { const k = [...r.children].indexOf(v.target); if (k >= 0) r.scrollTo({ top: k * RIGA, behavior: calma ? "instant" : "smooth" }); });
+  }
+}
+function confermaOra() { segnaRuote(true); chiudiRuote(); }
+
 function chiudiPannelli() {
+  if (qualeOra) chiudiRuote();
   document.querySelectorAll(".pannello").forEach(p => p.hidden = true);
   document.querySelectorAll("[data-pannello]").forEach(b => b.setAttribute("aria-expanded", false));
   $("ui").classList.remove("sopra"); $("pelo").hidden = true; mostraFiltri(false);
@@ -1697,8 +1757,10 @@ document.addEventListener("click", async e => {
   if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, #filtri, #filtra-casa, [data-pannello]")) chiudiPannelli();
   if (!b) { if (aperto && e.target.closest("#sala")) chiudiFoglio(); return; }
   if (b.dataset.pannello) return apriPannello(b);
-  if ("fatto" in b.dataset) return chiudiPannelli();
-  if (b.id === "invito-giu" || b.id === "pellicola") return vaiAiFilm();
+  if (b.id === "ok-ora") return confermaOra();
+  if ("fatto" in b.dataset) { if (qualeOra) confermaOra(); return chiudiPannelli(); }
+  if (b.id === "invito-giu") return vaiAiFilm();
+  if (b.id === "pellicola") { const k = e.detail ? toccata(e.clientX, e.clientY) : null; return k == null ? vaiAiFilm() : vaiAlFilm(k); }
   if (b.id === "tocca") return consiglio();
   if (b.id === "f1") return forse && b.textContent === forse ? vaiAiFilm() : parla();
   if (b.dataset.stile) return cambiaStile(b.dataset.stile);
@@ -1734,7 +1796,7 @@ document.addEventListener("click", async e => {
     disegna();
   }
   else if (b.dataset.id) apri(b.dataset.id);
-  else if (b.id === "togli") { $("da").value = $("a").value = ""; disegna(); }
+  else if (b.id === "togli") { if (qualeOra) chiudiRuote(); $("da").value = $("a").value = ""; disegna(); }
   else if (b.id === "ora-aggiorna") {
     b.disabled = true;
     const r = await (await fetch("/api/aggiorna", { method: "POST" })).json();
