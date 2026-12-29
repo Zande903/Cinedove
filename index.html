@@ -97,13 +97,14 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
 /* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
-#dietro { position: absolute; inset: 0; z-index: 9; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
-#pellicola { pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 36px); overflow: visible; touch-action: pan-y; }
+#f1 { z-index: 9; }   /* davanti all'ombra della pellicola */
+#dietro { position: absolute; inset: 0; z-index: 8; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
+#pellicola { pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 10px); overflow: visible; touch-action: pan-y; }
 #pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
 #pellicola::before { --giu: 14px; background: radial-gradient(circle at 50% calc(26px + var(--pr, 500px) + var(--giu)), #0a040a00 calc(var(--pr, 500px) - var(--ph, 48px) - 16px), #0a040a59 calc(var(--pr, 500px) - var(--ph, 48px) - 7px), #0a040ab3 calc(var(--pr, 500px) - var(--ph, 48px) + 4px), #0a040ab3 calc(var(--pr, 500px) - 10px), #0a040a59 calc(var(--pr, 500px) + 2px), #0a040a00 calc(var(--pr, 500px) + 12px)); }   /* l'ombra della pellicola sul palco: stessa curva, un po' più in basso */
 #pellicola::after { --te: 50px; background: linear-gradient(90deg, #0a040ad9 var(--te), #0a040a00 calc(var(--te) + 30px), #0a040a00 calc(100% - var(--te) - 30px), #0a040ad9 calc(100% - var(--te))); --an: radial-gradient(circle at 50% calc(26px + var(--pr, 500px)), #0000 calc(var(--pr, 500px) - var(--ph, 48px)), #000 calc(var(--pr, 500px) - var(--ph, 48px) + 1px), #000 calc(var(--pr, 500px) - 1px), #0000 var(--pr, 500px)); -webkit-mask: var(--an); mask: var(--an); }   /* l'ombra delle tende sulla pellicola */
 #pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
-#pellicola > span { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--ph, 48px) + 12px); height: 19px; } #pellicola svg { position: absolute; left: 25%; margin-left: -14.500px; } #pellicola svg + svg { left: 75%; }
+#frecce { position: absolute; z-index: 11; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; pointer-events: none; touch-action: pan-y; } #frecce svg { position: absolute; top: 0; left: 25%; margin-left: -14.500px; pointer-events: auto; } #frecce svg + svg { left: 75%; }
 #pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
 #invito-giu svg { display: block; margin: 3px auto 0; }
@@ -338,8 +339,9 @@ dialog .compra { margin-top: 24px; }
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
  <canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
- <div id="dietro"><button id="pellicola" aria-label="Vai alla scelta dei film"><span aria-hidden="true"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></span></button></div>
+ <div id="dietro"><button id="pellicola" aria-label="Vai alla scelta dei film"></button></div>
  <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
+ <button id="frecce" aria-hidden="true" tabindex="-1"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg></button>
  <button id="gemma" hidden></button>
  <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli lo stile e il pelo di Ciaki" hidden></div>
  <button class="fumetto" id="f1"></button><div class="fumetto" id="f2" role="status"></div>
@@ -1372,7 +1374,7 @@ const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
 let finoA = 0, insegnaA = 128, tastiA = 80, guardato = -1e4;   // dove finisce la frase, dove stanno insegna e tasti
 let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di Ciaki
 // il fumetto su due righe arriva a pochi punti dalla freccia, quando questa è in basso
-const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (pel.h ? pel.h + 36 : 0) - (tel.clientWidth > 380 && H > 720 ? 63 : 61) - finoA) / 378 : 1), .22, .9);
+const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (pel.h ? pel.h + 8 : 0) - (tel.clientWidth > 380 && H > 720 ? 63 : 61) - finoA) / 378 : 1), .22, .9);
 
 /* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
 const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, vel: 0, giro: 1, y: 0, chi: "", v: 0, carica: 0 };
@@ -1416,7 +1418,7 @@ function dietroLeTende(W, H, piedi) {   // porta il bordo dall'immagine allo sch
 }
 function pellicola(W, H, sotto, t, dt) {
   const e = $("pellicola"), via = ss(.1, .5, P), no = via >= 1 || !pel.h || !finoA;
-  e.style.visibility = no ? "hidden" : "visible"; e.inert = P > .3;
+  e.style.visibility = $("frecce").style.visibility = no ? "hidden" : "visible"; e.inert = $("frecce").inert = P > .3; $("frecce").style.opacity = 1 - via;
   if (no) return;
   pel.y = pel.y ? mix(finoA + 6, pel.y, Math.exp(-dt * 14)) : finoA + 6;   // sta sotto la frase e la segue se cambia di altezza
   e.style.opacity = 1 - via; e.style.transform = `translateY(${pel.y - ss(.08, .62, P) * 340}px)`;
@@ -1437,7 +1439,7 @@ function pellicola(W, H, sotto, t, dt) {
     if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
     c.style.transform = `rotate(${(j - 1 + pel.fase - b - (pel.n - 3) / 2) * giro}rad)`;
   }
-  for (const x of e.lastElementChild.children) x.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;   // insieme a quella al centro
+  for (const x of $("frecce").children) x.style.transform = `translateY(${calma ? 0 : 2.5 * Math.sin(t * 4) - 2.5}px)`;   // insieme a quella al centro, ma in basso si ferma 3 punti prima
 }
 function quadro(ms) {
   requestAnimationFrame(quadro);
@@ -1467,7 +1469,7 @@ function quadro(ms) {
   metti("--sotto", sotto + "px");
   // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
   if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
-  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70)) + 18; piede = H > 720 ? 16 : 10;
+  pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70) + cl((H - sotto - 520) * .3, 22, 48)); piede = H > 720 ? 16 : 10;
   metti("--piede", piede + sotto + "px"); metti("--cane", 378 * S0(H - sotto) + "px");
   pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
@@ -1777,7 +1779,7 @@ document.addEventListener("click", async e => {
   if (b.dataset.pannello) return apriPannello(b);
   if (b.id === "ok-ora") return confermaOra();
   if ("fatto" in b.dataset) { if (qualeOra) confermaOra(); return chiudiPannelli(); }
-  if (b.id === "invito-giu") return vaiAiFilm();
+  if (b.id === "invito-giu" || b.id === "frecce") return vaiAiFilm();
   if (b.id === "pellicola") { const k = e.detail ? toccata(e.clientX, e.clientY) : null; return k == null ? vaiAiFilm() : vaiAlFilm(k); }
   if (b.id === "tocca") return consiglio();
   if (b.id === "f1") return forse && b.textContent === forse ? vaiAiFilm() : parla();
