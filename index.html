@@ -122,7 +122,7 @@ h1 span { position: absolute; clip-path: inset(50%); }
 #filtri .scelta { white-space: normal; text-align: left; box-shadow: none; }
 #filtri .nota { margin-bottom: 12px; }
 #filtri .fondo { position: sticky; bottom: 0; margin: 0 -14px; padding: 9px 14px; background: var(--crema); border-top: 2px solid var(--linea); display: flex; justify-content: space-between; align-items: center; }
-#esito { position: absolute; z-index: 5; left: 34px; right: 34px; top: 79px; height: calc(var(--su) - 83px); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1.22; text-align: center; text-wrap: balance; text-shadow: 0 1px 4px #000c; overflow: hidden; }
+#esito { position: absolute; z-index: 5; left: 34px; right: 34px; top: 64px; height: calc(var(--su) - 62px); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1.22; text-align: center; text-wrap: balance; white-space: pre-line; text-shadow: 0 1px 4px #000c; overflow: hidden; }
 #esito:focus { outline: 0; }
 #pila { position: absolute; z-index: 3; inset: 0; touch-action: pan-y; cursor: grab; --w: 70cqw; }
 #pila:focus-visible { outline-offset: -4px; }
@@ -847,7 +847,7 @@ const saleComplete = x => perCinema(x.ora_).map(([c, ss]) => `<section class="sa
 /* la schedina del carosello: due cinema e due orari ciascuno, il resto toccandola */
 function righeScheda(x) {
   const sale = perCinema(x.ora_), viste = sale.slice(0, 2);
-  const meglio = ss => { const buoni = ss.filter(s => s.stato !== "esaurito" && bastano(s) !== false), sera = giorno === chiaveGiorno(Date.now()) || $("da").value || $("a").value ? [] : buoni.filter(s => s.ora >= "18:00");
+  const meglio = ss => { const buoni = ss.filter(s => s.stato !== "esaurito" && bastano(s) !== false), sera = perOrario || giorno === chiaveGiorno(Date.now()) || $("da").value || $("a").value ? [] : buoni.filter(s => s.ora >= "18:00");
     return (sera.length ? sera : buoni.length ? buoni : ss).slice(0, 2); };
   const quante = viste.reduce((n, [, ss]) => n + meglio(ss).length, 0);
   return viste.map(([c, ss]) => {
@@ -937,6 +937,9 @@ function disegna() {
   const gruppo = quanti() > 1, sicuro = x => x.ora_.some(s => bastano(s));
   schede.sort((x, y) => (!x.ora_.length - !y.ora_.length) || (gruppo ? sicuro(y) - sicuro(x) : 0) || y.ora_.length - x.ora_.length || x.f.titolo.localeCompare(y.f.titolo, "it"));
 
+  // senza ricerca né filtri comanda l'orologio: prima il film con la proiezione più vicina, in fondo quelli esauriti
+  perOrario = !q && !nFiltri() && !conOrario && !gruppo;   // la scelta dei cinema resta salvata: non è una ricerca
+  if (perOrario) { const prima = x => Math.min(9e15, ...x.ora_.filter(s => s.stato !== "esaurito").map(s => s.inizio)); schede.sort((x, y) => prima(x) - prima(y)); }
   if (quasi) schede.sort((x, y) => quasi.findIndex(z => z.f === x.f) - quasi.findIndex(z => z.f === y.f));
   proponi(quasi && schede.length ? quasi.find(z => z.f === schede[0].f).nome : "");
 
@@ -946,7 +949,7 @@ function disegna() {
   const liberi = schede.filter(x => x.ora_.some(s => s.stato !== "esaurito")).length;
   const certi = schede.filter(sicuro).length, dubbi = conPosto - certi, mancano = gruppo && schede.some(x => x.ora_.some(daLeggere));
   $("ignoti-riga").hidden = !gruppo;
-  scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
+  scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}${perOrario && conPosto > 1 ? `, in ordine di orario:\n${giorno === oggi ? "per primo quello che comincia tra meno" : "dal primo che comincia all'ultimo"}` : ""}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
   scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : forse ? `${schede.length} film ${schede.length === 1 ? "simile: scorri verso l'alto per vederlo" : "simili: scorri verso l'alto per vederli"}` : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
     : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
@@ -1153,6 +1156,7 @@ const polvere = [...Array(16)].map((_, i) => {
 });
 
 /* ---- il mazzo delle schede ---- */
+let perOrario = false, sfogliato = false;   // sfogliato: è già sceso ai film, quindi non gli si cambia quello che ha davanti
 let mazzo = [], sch = [], N = 0, chiave = "", inSospeso = false;
 let pos = 0, meta = 0, vel = 0, P = 0, attuale = -1, presa = null, ap = 0, apv = 0, aperto = 0;
 const carte = new Map(), colori = new Map();
@@ -1177,7 +1181,7 @@ function componi(schede, nuova) {
     return c;
   });
   if (sch.length !== pila.children.length || sch.some((c, i) => pila.children[i] !== c)) pila.replaceChildren(...sch);
-  if (daCapo) { pos = meta = vel = 0; if (aperto) chiudiFoglio(); }
+  if (daCapo || (!sfogliato && !aperto)) { pos = meta = vel = 0; sfogliato = false; if (aperto) chiudiFoglio(); }
   else {
     const qui = mazzo.findIndex(x => x.f.id === era), scarto = pos - meta;
     if (qui < 0 && aperto) chiudiFoglio();
@@ -1426,7 +1430,7 @@ function quadro(ms) {
   const t = ms / 1000, dt = Math.min(.05, t - prima || .016); prima = t;
   const alt = $("inizio").offsetHeight, W = tel.clientWidth, H = tel.clientHeight;
   if ($("elenco").hidden && !aperto) viaggia(ms, alt);
-  P = cl(scrollY / alt);
+  P = cl(scrollY / alt); if (P > .1) sfogliato = true;
   if (!$("elenco").hidden || scrollY > alt * 1.95 || !W) return;   // non si vede: niente lavoro, niente batteria
   if (ms - guardato > 400 && P < .2) { guardato = ms; const f = $("invito-giu"), h = Q("h1"); finoA = $("ui").offsetTop + f.offsetTop + f.offsetHeight; insegnaA = $("ui").offsetTop + h.offsetTop + h.offsetHeight / 2; tastiA = $("alto").offsetTop + 21; }
   const v0 = pos;
@@ -1638,7 +1642,7 @@ function toccata(x, y) {   // quale film c'è sotto il dito, null se è fuori da
   if (!N || !pel.h || r > pel.R + 6 || r < pel.R - pel.h - 4) return null;
   const b = Math.floor(pel.fase); return mod(Math.round(Math.atan2(dx, dy) / pel.giro + 1 - (pel.fase - b) + (pel.n - 3) / 2) - b, N);
 }
-function vaiAlFilm(k) { pos = meta = k; vel = 0; attuale = k; testo(k); vaiAiFilm(); }
+function vaiAlFilm(k) { sfogliato = true; pos = meta = k; vel = 0; attuale = k; testo(k); vaiAiFilm(); }
 $("pellicola").addEventListener("pointerdown", v => { if (!v.button && v.isPrimary && P < .1) tiro = { id: v.pointerId, x: v.clientX, u: v.clientX, t: v.timeStamp, f: pel.fase, ve: 0, mosso: 0 }; });
 $("pellicola").addEventListener("pointermove", v => {
   if (!tiro || v.pointerId !== tiro.id) return;
@@ -1820,7 +1824,7 @@ document.addEventListener("error", e => {
   if (e.target.matches?.(".galleria img")) e.target.remove();
   if (e.target.matches?.(".copertina img")) { const d = document.createElement("div"); d.className = "vuota"; e.target.replaceWith(d); }
 }, true);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) carica(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (P < .1) sfogliato = false; carica(); } });
 if (innerWidth > 600) $("cerca").focus({ preventScroll: true });
 cuci();
 requestAnimationFrame(quadro);
