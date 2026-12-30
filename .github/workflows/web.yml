@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install --only-binary :all: Pillow
+      - run: "pip install --only-binary :all: Pillow"
       - uses: actions/cache@v4        # l'ultima lettura: se un sito non risponde restano i suoi orari
         with:
           path: web/dati
