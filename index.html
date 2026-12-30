@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#12060b">
 <style>
 :root {
-  --ink: #26131a; --crema: #fffaf2; --panna: #fff3d6; --luce: #ffb52e; --rosso: #e4343f; --tenue: #6d5960; --linea: #26131a24; --poco: #a83200;
+  --ink: #14090b; --crema: #fdf3da; --panna: #fbeac0; --luce: #f0b04a; --rosso: #b32626; --tenue: #6b4a3c; --linea: #67181f2e; --poco: #a83200;
   color-scheme: light;
   font: 16px/1.35 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
 }
@@ -25,25 +25,13 @@ body { color: #fff; }
 /* ---- la scena: resta ferma, lo scorrimento la trasforma ---- */
 #tel { position: fixed; inset: 0; margin: auto; max-width: 430px; max-height: 920px; overflow: hidden; container-type: size; background: #12060b; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 @media (min-width: 600px) { #tel { height: calc(100% - 40px); clip-path: inset(0 round 44px); } }
-#sala { position: absolute; inset: 0; z-index: 0; isolation: isolate; background: #1c0a14; }
-#sala::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(#0000 60%, #0006 86%, #0009); pointer-events: none; }
-.tinta { position: absolute; inset: 0; background: radial-gradient(90% 46% at 14% 16%, rgb(var(--fb) / .95), rgb(var(--fb) / 0)), radial-gradient(100% 52% at 92% 44%, rgb(var(--fc) / .9), rgb(var(--fc) / 0)), linear-gradient(rgb(var(--fm)) 45%, rgb(var(--fs))); }
+#sala { position: absolute; inset: 0; z-index: 0; isolation: isolate; background: #14070b; }
+#teatro { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#sala.ferma { background: url(scena/casa.jpg) 50% 100%/cover; }   /* senza scheda grafica resta il palco, fermo */
 #buio { position: absolute; inset: 0; z-index: 3; background: #08060a; opacity: 0; }
-#palco { position: absolute; inset: 0; z-index: 1; background: radial-gradient(75% 42% at 50% 60%, #3a2a2c, #1c1317 58%, #0b0609); }
-#palco svg { position: absolute; left: 0; right: 0; bottom: calc(var(--sotto, 0px) - 50px); box-shadow: 0 60px 0 #0d070b; width: 100%; height: 198px; }
-#palco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 80%, #0a040acc 97%); }
-#pozza { position: absolute; left: 0; top: 0; width: 330px; height: 74px; border-radius: 50%; background: radial-gradient(closest-side, #fbe6c4a8, #e2b98866 60%, #c8986000); }
 .polvere { position: absolute; z-index: 2; border-radius: 50%; background: #ffe2a0; pointer-events: none; }
-.drappo { position: absolute; z-index: 3; left: -7px; top: 0; bottom: 0; width: calc(34cqw + 7px); pointer-events: none; }
-.drappo.d { left: auto; right: -7px; }
-.drappo.d > * { scale: -1 1; }
-.drappo canvas, .tela, #mant canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tela { background: rgb(var(--t1)); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-#mant { position: absolute; z-index: 4; left: -2px; right: -2px; top: 0; height: 112px; filter: drop-shadow(0 7px 5px #0009); pointer-events: none; }
-#fasci { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: screen; filter: blur(7px); }
 #cane { position: absolute; z-index: 10; left: 0; top: 0; width: 520px; height: 554.67px; transform-origin: 0 0; pointer-events: none; }
-#ombra { position: absolute; z-index: 6; width: 250px; height: 34px; border-radius: 50%; background: #1c0f1a66; left: 0; top: 0; pointer-events: none; }
-#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: calc(46px + var(--sotto, 0px)); width: 190px; height: 36cqh; border-radius: 80px; }
+#tocca { position: absolute; z-index: 11; left: 50%; translate: -50% 0; bottom: var(--piede, 48px); width: 190px; height: var(--cane, 36cqh); border-radius: 80px; }
 
 /* ---- pagina iniziale ---- */
 #ui { position: absolute; z-index: 7; left: 20px; right: 20px; top: max(6px, env(safe-area-inset-top)); }
@@ -52,15 +40,16 @@ body { color: #fff; }
 #aggiornato button { text-decoration: underline; text-underline-offset: 2px; padding: 0 4px; }
 #aggiornato button:disabled { text-decoration: none; cursor: default; }
 #aggiornato .guasto { color: #ffd9a0; }
-h1 { position: relative; width: 210px; height: 49px; margin: 3px auto 0; display: grid; place-items: center; border-radius: 9px; box-shadow: 0 0 0 1.5px #150608, 0 0 0 3px #b98b45, 0 5px 12px 2px #000a, 0 0 26px #ffcf7a4d;
-  background: radial-gradient(circle, #fffbe6 0 1.1px, #ffd67e 1.7px, #c67a24 2.3px, #c67a2400 2.7px) 0 0/7px 7px #45141a; }
-h1::before { content: ""; position: absolute; inset: 7px; border-radius: 3px; box-shadow: 0 0 0 1px #150608, inset 0 0 9px #c98f3c99; background: linear-gradient(#0000 5px, #7a57284d 5px 6px, #0000 6px calc(100% - 6px), #7a57284d calc(100% - 6px) calc(100% - 5px), #0000 calc(100% - 5px)), radial-gradient(75% 130% at 50% 45%, #fffbea, #fbe9bd 60%, #ecc983); }
-h1 span { position: absolute; clip-path: inset(50%); } h1 svg { position: relative; height: 27px; fill: #14090b; }
-.insegna { padding: 0 0 34px; }
-#cerca { display: block; width: 100%; margin: 16px 0 11px; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
+h1 { position: relative; width: 246px; height: 70px; margin: 9px auto 3px; }
+h1 img { position: absolute; left: -10.57%; top: -37.14%; width: 121.14%; height: auto; pointer-events: none; }
+h1 span { position: absolute; clip-path: inset(50%); }
+.insegna { padding: 0 0 12px; }
+.barra { display: flex; gap: 8px; margin: 16px 0 11px; }
+#cerca { flex: 1; min-width: 0; margin: 0; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 15px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 var(--ink); appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
 #cerca::placeholder { color: var(--tenue); opacity: 1; }
 #ui #cerca, #ui .scelta, #ui .pannello { font-family: system-ui, sans-serif; }
-.riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 7px; padding: 1px 20px 5px; }
+.riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -11px -20px -25px; padding: 12px 20px 26px; }   /* il margine interno lascia posto alle ombre: senza, la fila le taglia e resta una striscia */
+#menu { margin-bottom: -17px; } .riga { pointer-events: none; } .riga > * { pointer-events: auto; }
 .riga::-webkit-scrollbar { display: none; }
 .scelta { flex: none; background: var(--panna); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; font-size: 15px; line-height: 1.35; padding: 6px 13px; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; }
 .scelta[aria-pressed=true] { background: var(--luce); }
@@ -73,6 +62,13 @@ h1 span { position: absolute; clip-path: inset(50%); } h1 svg { position: relati
 .orario { display: flex; align-items: center; gap: 8px; }
 .pannello input[type=time], .persone span { border: 3px solid var(--ink); border-radius: 12px; background: #fff; min-height: 44px; }
 .pannello input[type=time] { padding: 4px 8px; min-width: 104px; }
+.pannello input.ora-app { width: 84px; min-height: 44px; border: 1.5px solid #67181f66; border-radius: 14px; background: #fff; color: var(--ink); text-align: center; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pannello input.ora-app.scelta-ora { border-color: #8a2029; box-shadow: 0 0 0 2px #8a2029; }
+#ruote { display: flex; align-items: center; gap: 8px; font-size: 21px; } #ruote[hidden] { display: none; } #ruote #ok-ora { margin-left: auto; min-width: 84px; min-height: 48px; font-size: 17px; }
+#p-orario:has(#ruote:not([hidden])) > :is(.spunta, #ruote ~ .giro) { display: none; }   /* mentre si sceglie l'ora c'è solo OK */
+.ruota { position: relative; width: 66px; height: 126px; overflow-y: scroll; overscroll-behavior: contain; scroll-snap-type: y mandatory; touch-action: pan-y; scrollbar-width: none; border-radius: 14px; background: linear-gradient(#0000 42px, #8a202926 42px 84px, #0000 84px), #fff; box-shadow: inset 0 0 0 1.5px #67181f40; }
+.ruota::-webkit-scrollbar { display: none; } .ruota::before, .ruota::after { content: ""; display: block; height: 42px; }
+.ruota button { display: block; width: 100%; height: 42px; scroll-snap-align: center; font: 700 21px/42px system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); opacity: .38; } .ruota button[aria-selected=true] { opacity: 1; }
 .spunta { display: flex; gap: 9px; align-items: center; font-size: 15px; }
 .spunta:has(input:disabled) { opacity: .5; }
 .spunta input { width: 21px; height: 21px; accent-color: var(--rosso); flex: none; }
@@ -91,23 +87,30 @@ h1 span { position: absolute; clip-path: inset(50%); } h1 svg { position: relati
 #novita a { background: var(--rosso); color: #fff; font-weight: 900; text-decoration: none; border-radius: 13px; padding: 10px 18px; }
 .fumetto { position: absolute; z-index: 6; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 24px; padding: 10px 19px 11px; font-weight: 900; font-size: 21px; line-height: 1.12; width: max-content; max-width: 250px; text-align: center; text-wrap: balance; pointer-events: none; }
 .fumetto::after { content: ""; position: absolute; left: var(--coda, 58%); bottom: -19px; width: 23px; height: 20px; background: #fff; border: solid var(--ink); border-width: 0 4px 4px 0; clip-path: polygon(0 0, 100% 0, 100% 100%); transform: skewX(8deg); }
-#f1 { left: 50%; transform-origin: 60% 120%; pointer-events: auto; font-family: inherit; }
-#f2 { z-index: 12; right: calc(41cqw - var(--a, 0) * 15cqw); bottom: calc(var(--orecchie) - 50px); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; --coda: 82%; }
+#f1 { left: 50%; transform-origin: 50% 120%; pointer-events: auto; font-family: inherit; }
+#f2 { z-index: 12; right: calc(29cqw - var(--a, 0) * 3cqw); bottom: max(var(--orecchie) - 28px - var(--a, 0) * 22px, (var(--gemma, 0px) + max(14px, env(safe-area-inset-bottom)) + 10px) * (1 - var(--a, 0))); white-space: nowrap; font-size: 15px; padding: 7px 13px 8px; border-width: 3px; border-radius: 17px; transform-origin: 100% 100%; transition: scale .3s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; }
+#f2.lungo { white-space: normal; max-width: 62cqw; font-size: 14.5px; line-height: 1.2; }
+@media (max-width: 380px), (max-height: 760px) {   /* schermi piccoli: più stretto, e finché parla tace il genere, così il titolo resta scoperto */
+  #tel #f2.lungo { font-size: 13px; line-height: 1.15; padding: 5px 12px 6px; max-width: 66cqw; margin-bottom: -5px; }
+  #tel:has(#f2.lungo.su) #info > :not(h2) { opacity: 0; }
+}
 #f2:not(.su) { scale: .2; opacity: 0; }
 #f2::after { border-width: 0 3px 3px 0; bottom: -18px; }
+/* la pellicola in fondo alla home: i film pronti a entrare in scena, in penombra perché la scena è di Ciaki */
+#f1 { z-index: 9; }   /* davanti all'ombra della pellicola */
+#dietro { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: transform; z-index: 5; pointer-events: none; }   /* ritagliato lungo le tende: la pellicola ci passa dietro */
+#pellicola { pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ph, 48px) + 10px); overflow: visible; touch-action: pan-y; }
+#pellicola::before, #pellicola::after { content: ""; position: absolute; inset: -26px 0 -170px; pointer-events: none; }
+#pellicola::before { --giu: 14px; background: radial-gradient(circle at 50% calc(26px + var(--pr, 500px) + var(--giu)), #0a040a00 calc(var(--pr, 500px) - var(--ph, 48px) - 16px), #0a040a59 calc(var(--pr, 500px) - var(--ph, 48px) - 7px), #0a040ab3 calc(var(--pr, 500px) - var(--ph, 48px) + 4px), #0a040ab3 calc(var(--pr, 500px) - 10px), #0a040a59 calc(var(--pr, 500px) + 2px), #0a040a00 calc(var(--pr, 500px) + 12px)); }   /* l'ombra della pellicola sul palco: stessa curva, un po' più in basso */
+#pellicola::after { --te: 50px; background: linear-gradient(90deg, #0a040ad9 var(--te), #0a040a00 calc(var(--te) + 30px), #0a040a00 calc(100% - var(--te) - 30px), #0a040ad9 calc(100% - var(--te))); --an: radial-gradient(circle at 50% calc(26px + var(--pr, 500px)), #0000 calc(var(--pr, 500px) - var(--ph, 48px)), #000 calc(var(--pr, 500px) - var(--ph, 48px) + 1px), #000 calc(var(--pr, 500px) - 1px), #0000 var(--pr, 500px)); -webkit-mask: var(--an); mask: var(--an); }   /* l'ombra delle tende sulla pellicola */
+#pellicola canvas { position: absolute; left: 50%; top: 0; will-change: transform; }
+#frecce { position: absolute; z-index: 11; left: 0; right: 0; bottom: calc(max(var(--sotto, 0px) - 6px, 0px) + 3px); height: 19px; pointer-events: none; touch-action: pan-y; } #frecce svg { position: absolute; top: 0; left: 25%; margin-left: -14.500px; pointer-events: auto; } #frecce svg + svg { left: 75%; }
+#pellicola:focus-visible { outline-offset: -4px; }
 #fondo { position: absolute; bottom: env(safe-area-inset-bottom); height: 0; }
-#invito-giu svg { display: block; margin: 5px auto 0; }
+#invito-giu svg { display: block; margin: 3px auto 0; }
 #invito-giu:active { opacity: .6; }
 
-#invito-giu { display: block; max-width: 330px; margin: 3px auto 0; padding: 6px 14px 4px; white-space: pre-line; text-wrap: balance; font: 800 15px/1.25 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000, 0 0 10px #000c; }
-/* nella prima pagina il colore è tutto di Ciaki: il resto resta sobrio, va bene per una commedia come per un horror */
-#ui #cerca { background: #f4ece2; border-width: 2px; border-color: #0a0508; border-radius: 12px; font-weight: 600; box-shadow: 0 6px 18px #0008; }
-#ui .scelta { background: #160d11e0; color: #f0e4d8; border: 1.5px solid #f0e4d855; border-radius: 10px; font-weight: 650; box-shadow: none; }
-#ui .scelta[aria-pressed=true], #ui .scelta.menu.attivo { background: #f0e4d8; color: #1a0f13; border-color: #f0e4d8; }
-#ui .pannello { --ink: #f0e4d8; --crema: #1b1115; --tenue: #b7a6a4; --rosso: #d9b48a; border: 1.5px solid #f0e4d855; border-radius: 16px; box-shadow: 0 18px 40px #000c; font-weight: 600; color-scheme: dark; }
-#ui .pannello input[type=time], #ui .persone span { background: #0f080b; border-width: 1.5px; border-color: #f0e4d855; }
-#ui .pieno-b { color: #1a0f13; }
-#ui #sale .scelta[aria-pressed=false] { background: none; color: var(--tenue); }
+#invito-giu { display: block; max-width: 330px; margin: 1px auto 0; padding: 5px 14px 4px; white-space: pre-line; text-wrap: balance; font: 800 15px/1.25 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000, 0 0 10px #000c; }
 
 /* ---- in sala ---- */
 #alto { position: absolute; z-index: 14; left: 10px; right: 10px; top: max(16px, env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -121,7 +124,7 @@ h1 span { position: absolute; clip-path: inset(50%); } h1 svg { position: relati
 #filtri .scelta { white-space: normal; text-align: left; box-shadow: none; }
 #filtri .nota { margin-bottom: 12px; }
 #filtri .fondo { position: sticky; bottom: 0; margin: 0 -14px; padding: 9px 14px; background: var(--crema); border-top: 2px solid var(--linea); display: flex; justify-content: space-between; align-items: center; }
-#esito { position: absolute; z-index: 5; left: 34px; right: 34px; top: 79px; height: calc(var(--su) - 83px); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1.22; text-align: center; text-wrap: balance; text-shadow: 0 1px 4px #000c; overflow: hidden; }
+#esito { position: absolute; z-index: 5; left: 34px; right: 34px; top: 64px; height: calc(var(--su) - 62px); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1.22; text-align: center; text-wrap: balance; white-space: pre-line; text-shadow: 0 1px 4px #000c; overflow: hidden; }
 #esito:focus { outline: 0; }
 #pila { position: absolute; z-index: 3; inset: 0; touch-action: pan-y; cursor: grab; --w: 70cqw; }
 #pila:focus-visible { outline-offset: -4px; }
@@ -158,7 +161,7 @@ h1 span { position: absolute; clip-path: inset(50%); } h1 svg { position: relati
 #vuoto { z-index: 4; padding: 20px; font-weight: 700; --w: 80cqw; }
 .niente p { margin-bottom: 8px; }
 .altri { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; font-size: 14px; font-weight: 700; }
-.altri button { background: var(--luce); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 800; }
+.altri button { background: var(--luce); color: #14090b; border-radius: 10px; padding: 6px 10px; font-weight: 800; }
 
 /* ---- il film da scoprire, accanto a Ciaki ---- */
 #gemma { position: absolute; z-index: 5; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: calc(100% - var(--poltrona) - 22px); display: flex; gap: 11px; align-items: center; text-align: left; background: #0d0b10b8; color: #fff; border-radius: 16px; padding: 9px; }
@@ -237,10 +240,49 @@ footer .guasto { color: #ffc46b; font-weight: 800; }
 footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmdb { display: block; margin: 4px 0 10px; } #logo-tmdb[hidden] { display: none; }
 .firma, footer p + .firma { margin-top: 24px; color: #fff; font-weight: 800; }
 
+/* ---- l'aspetto: velluto, ottone e carta color crema col bordo cucito ---- */
+#tel, #tel button, #tel input, dialog { font-family: system-ui, -apple-system, "SF Pro Text", sans-serif; }
+.scelta { border: 0; border-radius: 99px; background: #fff6dc; color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px #67181f59; padding: 8px 15px; }
+.scelta[aria-pressed=true], .scelta.menu.attivo { background: linear-gradient(#8a2029, #67181f 60%, #54121a); color: var(--panna); }
+#ui .scelta, #alto > .scelta, .filtra > .scelta, #data, #ui #cerca, .sch .ora { background: var(--cuc, none) 0 0/100% 100% no-repeat, linear-gradient(#fff6dce0, #fbeac0d4 45%, #ecd196d9); color: var(--ink); border: 0; box-shadow: 0 0 0 .75px #67181f80, 0 3px 7px #00000080; }
+#ui .scelta { padding: 10px 18px; }
+#ui .scelta[aria-pressed=true], #ui .scelta.menu.attivo, .sch .ora.si { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#8a2029eb, #67181feb 60%, #54121aeb); color: var(--panna); }
+#ui #cerca { border-radius: 99px; padding: 15px 24px; font-weight: 500; } #ui #cerca::placeholder { color: #14090bb8; }
+#ui #cerca { padding: 15px 18px; } #ui #filtra-casa { flex: none; width: 148px; padding: 0; font-size: 18px; } #cerca:placeholder-shown::-webkit-search-cancel-button { display: none; }
+#ui > #filtri { width: 100%; } #ui #filtri .scelta { padding: 8px 15px; background: #fff6dc; box-shadow: 0 0 0 1px #67181f59; } #ui #filtri .scelta[aria-pressed=true] { background: linear-gradient(#8a2029, #67181f 60%, #54121a); } #ui #filtri .scelta:disabled { box-shadow: 0 0 0 1px #67181f26; }
+#alto > .scelta, .filtra > .scelta { height: 42px; padding: 0 18px; font-size: 14.5px; } #data { font-weight: 700; font-size: 16px; padding: 13px 20px; top: 0; }
+.pannello, #filtri, #novita, #vuoto, dialog { background: var(--crema); color: var(--ink); border: 0; border-radius: 26px; box-shadow: 0 0 0 1px #d9aa67, 0 18px 44px #000b; font-weight: 600; }
+.pannello h2, #novita b, #filtri legend { font-weight: 800; }
+.pannello input[type=time], .persone span { border: 1.5px solid #67181f66; border-radius: 14px; }
+.pieno-b, #novita a, .compra, .trailer { background: linear-gradient(#8a2029, #67181f); color: var(--panna); border-radius: 99px; font-weight: 700; }
+#ui #sale .scelta { font-size: 14.5px; padding: 8px 14px; background: #fff6dc; color: var(--ink); box-shadow: 0 0 0 1px #67181f59; }
+#ui #sale .scelta[aria-pressed=true] { background: linear-gradient(#8a2029, #67181f 60%, #54121a); color: var(--panna); }
+#ui #sale .scelta[aria-pressed=false] { background: none; color: var(--tenue); box-shadow: 0 0 0 1px #67181f40; }
+.sch { --ink: #fbeac0; --tenue: #e3cfa5; color: #fbeac0; background: linear-gradient(#241014eb, #14090beb); padding: 9px 9px 11px; border-radius: 34px; box-shadow: 0 0 0 1px #d9aa674d, 0 20px 46px #000000a6; }
+.sch .fo { border-radius: 26px; }
+.sch .lab span { background: #14090bc4; color: #fbeac0; font-weight: 600; padding: 5px 11px; box-shadow: 0 0 0 .75px #fbeac040; }
+.sch .luogo { padding: 0 4px; margin-top: 9px; } .sch .luogo > p { min-width: min-content; } .sch .luogo .ora { flex: 0 1 auto; min-width: min-content; padding-left: 7px; padding-right: 7px; } .sch .luogo .ora span { white-space: normal; } .sch .luogo .ora i { margin-left: 2px; }   /* il prezzo non finisce mai sotto gli orari */ .luogo > p { font-weight: 700; }
+.sch .ora { color: #14090b; border-radius: 16px; padding: 8px 12px; font-weight: 700; } .sch .ora b { font-weight: 700; } .sch .ora span { font-weight: 600; font-size: 11px; }
+.sch .ora i { color: #b32626; font-weight: 800; } .sch .ora.poco span { color: #9b1c20; font-weight: 700; } .sch .ora.si :is(i, span) { color: inherit; } .sch .ora.pieno { opacity: .55; }
+#info h2 { font-weight: 800; letter-spacing: -.01em; }
+#gemma { background: var(--cuc2, none) 0 0/100% 100% no-repeat, linear-gradient(#67181fe0, #3a0d13e6); color: var(--panna); border-radius: 24px; padding: 12px 10px 12px 11px; gap: 9px; box-shadow: 0 0 0 .75px #d9aa6766, 0 8px 22px #0000006b; }
+#gemma img { border-radius: 15px; } #gemma > span { font-size: 11.2px; letter-spacing: -.01em; } #gemma small { color: #d9aa67; } #gemma b { font-weight: 800; }
+.fumetto, .fumetto::after { background: var(--panna); border: 0; } .fumetto { color: var(--ink); border-radius: 22px; font-weight: 700; font-size: 19px; box-shadow: 0 10px 26px #0008; } .fumetto::after, #f2::after { border: 0; bottom: -15px; } #f1 { font-size: 16.5px; padding: 7px 17px 8px; border-radius: 20px; max-width: 224px; } #f1.lungo { font-size: 13.5px; } #f2 { font-size: 14px; } #f2.lungo { font-size: 13.5px; } #f1::after { left: calc(50% - 12px); width: 24px; height: 18px; bottom: -16px; clip-path: polygon(0 0, 100% 0, 58% 100%); transform: none; } #f2::after { left: auto; right: 21px; width: 18px; height: 17px; bottom: -12px; }
+#pelo { background: #14090bf0; color: var(--panna); border: 0; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 1px #d9aa6766, 0 16px 40px #000b; }
+#pelo p { grid-column: 1/-1; font: 700 12px/1 system-ui, sans-serif; color: #d9aa67; padding: 3px 5px 0; }
+#pelo button { border: 1.5px solid #0000; border-radius: 16px; } #pelo button[aria-pressed=true] { border-color: #d9aa67; background: #d9aa6726; }
+.ritratto { width: 66px; height: 66px; background: url(scena/ritratti.png) 0 0/400% 400%; }
+#filtri .scelta { box-shadow: 0 0 0 1px #67181f59; } #filtri .scelta:disabled { box-shadow: 0 0 0 1px #67181f26; }
+dialog .compra { margin-top: 24px; }
+#foglio .lab span { background: #67181f; color: var(--panna); font-weight: 600; }
+#foglio .ora, .film .ora { background: linear-gradient(#7d1c25, #54121a); color: var(--panna); border-radius: 14px; padding: 6px 11px 7px; font-weight: 700; } #foglio .ora b, .film .ora b { font-weight: 700; }
+#elenco, .cima { background: #1c0a0f; } #chiudi-elenco { background: var(--panna); }
+
+@media (max-width: 380px) { #ui #filtra-casa { width: 140px; } }
 @media (max-height: 720px) {
-  h1 { width: 189px; height: 42px; } h1 svg { height: 22px; } #mant { height: 101px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .insegna { padding-bottom: 29px; } #cerca { margin: 13px 0 9px; padding: 8px 14px; }
-  .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; }
-  .sch .ora, .luogo .ora { min-width: 52px; padding: 4px 6px 5px; font-size: 14.5px; } .luogo .ora span { font-size: 9.5px; }
+  h1 { width: 190px; height: 54px; margin: 5px auto 2px; } #ui .scelta { padding: 8px 14px; font-size: 14px; } #ui #cerca { padding: 11px 20px; font-size: 16.5px; } .insegna { padding-bottom: 8px; } #ui #invito-giu { padding: 3px 2px 2px; font-size: 14.5px; line-height: 1.2; } #invito-giu svg { height: 18px; margin-top: 3px; } .barra { margin: 11px 0 8px; } #ui #cerca { padding: 11px 15px; } #ui #filtra-casa { width: 120px; font-size: 16.5px; }
+  .fumetto { font-size: 17px; max-width: 210px; padding: 7px 14px 8px; } #f1 { font-size: 15px; padding: 6px 13px 7px; }
+  .sch .ora, #foglio .ora, .film .ora { min-width: 56px; padding: 7px 10px; font-size: 14px; } .luogo .ora span { font-size: 9.5px; }
   .luogo { gap: 5px; margin-top: 6px; } .luogo > p { font-size: 13px; } .luogo > p small { font-size: 11px; } .piu { margin-top: 6px; font-size: 12px; }
   #gemma { gap: 8px; padding: 7px; } #gemma img { width: 52px; height: 78px; } #gemma > span { font-size: 11px; gap: 2px; } #gemma small { font-size: 10.5px; } #gemma b { font-size: 14px; } .fumetto.lungo { font-size: 13px; }
   .sch .lab span { font-size: 11px; padding: 3px 9px; } #info h2 { font-size: 20px; } #info h2.lungo { font-size: 16px; } #esito { font-size: 12px; }
@@ -252,15 +294,12 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 <div class="passo" id="inizio"></div><div class="passo" id="film"></div>
 
 <div id="tel">
- <div id="sala"><div class="tinta"></div><div class="tinta"></div><div id="buio"></div></div>
- <div id="palco"><svg viewBox="0 0 390 198" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V122H0Z" fill="#33241f"/><path d="M0 0H390V16Q300 24 195 18T0 26Z" fill="#231714"/><path d="M0 84Q90 74 195 82T390 78V122H0Z" fill="#3e2c25"/><g stroke="#150b0c" stroke-width="1.6" fill="none"><path d="M30.0 0L-498.0 122"/><path d="M70.0 0L-330.0 122"/><path d="M105.0 0L-183.0 122"/><path d="M137.5 0L-46.5 122"/><path d="M167.5 0L79.5 122"/><path d="M195.0 0L195.0 122"/><path d="M222.5 0L310.5 122"/><path d="M252.5 0L436.5 122"/><path d="M285.0 0L573.0 122"/><path d="M320.0 0L720.0 122"/><path d="M360.0 0L888.0 122"/><path d="M96 40h38M232 66h52M20 92h60M300 34h34M160 104h70" stroke-width="1.2"/></g><path d="M0 1H390" stroke="#0d0709" stroke-width="3"/><path d="M0 121H390V198H0Z" fill="#0d070b"/><path d="M0 122H390V131H0Z" fill="#241816"/><path d="M0 121H390M0 131.500H390" stroke="#0a0508" stroke-width="2.500"/><path d="M60 123.500Q195 120.500 330 123.500" stroke="#c9a77c" stroke-width="1.400" fill="none" opacity=".7"/></svg><div id="pozza"></div></div>
- <div class="drappo s"></div><div class="drappo d"></div><div id="mant" aria-hidden="true"></div>
- <svg id="fasci" aria-hidden="true"><defs><linearGradient id="fa" gradientUnits="userSpaceOnUse"><stop id="fa0"/><stop offset="1" stop-opacity="0" id="fa1"/></linearGradient><linearGradient id="fb" gradientUnits="userSpaceOnUse"><stop id="fb0"/><stop offset="1" stop-opacity="0" id="fb1"/></linearGradient></defs><path id="ra" fill="url(#fa)"/><path id="rb" fill="url(#fb)"/></svg>
+ <div id="sala"><canvas id="teatro" aria-hidden="true"></canvas><div id="buio"></div></div>
 
  <div id="ui">
   <div id="aggiornato" role="status"></div>
-  <div class="insegna"><h1><span>Cinedove</span><svg viewBox="0 -44 746 146" aria-hidden="true"><path d="M96.6 23.5A52 51.5 0 1 0 96.6 76.5L68.3 67.4A23 26 0 1 1 68.3 32.6Z"/><path d="M99 0H128V100H99ZM96.5 -27a17 16.500 0 1 1 34 0a17 16.500 0 1 1 -34 0Z"/><path d="M133 0H161V11Q171 -1.500 189 -1.500Q224 -1.500 224 39V100H195V45Q195 24 179 24Q162 24 162 46V100H133Z"/><path d="M331 50A52 51.5 0 1 0 321.8 78.0L296.8 67.4A23 26 0 0 1 255 59H330.4Q331 55 331 50ZM256 40.500A24 20 0 0 1 302 40.500Z"/><path d="M333 50a52 51.5 0 1 1 104 0a52 51.5 0 1 1 -104 0ZM362 50a23 26 0 1 0 46 0a23 26 0 1 0 -46 0ZM409 -42H438V100H410V88L409 60Z"/><path d="M442 50a52 51.5 0 1 1 104 0a52 51.5 0 1 1 -104 0ZM471 50a23 26 0 1 0 46 0a23 26 0 1 0 -46 0Z"/><path d="M543 0H574L594 66L614 0H645L610 100H578Z"/><path d="M746 50A52 51.5 0 1 0 736.8 78.0L711.8 67.4A23 26 0 0 1 670 59H745.4Q746 55 746 50ZM671 40.500A24 20 0 0 1 717 40.500Z"/></svg></h1></div>
-  <input id="cerca" type="search" enterkeyhint="search" placeholder="Che film cerchi?" aria-label="Cerca un film" autocomplete="off">
+  <div class="insegna"><h1><span>Cinedove</span><img src="scena/insegna.png" alt="" width="298" height="122"></h1></div>
+  <div class="barra"><input id="cerca" type="search" enterkeyhint="search" placeholder="Che film cerchi?" aria-label="Cerca un film" autocomplete="off"><button class="scelta menu" id="filtra-casa" aria-expanded="false" aria-controls="filtri">Filtra per…</button></div>
   <div class="riga" id="giorni" role="group" aria-label="Giorno"></div>
   <div class="riga" id="menu">
    <button class="scelta menu" data-pannello="p-orario" aria-expanded="false">Orario</button>
@@ -270,6 +309,7 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
   <button id="invito-giu"><span id="invito-testo">sto leggendo i cinema…</span><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17L17 6L29 17" stroke="#26131a" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#fff" stroke-width="4.500"/></svg></button>
   <div class="pannello" id="p-orario" role="group" aria-label="Orario" hidden>
    <div class="giro"><label class="orario">dalle <input id="da" type="time"></label><label class="orario">alle <input id="a" type="time"></label></div>
+   <div id="ruote" hidden><div class="ruota" data-ruota="0" role="listbox" aria-label="Ore" tabindex="0"></div><b aria-hidden="true">:</b><div class="ruota" data-ruota="1" role="listbox" aria-label="Minuti" tabindex="0"></div><button class="pieno-b" id="ok-ora">OK</button></div>
    <label class="spunta"><input id="finire" type="checkbox" checked> <span id="finire-testo"></span></label>
    <div class="giro"><button class="pieno-b" data-fatto>Fatto</button><button class="link" id="togli" hidden>Togli orario</button></div>
   </div>
@@ -298,10 +338,12 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
  <div id="tre" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
  <section id="foglio" role="dialog" aria-labelledby="foglio-titolo"><div class="testo"></div><div class="mini"><img alt=""></div></section>
  <button id="chiudi-foglio" aria-label="Chiudi">✕</button>
- <div id="ombra"></div><canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
+ <canvas id="cane" width="780" height="832" role="img" aria-label="Ciaki, il corgi del cinema"></canvas>
+ <div id="dietro"><button id="pellicola" aria-label="Vai alla scelta dei film"></button></div>
  <button id="tocca" aria-label="Tocca Ciaki"></button><button id="tocca2" aria-label="Gioca con Ciaki"></button>
+ <button id="frecce" aria-hidden="true" tabindex="-1"><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg><svg width="29" height="19" viewBox="0 0 34 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L17 6L29 17" stroke="#f6dfae" stroke-opacity=".5" stroke-width="9"/><path d="M5 17L17 6L29 17" stroke="#0d0809" stroke-width="5.500"/></svg></button>
  <button id="gemma" hidden></button>
- <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli il pelo di Ciaki" hidden></div>
+ <div id="pelo" class="pannello-pelo" role="group" aria-label="Scegli lo stile e il pelo di Ciaki" hidden></div>
  <button class="fumetto" id="f1"></button><div class="fumetto" id="f2" role="status"></div>
  <section id="elenco" aria-label="Elenco dei film" hidden><div class="cima"><h2>Tutti i film</h2><button class="scelta" id="chiudi-elenco">Chiudi</button></div><div id="lista"></div></section>
 </div>
@@ -310,10 +352,21 @@ footer .grazie { margin-top: 24px; } footer p + p { margin-top: 8px; } #logo-tmd
 
 <dialog id="scheda" aria-labelledby="scheda-titolo"><button id="chiudi" aria-label="Chiudi">×</button><div id="dentro"></div></dialog>
 
+<script type="x-shader/x-fragment" id="teatro-luce">
+precision highp float;
+uniform sampler2D casa,buia,chiara;uniform vec4 mis;uniform vec3 col,pq;uniform vec4 fc,fs; // mis: pixel e punti; col: luce del film; pq: quanta sala, zoom
+float taglio(float y,vec4 f){float a=f.y+f.x,b=max(f.z+f.w,a+1.);return y<a?y-f.x:y>b?y-f.w:mix(f.y,f.z,(y-a)/(b-a));}
+vec2 dove(vec2 p,float z,vec4 f){vec2 c=vec2(201.,mis.w*.45);p=(p-c)/z+c;return vec2(p.x/402.,taglio(p.y,f)/874.);}
+void main(){vec2 p=vec2(gl_FragCoord.x,mis.y-gl_FragCoord.y)/mis.xy*mis.zw;vec3 c=vec3(0.);
+  if(pq.x<1.)c=texture2D(casa,dove(p,pq.y,fc)).rgb;
+  if(pq.x>0.){vec2 u=dove(p,pq.z,fs);vec3 s=mix(texture2D(buia,u).rgb,texture2D(chiara,u).rgb,col);c=mix(c,s,pq.x);}
+  gl_FragColor=vec4(c,1.);}
+</script>
+
 <script type="x-shader/x-fragment" id="ciaki">
 precision highp float;
 uniform vec2 res; uniform float T,P,yaw,hy,hp,hr,blink,ear,wag,chair,sq; uniform vec3 luce,acc; uniform vec3 L; uniform sampler2D pr;
-uniform vec3 mA,mC,mS; uniform vec4 modo; uniform vec2 celle; uniform float occ,pop; const float lato=1.; // manto, guance, sopracciglia; modo: tricolore, cerchio agli occhi
+uniform vec3 sh[9];uniform float espo;uniform vec3 mA,mC,mS; uniform vec4 modo; uniform vec2 celle; uniform float occ,pop; const float lato=1.; // manto, guance, sopracciglia; modo: tricolore, cerchio agli occhi
 mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float ell(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
@@ -322,12 +375,23 @@ float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(
 vec3 body(vec3 p){p.y/=sq;p.xz*=mix(1.,sq,.5);p.xz=R(yaw)*p.xz;return p;}
 vec3 head(vec3 p){vec3 q=p-vec3(0.,1.2,.1);q.xz=R(-hy)*q.xz;q.yz=R(-hp)*q.yz;q.xy=R(hr)*q.xy;return q-vec3(0.,.38,.12);}
 vec3 earp(vec3 h){float s=sign(h.x);vec3 q=vec3(abs(h.x),h.yz);q-=vec3(.29,.2,-.04);q.xy=R(ear*(s>0.?1.:.25))*q.xy;return q;}
-float earD(vec3 h){vec3 q=earp(h);q.z*=1.9;return cap(q,vec3(0.),vec3(.17,.52,0.),.27,.085)*.6;}
+float earD(vec3 h){vec3 q=earp(h);q.z*=1.9;return cap(q,vec3(0.),vec3(.17,.52,0.),STILE==3?.25:.27,STILE==3?.012:.085)*.6;}
+#if STILE==3
+const float NZ=.755;
+float skull(vec3 h){vec3 a=vec3(abs(h.x),h.yz);
+  float d=ell(h,vec3(.53,.43,.45));
+  d=smin(d,ell(a-vec3(.27,-.16,.04),vec3(.29,.26,.31)),.12);
+  d=smin(d,ell(h-vec3(0.,-.135,.46),vec3(.185,.138,.315)),.15);
+  d=smin(d,ell(h-vec3(0.,-.235,.42),vec3(.13,.075,.24)),.05);
+  return d;}
+#else
+const float NZ=.69;
 float skull(vec3 h){vec3 a=vec3(abs(h.x),h.yz);
   float d=ell(h,vec3(.55,.44,.46));
-  d=smin(d,ell(a-vec3(.25,-.15,.1),vec3(.32,.27,.31)),.12);
+  d=smin(d,ell(a-vec3(.25,-.15,.1),STILE==2?vec3(.292,.25,.30):vec3(.32,.27,.31)),.12);
   d=smin(d,ell(h-vec3(0.,-.15,.43),vec3(.2,.15,.27)),.13);
   return d;}
+#endif
 float dog(vec3 p,vec3 h){vec3 a=vec3(abs(p.x),p.yz);
   float br=1.+.012*sin(T*2.2);
   float d=ell(p-vec3(0.,.52,-.16),vec3(.56,.54,.6)*br);
@@ -338,7 +402,18 @@ float dog(vec3 p,vec3 h){vec3 a=vec3(abs(p.x),p.yz);
   d=smin(d,ell(a-vec3(.5,.07,.3),vec3(.13,.085,.22)),.05);
   vec3 t=p-vec3(0.,.3,-.68);t.x-=wag*.12;d=smin(d,ell(t,vec3(.15,.17,.2)),.08);
   float e=skull(h);e=smin(e,earD(h),.07);
-  return smin(d,e,.13);}
+  d=smin(d,e,.13);
+#if STILE==3
+  /* ciuffi: poche punte grandi e nette su guance, fronte, collo e fianchi */
+  {vec3 a=vec3(abs(h.x),h.yz);float u=cap(a,vec3(.33,.02,-.02),vec3(.665,-.10,-.10),.20,.004);
+   u=min(u,cap(a,vec3(.34,-.10,.03),vec3(.655,-.335,-.02),.19,.004));u=min(u,cap(a,vec3(.28,-.18,.08),vec3(.50,-.525,.06),.18,.004));
+   u=min(u,cap(a,vec3(.03,.30,.10),vec3(.085,.505,.0),.11,.003));u=min(u,cap(h,vec3(0.,.31,.12),vec3(.0,.545,.05),.10,.003));
+   if(h.y<-.05&&h.z>.30)u+=smoothstep(.30,.42,h.z)*.12;
+   vec3 b=vec3(abs(p.x),p.yz);float v=cap(b,vec3(.30,.92,.10),vec3(.56,.60,.22),.20,.004);v=min(v,cap(b,vec3(.26,.94,-.10),vec3(.53,.58,-.22),.22,.004));v=min(v,cap(b,vec3(.16,.92,.26),vec3(.335,.50,.52),.19,.004));v=min(v,cap(b,vec3(.05,.90,.30),vec3(.11,.46,.60),.17,.004));
+   v=min(v,cap(b,vec3(.46,.40,-.10),vec3(.79,.20,-.34),.21,.004));v=min(v,cap(b,vec3(.44,.30,.02),vec3(.76,.055,-.08),.20,.004));v=min(v,cap(b,vec3(.10,.98,-.18),vec3(.16,.66,-.62),.24,.004));
+   d=smin(d,min(u,v),.060);}
+#endif
+  return d;}
 float collar(vec3 p){vec3 q=p-vec3(0.,1.13,.12);q.yz=R(.22)*q.yz;vec2 c=vec2(length(q.xz*vec2(1.,1.06))-.42,q.y);return length(max(abs(c)-vec2(.02,.05),0.))-.022;}
 float poltrona(vec3 p){p.y+=(1.-chair)*3.6;
   float d=box(p-vec3(0.,-.2,-.05),vec3(.86,.22,.8),.13);
@@ -355,7 +430,7 @@ vec3 ck(vec3 p){vec3 q=p-vec3(0.,.79,.64);q.yz=R(-.1)*q.yz;q.xy=R(.06*sin(T*1.7)
 vec3 as(vec3 q){q-=vec3(-.29,.18,0.);q.xy=R(-.13)*q.xy;return q-vec3(.29,.035,0.);}
 float map(vec3 w){float k_;vec3 p=body(w);vec3 h=head(p);
   float d=dog(p,h);M=1.;
-  float n=ell(h-vec3(0.,-.075,.69),vec3(.085,.06,.055));if(n<d){d=n;M=2.;}
+  float n=ell(h-vec3(0.,-.075,NZ),vec3(.085,.06,.055));if(n<d){d=n;M=2.;}
   float c=collar(p);if(c<d){d=c;M=3.;}
   vec3 q=ck(p);float g=box(q,vec3(.29,.17,.026),.018);if(g<d){d=g;M=5.;}
   g=box(as(q),vec3(.29,.036,.028),.012);if(g<d){d=g;M=6.;}
@@ -377,15 +452,15 @@ vec3 pelo(vec3 w,vec3 n){vec3 p=body(w),h=head(p);float z=wob(p)*.018;
     if(h.z>.05&&h.y>-.14&&ax<bl)c=BI;
     if(h.z>.0&&length(vec2(ax/.37,(h.y+.27)/.25))<1.+z*2.)c=BI;
     if(h.y<-.24+z)c=BI;
-    if(h.z>.2&&length(vec2((ax-.205)/.062,(h.y-.21)/.03))<1.)c=mS;
-    if(h.z>.2){vec2 o=vec2(ax-.232,h.y-.035);float bk=max(blink,h.x*lato>0.?occ:0.);o.y+=occ*step(0.,h.x*lato)*(o.x*o.x*7.-.012);float ry=mix(.088,.011,bk);
+    if(h.z>.2&&length(vec2((ax-.205)/(STILE==3?.050:.062),(h.y-(STILE==3?.17:.21)-(STILE==3?(ax-.205)*-.25:0.))/(STILE==3?.026:.03)))<1.)c=STILE==3?mix(mA,mS,STILE==3?.8:.55):mS;
+    if(STILE<3&&h.z>.2){vec2 o=vec2(ax-.232,h.y-.035);float bk=max(blink,h.x*lato>0.?occ:0.);o.y+=occ*step(0.,h.x*lato)*(o.x*o.x*7.-.012);float ry=mix(.088,.011,bk);
       float k=length(o/vec2(.062,ry));
       if(modo.y>.5&&k<1.3&&bk<.5)c=vec3(.5,.49,.52);
       if(k<1.){c=vec3(.09,.05,.05);if(bk<.5&&length(o*vec2(1.,1.)-vec2(-.018*sign(h.x)*1.,.034))<.021)c=vec3(3.);}
       if(bk>.5&&k<1.)c=modo.y>.5?vec3(.85):SC;}
     float my=-.225-.05*sin(3.1416*min(ax/.16,1.))+.035*smoothstep(.1,.17,ax);
-    if(h.z>.42&&ax<.165&&abs(h.y-my)<.0115)c=SC;
-    if(h.z>.25&&ax>=.165&&ax<.265&&abs(h.y-(-.19+(ax-.165)*.55))<.0125)c=SC;
+    if(h.z>.42&&ax<.165&&abs(h.y-my)<(STILE==3?.0085:.0115))c=SC;
+    if(h.z>.25&&ax>=.165&&ax<(STILE==3?.222:.265)&&abs(h.y-(-.19+(ax-.165)*.55))<(STILE==3?.0085:.0125))c=SC;
     if(h.z>.4&&length(vec2(ax/.05,(h.y+.262)/.036))<1.&&h.y<my-.01)c=vec3(.95,.42,.45);
     if(h.z>.55&&ax<.009&&h.y<-.1&&h.y>-.23)c=SC;
     return c;}
@@ -397,6 +472,64 @@ vec3 pelo(vec3 w,vec3 n){vec3 p=body(w),h=head(p);float z=wob(p)*.018;
   if(modo.x>.5&&p.y<.5+z*3.&&p.z>-.35)return mC;
   return mA;}
 float ombra(vec3 p){float t=.06,r=1.;for(int i=0;i<16;i++){float d=map(p+L*t);r=min(r,9.*d/t);t+=clamp(d,.05,.22);if(r<.02||t>2.4)break;}return r;}
+float vh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vno(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
+/* mappa ambiente: la sala vista da Ciaki, in nove numeri per colore (z e' verso di noi, nella scena e' al contrario) */
+vec3 irr(vec3 n){n.z=-n.z;return .282095*sh[0]+.667*.488603*(sh[1]*n.y+sh[2]*n.z+sh[3]*n.x)+.25*(1.092548*(sh[4]*n.x*n.y+sh[5]*n.y*n.z+sh[7]*n.x*n.z)+.315392*(3.*n.z*n.z-1.)*sh[6]+.546274*(n.x*n.x-n.y*n.y)*sh[8]);}
+uniform float suolo;
+vec4 terra_(vec3 ro,vec3 rd){if(rd.y>-.001)return vec4(0.);
+  vec3 o=ro,d=rd;float te=.36;float c=cos(te),s=sin(te);   // il palco della scena e' visto un po' piu' dall'alto
+  float t=(suolo-o.y)/d.y;vec3 p=o+d*t;
+  // dal punto sullo schermo al punto sulle assi
+  vec3 q=vec3(p.x,suolo,(ro+rd*9.).y>9.?0.:-((ro+rd*9.).y-suolo)*2.45);
+  if(length(q.xz)>2.6)return vec4(0.);
+  float a=0.,k=1.;for(int i=1;i<6;i++){float h=.05*float(i)*float(i)*.5;a+=k*max(h-map(q+vec3(0.,h,0.)),0.);k*=.75;}a=clamp(a*1.25,0.,.74);
+  float r=1.,u=.03;for(int i=0;i<18;i++){vec3 z=q+L*u;float h=smin(ell(z-vec3(0.,.55,-.1),vec3(.62,.60,.62)),ell(z-vec3(0.,1.55,.18),vec3(.56,.62,.48)),.4);r=min(r,4.5*h/u);u+=clamp(h,.05,.25);if(r<.02||u>3.2)break;}
+  float al=max(a,.60*(1.-smoothstep(-.05,.75,r)));al*=smoothstep(2.6,1.6,length(q.xz));return vec4(vec3(.040,.014,.018)*al,al);}
+#if STILE>1
+/* ---- classico e avventura: stessa sagoma di Ciaki, piu' adulta ---- */
+#if STILE==2
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 s=vec2(1.,0.);
+  #define HH(o) fract(sin(dot(i+o,vec3(127.1,311.7,74.7)))*43758.5453)
+  return mix(mix(mix(HH(s.yyy),HH(s.xyy),f.x),mix(HH(s.yxy),HH(s.xxy),f.x),f.y),mix(mix(HH(s.yyx),HH(s.xyx),f.x),mix(HH(s.yxx),HH(s.xxx),f.x),f.y),f.z);}
+/* pelo corto: peli pettinati, seguiti lungo la loro direzione. x ciocche, y peli, z quanto e' lungo qui */
+vec3 corto(vec3 w,vec3 n){vec3 p=body(w),h=head(p),r=p,T;n.xz=R(yaw)*n.xz;float l;
+  if(min(skull(h),earD(h))<.05){r=h;n.xz=R(-hy)*n.xz;n.yz=R(-hp)*n.yz;n.xy=R(hr)*n.xy;T=normalize(h-vec3(0.,.0,.80))+vec3(0.,-.25,0.);l=mix(.30,1.,smoothstep(.20,.48,abs(h.x)))*smoothstep(.62,.25,h.z);if(earD(h)<skull(h)){T=vec3(.3*sign(h.x),1.,-.1);l=.30;}}
+  else{T=vec3(p.x*.6,-1.,-.35*step(p.z,.2));l=mix(.25,1.,smoothstep(.14,.45,p.y));}
+  T=normalize(T-n*dot(T,n)+1e-4);float a=0.,b=0.;
+  for(int i=0;i<7;i++){float k=float(i)-3.;a+=n3((r+T*k*.022)*24.);b+=n3((r+T*k*.010)*78.+9.);}
+  return vec3(clamp((a/7.-.5)*2.3+.5,0.,1.),clamp((b/7.-.5)*2.6+.5,0.,1.),l);}
+/* gli occhi del fumetto: neri, col riflesso bianco. 1 nero, 2 riflesso */
+float occhioN(vec3 h){if(h.z<.2)return 0.;float ax=abs(h.x),bk=max(blink,h.x*lato>0.?occ:0.);vec2 o=vec2(ax-.232,h.y-.035);o.y+=occ*step(0.,h.x*lato)*(o.x*o.x*7.-.012);
+  if(length(o/vec2(.062,mix(.088,.011,bk)))>1.)return 0.;return bk<.5&&length(o-vec2(-.018*sign(h.x),.034))<.021?2.:1.;}
+#endif
+#if STILE==3
+/* occhio vero: bordo scuro, iride, pupilla, luce */
+vec4 occhio(vec3 h,vec3 n,vec3 rd){float ax=abs(h.x);if(h.z<.15)return vec4(0.);vec2 o=vec2(ax-.225,h.y-.035);float bk=max(blink,h.x*lato>0.?occ:0.);
+  o.y+=o.x*.22;float ry=mix(.066,.007,bk);float k=length(o/vec2(.060,ry));if(k>1.)return vec4(0.);if(bk>.55)return vec4(.02,.012,.012,1.);
+  vec2 g=o-vec2(-.006,.004);float r=length(g);
+  vec3 c=mix(vec3(.62,.66,.05),vec3(.36,.40,.03),smoothstep(.0,.045,g.y+.02));c=mix(c,vec3(.012),smoothstep(.026,.023,r));c=mix(c,vec3(.015,.012,.012),smoothstep(.66,.74,k));if(length(g-vec2(-.016*sign(h.x),.020))<.0095)c=vec3(1.4);return vec4(c,1.);
+}
+#endif
+#if STILE>1
+float cielo_(vec3 p,vec3 n){float ao=0.,w=1.;for(int i=1;i<6;i++){float h=.045*float(i)*float(i)*.55+.02;ao+=w*max(h-map(p+n*h),0.);w*=.72;}ao=clamp(1.-1.7*ao,0.,1.);return ao*(ao*.6+.4);}
+/* tutto quello che non e' pelo: naso, collare, ciak, medaglietta, poltrona, popcorn */
+vec3 duro(vec3 p,vec3 n,vec3 rd,float mt,inout float targa){vec3 c;float vel=0.,luc=0.,ci=0.;
+  if(mt<2.5){c=vec3(.11,.085,.09)*(.85+.4*vno(head(body(p)).xy*70.));luc=.8;}else if(mt<3.5){c=vec3(.64,.085,.10);luc=.18;}else if(mt<4.5){c=vec3(.60,.10,.125);vel=1.;}
+  else if(mt<5.5){vec3 k=ck(body(p));c=vec3(.15,.145,.17);luc=.3;targa=k.z>.0?.98:1.;}
+  else if(mt<6.5){vec3 k=as(ck(body(p)));c=mod(k.x*7.+k.y*7.,1.)>.5?vec3(.93,.90,.84):vec3(.13,.125,.15);luc=.3;}
+  else if(mt<7.5){c=vec3(.85,.64,.28);luc=1.;}
+  else if(mt<8.5){vec3 k=sc(body(p));c=mod(floor((atan(k.x,k.z)/6.2832+.5)*14.),2.)>.5?vec3(.70,.13,.14):vec3(.96,.92,.84);if(k.y>.17)c=vec3(.96,.92,.84);}
+  else{vec3 k=sc(body(p));c=mix(vec3(1.,.95,.78),vec3(1.,.78,.32),smoothstep(.1,.7,sin(k.x*33.)*sin(k.z*31.+k.y*20.)));}
+  c=pow(c,vec3(2.2));if(vel>.5){vec3 k=body(p);k.y+=(1.-chair)*3.6;ci=vno(k.xy*vec2(5.,3.)+k.z*4.)-.5;c*=1.+ci*.28;if(k.z<-.7&&k.y>.05)c*=1.-.62*smoothstep(.055,.0,abs(abs(fract(k.x*2.2)-.5)-.5));}
+  float ao=cielo_(p,n),nv=max(dot(n,-rd),0.),nl=dot(n,L),sm=ombra(p+n*.02);float li=smoothstep(-.02,.9,nl)*smoothstep(.02,.45,sm);
+  vec3 am=max(irr(n),0.)*mix(ao,1.,.06)*(1.1+vel*1.4)+vel*vec3(.030,.012,.014);vec3 o=c*(luce*li*1.05+am);
+  float fr=pow(1.-nv,2.6);vec3 rf=reflect(rd,n);o+=fr*max(irr(rf),0.)*ao*(vel*vec3(.9,.30,.26)+luc*.4);
+  vec3 dc=normalize(vec3(-L.x*1.15,.55,-.62));o+=acc*smoothstep(.10,.6,dot(n,dc))*fr*(c+.1)*1.2;
+  if(luc>0.){o+=luc*luce*pow(max(dot(n,normalize(L-rd)),0.),mt<2.5?60.:46.)*sm*.42+luc*max(irr(rf),0.)*(mt>6.5?c*1.3:vec3(.045));}
+  return o;}
+#endif
+#endif
 void main(){
 #ifdef BOZZA
   // prima una bozza a quadretti: dice da dove partire e quali punti sono vuoti, così il disegno vero costa molto meno
@@ -409,16 +542,18 @@ void main(){
   float b=dot(ro-c0,rd),cc=dot(ro-c0,ro-c0)-(2.702+giro)*(2.702+giro);float q=b*b-cc;if(q<0.){gl_FragColor=vec4(0.);return;}
 #ifdef BOZZA
   float t=-b-sqrt(q),te=-b+sqrt(q);bool v=false;
-  for(int i=0;i<70;i++){float d=map(ro+rd*t);if(d<giro+.03){v=true;break;}t+=d-giro;if(t>te)break;}
+  for(int i=0;i<70;i++){float d=map(ro+rd*t);if(d<giro+(STILE==2?.075:.03)){v=true;break;}t+=d-giro;if(t>te)break;}
   if(!v){gl_FragColor=vec4(1.);return;}
   float e=floor(t/20.*65280.);gl_FragColor=vec4(floor(e/256.)/255.,mod(e,256.)/255.,0.,1.);}
 #else
-  vec4 bz=texture2D(pr,gl_FragCoord.xy/res);if(bz.r>.99){gl_FragColor=vec4(0.);return;}
+  vec4 bz=texture2D(pr,gl_FragCoord.xy/res);if(bz.r>.99){gl_FragColor=terra_(ro,rd);return;}
+#if STILE<2
   float t=max(-b-sqrt(q),(bz.r*255.*256.+bz.g*255.)/65280.*20.-.004),te=-b+sqrt(q),mn=9.,px=3.9/res.y;bool hit=false;float mt=1.;
   for(int i=0;i<84;i++){float d=map(ro+rd*t);if(d<mn){mn=d;}if(d<.0016){hit=true;mt=M;break;}t+=d;if(t>te)break;}
   if(!hit&&t<te&&mn<.008){hit=true;map(ro+rd*t);mt=M;}   // i raggi radenti finivano i passi e lasciavano puntini neri
+#if STILE==0
   vec3 ink=vec3(.14,.07,.075);float w=.022;
-  if(!hit){float a=1.-smoothstep(w-px*1.6,w,mn);gl_FragColor=vec4(ink*a,a);return;}
+  if(!hit){float a=1.-smoothstep(w-px*1.6,w,mn);gl_FragColor=vec4(ink*a,a)+terra_(ro,rd)*(1.-a);return;}
   float targa=1.;vec3 p=ro+rd*t,n=nor(p);float nv=dot(n,-rd);vec3 c;
   map(p);
   if(mt<1.5)c=pelo(p,n);else if(mt<2.5)c=vec3(.13,.09,.1);else if(mt<3.5)c=vec3(.86,.1,.17);else if(mt<4.5)c=vec3(.72,.1,.13);else if(mt<5.5){vec3 k=ck(body(p));c=vec3(.15,.15,.21);
@@ -440,6 +575,83 @@ void main(){
   float filo=1.;if(mt<1.5){vec3 k=body(p);filo=smoothstep(.22,.42,k.y)*(1.-step(.55,k.z)*step(k.y,.62));}   // sulle zampe il tratto sarebbe più sottile di un punto
   o=mix(o,ink,smoothstep(.2,.13,nv)*.85*filo);
   gl_FragColor=vec4(min(o,1.),targa);}
+#else
+  // il palco sotto le zampe raccoglie l'ombra
+  if(!hit){float a=1.-smoothstep(.004-px*.9,.004+px*.9,mn);vec4 bordo=vec4(vec3(.030,.012,.016)*a,a);gl_FragColor=bordo+terra_(ro,rd)*(1.-a);return;}
+  float targa=1.;vec3 p=ro+rd*t,n=nor(p);vec3 c;float vel=0.,luc=0.,pe=0.;
+  map(p);
+  if(mt<1.5){c=pelo(p,n);pe=1.;}else if(mt<2.5){c=vec3(.13,.09,.1);luc=1.;}else if(mt<3.5){c=vec3(.70,.07,.12);luc=.25;}else if(mt<4.5){c=vec3(.60,.085,.125);vel=1.;}else if(mt<5.5){vec3 k=ck(body(p));c=vec3(.17,.17,.22);luc=.3;
+    targa=k.z>.0?.98:1.;}
+  else if(mt<6.5){vec3 k=as(ck(body(p)));c=mod(k.x*7.+k.y*7.,1.)>.5?vec3(.95):vec3(.15,.15,.20);luc=.3;}
+  else if(mt<7.5){c=vec3(.92,.68,.26);luc=1.;}
+  else if(mt<8.5){vec3 k=sc(body(p));c=mod(floor((atan(k.x,k.z)/6.2832+.5)*14.),2.)>.5?vec3(.78,.09,.13):vec3(.96,.92,.86);if(k.y>.17)c=vec3(.96,.92,.86);}
+  else{vec3 k=sc(body(p));c=mix(vec3(1.,.95,.78),vec3(1.,.78,.32),smoothstep(.1,.7,sin(k.x*33.)*sin(k.z*31.+k.y*20.)));}
+  c=pow(c,vec3(2.2));if(pe>.5){float sa=clamp((c.r-c.b)/max(c.r,.01),0.,1.);c*=mix(vec3(1.),vec3(.88,.66,.75),smoothstep(.25,.9,sa));}vec3 n0=n;
+  // il pelo: ciocche che seguono il corpo e muovono la luce
+  float ci=0.;if(pe>.5){vec3 b=body(p),h=head(p);bool te=skull(h)<.06||earD(h)<.06;vec3 q=te?h:b;vec2 f=vec2(atan(q.x,q.z+.25)*(te?9.:8.),q.y*(te?3.6:3.2)+(te?-abs(q.x)*2.:0.));
+    ci=(vno(f*vec2(3.2,1.7)+vno(f*1.3)*1.6)-.5)+.55*(vno(f*vec2(7.5,2.6)+4.)-.5);n=normalize(n+vec3(ci*.46,-abs(ci)*.16,ci*.14));c*=1.+ci*.55;c=mix(c,c*vec3(1.05,.80,.62),clamp(-ci*1.1,0.,.6));}
+  if(vel>.5){vec3 k=body(p);k.y+=(1.-chair)*3.6;ci=vno(k.xy*vec2(5.,3.)+k.z*4.)-.5;c*=1.+ci*.28;if(k.z<-.7&&k.y>.05)c*=1.-.62*smoothstep(.055,.0,abs(abs(fract(k.x*2.2)-.5)-.5));}
+  // occlusione ambientale: quanto cielo vede ogni punto
+  float ao=0.,w=1.;for(int i=1;i<6;i++){float h=.045*float(i)*float(i)*.55+.02;ao+=w*max(h-map(p+n0*h),0.);w*=.72;}ao=clamp(1.-1.9*ao,0.,1.);ao*=ao*.6+.4;
+  float nv=max(dot(n,-rd),0.),nl=dot(n,L),sm=ombra(p+n0*.02);
+  float br=ci*.16+wob(p*.55)*.04;
+  float li=smoothstep(.0,.13,nl+br)*smoothstep(.05,.40,sm)*(.55+.27*smoothstep(.34,.42,nl+br)+.30*smoothstep(.66,.74,nl+br));   // tre campiture, bordo mosso dal pelo
+  vec3 I=max(irr(n),0.),am=I*mix(ao,1.,.06)*(1.+vel*1.5)+vel*vec3(.030,.012,.016);
+  float la=dot(am,vec3(.3,.55,.15)),qa=la/(la+.16);qa=mix(qa,floor(qa*6.+.5+br*2.)/6.,.35);am*=(.16*qa/max(1.-qa,.1))/max(la,1e-4);
+  vec3 E=luce*li+am;
+  vec3 o=c*E;
+  vec3 rimb=c*c*luce*li*.0+c*vec3(.50,.20,.10)*luce.r*.10*ao*smoothstep(.2,-.8,n.y);o+=rimb;                       // il caldo che torna su dal legno
+  // controluce della sala, preso dalla mappa ambiente
+  float fr=pow(1.-nv,2.6);vec3 rf=reflect(rd,n);vec3 R=max(irr(normalize(rf+vec3(0.,.25,-.5))),0.);
+  o+=fr*R*ao*(pe*.55*(c*1.6+.12)+vel*vec3(1.5,.45,.42)*.55+luc*.4);
+  vec3 dc=normalize(vec3(-L.x*1.15,.55,-.62));float co=smoothstep(.10,.42,dot(n,dc))*smoothstep(.62,.30,dot(n0,-rd));o+=co*acc*mix(vec3(.5),c+.12,.7)*(.35+.65*ao);
+  if(luc>0.){float sp=pow(max(dot(n,normalize(L-rd)),0.),mt<2.5?90.:46.);o+=luc*luce*sp*sm*.55+luc*max(irr(rf),0.)*(mt>6.5?c*1.4:vec3(.05));}
+  o*=espo;o=clamp(o*(2.51*o+.03)/(o*(2.43*o+.59)+.14),0.,1.);o=pow(o,vec3(1./2.2));
+  gl_FragColor=vec4(o,targa);}
+#endif
+#elif STILE==2
+  /* la via di mezzo: forma e occhi del fumetto, pelo corto e luce del palco */
+  float t=max(-b-sqrt(q),(bz.r*255.*256.+bz.g*255.)/65280.*20.-.004),te=-b+sqrt(q),mn=9.,tm=0.,px=3.9/res.y;bool hit=false;float mt=1.,mm=1.;
+  for(int i=0;i<110;i++){float d=map(ro+rd*t);if(d<mn){mn=d;tm=t;mm=M;}if(d<.0014){hit=true;mt=M;break;}t+=d*.9;if(t>te)break;}
+  float cop=1.,targa=1.,orlo=0.;
+  if(!hit){ // i peli che escono dalla sagoma
+    float lp=px*1.2;float bordo=.0085;if(mm<1.5&&mn<.03){vec3 p=ro+rd*tm;vec3 k=corto(p,nor(p));bordo=.0075+.0085*k.z*smoothstep(.30,.80,k.y);}if(mm<1.5||mm>1.5)lp=max(lp,bordo);
+    cop=1.-smoothstep(lp-px*1.2,lp,mn);if(cop<.01){gl_FragColor=terra_(ro,rd);return;}t=tm;mt=mm;orlo=1.;}
+  vec3 p=ro+rd*t,n=nor(p);vec3 o;
+  if(mt>1.5)o=duro(p,n,rd,mt,targa);
+  else{vec3 b_=body(p),h=head(b_);float oc=occhioN(h),nv=max(dot(n,-rd),0.);
+    vec3 k=corto(p,n);float pe=k.x*.5+k.y*.5-.5;
+    vec3 c=pelo(p+vec3(k.y-.5,k.x-.5,0.)*.040*k.z,n);if(oc>.5||skull(h)<.03&&h.z>.38)c=pelo(p,n);
+    c=pow(clamp(c,0.,1.),vec3(2.2));float sa=clamp((c.r-c.b)/max(c.r,.01),0.,1.);c*=mix(vec3(.86,.83,.79),vec3(.90,.56,.80),sa);
+    float ao=cielo_(p,n),nl=dot(n,L)+pe*.24*k.z,sm=ombra(p+n*.03);
+    float li=smoothstep(.02,.20,nl)*smoothstep(.08,.28,sm);
+    c*=1.+pe*mix(.22,.62,k.z);
+    vec3 am=max(irr(n),0.)*mix(ao,1.,.10);
+    o=c*(luce*li*mix(.86,1.12,smoothstep(.35,.95,nl))+am*1.35+vec3(.020,.014,.022));
+    float bo=smoothstep(.34,.10,nv);o*=1.-.55*bo*(1.-li*.6);
+    vec3 dc=normalize(vec3(-L.x*1.15,.55,-.62));o+=(acc*.9+.02)*smoothstep(.05,.5,dot(n,dc))*pow(1.-nv,2.)*(c+.06)*(.6+k.y);
+    if(oc>.5)o=oc>1.5?vec3(1.7):vec3(.006,.004,.004);}
+  o=mix(o,vec3(.022,.007,.009)+o*.04,orlo);   // un contorno sottile e scuro, che segue i peli
+  o*=espo;o=clamp(o*(2.51*o+.03)/(o*(2.43*o+.59)+.14),0.,1.);o=pow(o,vec3(1./2.2));
+  gl_FragColor=cop>.99?vec4(o,targa):vec4(o*cop,cop)+terra_(ro,rd)*(1.-cop);}
+#elif STILE==3
+  float t=max(-b-sqrt(q),(bz.r*255.*256.+bz.g*255.)/65280.*20.-.004),te=-b+sqrt(q),mn=9.,px=3.9/res.y;bool hit=false;float mt=1.;
+  for(int i=0;i<130;i++){float d=map(ro+rd*t);if(d<mn)mn=d;if(d<.0014){hit=true;mt=M;break;}t+=d*.58;if(t>te)break;}
+  if(!hit){float a=1.-smoothstep(.0,px*1.3,mn);vec4 T0=terra_(ro,rd);gl_FragColor=vec4(vec3(.03,.028,.030)*a,a)+T0*(1.-a);return;}
+  float targa=1.;vec3 p=ro+rd*t,n=nor(p);if(mt>1.5&&mt<4.5||mt>4.5){}
+  float sm=ombra(p+n*.03),ao=cielo_(p,n),nl=dot(n,L)+.16*(abs(fract((p.x+p.y*.45)*2.6)-.5)+abs(fract((p.y-p.x*.6)*3.1)-.5)-.5),nv=max(dot(n,-rd),0.);vec3 b_=body(p),h=head(b_);
+  float li=smoothstep(.10,.16,nl)*smoothstep(.12,.22,sm);
+  vec3 c;if(mt<1.5){c=pow(max(pelo(p,n),0.),vec3(2.2));float g=dot(c,vec3(.3,.59,.11));float sa=clamp((c.r-c.b)/max(c.r,.01),0.,1.);c=mix(mix(c,vec3(g),.18)*vec3(.60,.60,.52),mix(c,vec3(g),.34)*vec3(.40,.44,.34),smoothstep(.25,.9,sa));
+    /* pochi tratti chiari di pennello, come peli raccolti */
+    bool te_=skull(h)<.05;vec2 f=te_?vec2(h.x*15.+h.y*2.*sign(h.x),h.y*5.5):vec2(b_.x*9.+b_.z*8.,b_.y*4.2);vec2 id=floor(f),fr_=fract(f)-.5;float r=vh(id+3.);if(r>.66&&(te_?h.y>.10:b_.y>.25))c*=1.+.42*smoothstep(.16,.10,abs(fr_.x+(r-.8)*.6+fr_.y*.25))*smoothstep(.44,.30,abs(fr_.y));
+    vec4 oh=vec4(0.);if(te_)oh=occhio(h,n,rd);if(oh.a>.5){vec3 o=oh.rgb*(luce*.95+.10)*1.15;o*=espo;o=o/(1.+o*.6);gl_FragColor=vec4(pow(clamp(o,0.,1.),vec3(1./2.2)),1.);return;}}
+  else{vec3 o=duro(p,n,rd,mt,targa);c=o;o=mix(vec3(dot(o,vec3(.3,.59,.11))),o,.86);o*=espo;o=clamp(o*(2.51*o+.03)/(o*(2.43*o+.59)+.14),0.,1.);gl_FragColor=vec4(pow(o,vec3(1./2.2)),targa);return;}
+  vec3 am=max(irr(n*.35+vec3(0.,.35,.3)),0.);float la=dot(am,vec3(.3,.55,.15));am=mix(am,vec3(.80,1.02,.98)*la,.45)+vec3(.036,.050,.050);
+  vec3 o=c*(luce*li*1.02+am*1.55*mix(.55,1.,smoothstep(.25,.55,ao)));
+  /* il filo di luce sul bordo illuminato */
+  float fuori_=smoothstep(.02,.07,map(p+rd*.42+n*.05))*smoothstep(.02,.07,map(p+rd*.95+n*.05));float ri=fuori_*smoothstep(.40,.31,nv)*smoothstep(-.05,.18,dot(n,normalize(vec3(L.x,.75,-.35))));o=mix(o,(luce*.55+acc*.5+.10)*(c*.8+.35),ri*.85);
+  o*=espo;o=clamp(o*(2.51*o+.03)/(o*(2.43*o+.59)+.14),0.,1.);gl_FragColor=vec4(pow(o,vec3(1./2.2)),targa);}
+#endif
 #endif
 </script>
 <script type="x-shader/x-fragment" id="liscio">
@@ -485,19 +697,45 @@ function nomeGiorno(g, lungo) {
 
 /* ---- ricerca tollerante agli errori di battitura ---- */
 const semplice = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-function distanza(a, b) {
-  let r = [...Array(b.length + 1).keys()];
+function distanza(a, b) {   // lettere sbagliate, mancanti, in più o scambiate tra loro
+  let prima, r = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) {
-    let p = r[0]; r[0] = i;
-    for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(r[j] + 1, r[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; }
+    const n = [i];
+    for (let j = 1; j <= b.length; j++) {
+      n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], prima[j - 2] + 1);
+    }
+    prima = r; r = n;
   }
   return r[b.length];
 }
-function corrisponde(film, domanda) {
-  const testo = semplice([...film.alias, film.regia].join(" ")), parole = testo.split(" ");
-  return semplice(domanda).split(" ").every(q => testo.includes(q) || (q.length > 3 &&
-    parole.some(p => distanza(q, p.slice(0, Math.max(q.length, Math.min(p.length, q.length + 1)))) <= (q.length > 6 ? 2 : 1))));
+function corrisponde(film, domanda) {   // scritto giusto, anche solo in parte o senza spazi
+  const testo = semplice([...film.alias, film.regia].join(" ")), q = semplice(domanda), unito = q.replace(/ /g, "");
+  return q.split(" ").every(p => testo.includes(p)) || (unito.length > 3 && testo.replace(/ /g, "").includes(unito));
 }
+const errori = n => n < 4 ? 0 : n < 6 ? 1 : n < 9 ? 2 : 3;   // quanti se ne perdonano in una parola lunga n
+function vicinanza(testo, domanda) {   // 0 = uguale, più alto = più diverso, Infinity = un'altra cosa
+  const parole = semplice(testo).split(" ").filter(Boolean), tutte = semplice(domanda).split(" "), q = tutte.filter(p => p.length > 3);
+  let somma = 0;
+  for (const p of q) {
+    let d = Infinity;
+    for (const w of parole) if (w.length > 2) for (const n of new Set([p.length - 1, p.length, p.length + 1, w.length]))   // anche la parola scritta a metà
+      if (n >= Math.min(p.length, 4) - 1 && n <= w.length) d = Math.min(d, distanza(p, w.slice(0, n)) + (w[0] !== p[0]) * .5);
+    if (d > errori(p.length) + .5) return Infinity;
+    somma += d / p.length;
+  }
+  return q.length && somma / q.length < .28 ? somma / q.length : Infinity;
+}
+function simili(domanda, film) {   // quando nessun titolo è scritto così: i più vicini e che cosa si voleva dire
+  const v = film.map(f => {
+    const voci = [...f.alias.map(a => ({ d: vicinanza(a, domanda), nome: bello(f.titolo) })), ...(f.regia || "").split(",").map(n => ({ d: vicinanza(n, domanda) + .02, nome: n.trim() }))];
+    return { f, ...voci.reduce((x, y) => y.d < x.d ? y : x) };
+  });
+  const meglio = Math.min(...v.map(x => x.d));
+  return meglio === Infinity ? [] : v.filter(x => x.d <= meglio + .03).sort((x, y) => x.d - y.d);
+}
+const corto_ = t => t.length > 26 ? t.split(/[:.(]| [-–] /)[0].trim() : t;
+let forse = "", forseDetto = "";
 
 /* ---- filtri ---- */
 const euro = n => n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -528,10 +766,26 @@ function menuFiltri() {
     + `<div class="fondo"><button class="link" id="azzera">Togli filtri</button><button class="pieno-b" id="chiudi-filtri">Mostra i film</button></div>`;
   $("filtri").scrollTop = alto;
   const n = nFiltri();
-  $("apri-filtri").textContent = n ? `Filtra per… (${n})` : "Filtra per…";
-  $("apri-filtri").classList.toggle("attivo", !!n);
+  for (const id of ["apri-filtri", "filtra-casa"]) { scrivi($(id), n ? `Filtra per${id === "filtra-casa" ? "" : "…"} (${n})` : "Filtra per…"); $(id).classList.toggle("attivo", !!n); }
 }
-function mostraFiltri(si) { $("filtri").hidden = !si; $("apri-filtri").setAttribute("aria-expanded", si); }
+function appendi() {   // i menu della prima pagina stanno sotto i loro tasti, anche quando la tastiera si chiude e i tasti si spostano
+  const sotto = e => e.offsetTop + e.offsetHeight, p = Q(".pannello:not([hidden])"), f = $("filtri");
+  if (p) p.style.top = sotto($("menu")) - 17 + "px";
+  if (!f.hidden && filtriInCasa()) { const y = sotto(Q(".barra")) + 6; f.style.top = y + "px"; f.style.maxHeight = `calc(100cqh - ${$("ui").offsetTop + y + 24}px)`; }
+}
+new ResizeObserver(appendi).observe($("ui"));
+new ResizeObserver(() => $("tel").style.setProperty("--gemma", $("gemma").offsetHeight + "px")).observe($("gemma"));
+const filtriInCasa = () => $("filtri").parentNode === $("ui");
+function mostraFiltri(si, casa) {   // lo stesso menu serve ai due tasti: si sposta sotto quello toccato
+  const f = $("filtri");
+  if (si) {
+    if (casa !== filtriInCasa()) (casa ? $("ui") : Q(".filtra")).append(f);
+    f.style.top = f.style.maxHeight = "";
+    if (casa) $("ui").classList.add("sopra");
+  }
+  f.hidden = !si; appendi();
+  for (const id of ["apri-filtri", "filtra-casa"]) $(id).setAttribute("aria-expanded", !!si && (id === "filtra-casa") === casa);
+}
 async function chiediPosti(g) { // i posti dei giorni lontani si leggono solo quando servono
   if (Date.now() - (chiesti[g] || 0) < 6e5) return;
   chiesti[g] = Date.now();
@@ -596,7 +850,7 @@ const saleComplete = x => perCinema(x.ora_).map(([c, ss]) => `<section class="sa
 /* la schedina del carosello: due cinema e due orari ciascuno, il resto toccandola */
 function righeScheda(x) {
   const sale = perCinema(x.ora_), viste = sale.slice(0, 2);
-  const meglio = ss => { const buoni = ss.filter(s => s.stato !== "esaurito" && bastano(s) !== false), sera = giorno === chiaveGiorno(Date.now()) || $("da").value || $("a").value ? [] : buoni.filter(s => s.ora >= "18:00");
+  const meglio = ss => { const buoni = ss.filter(s => s.stato !== "esaurito" && bastano(s) !== false), sera = perOrario || giorno === chiaveGiorno(Date.now()) || $("da").value || $("a").value ? [] : buoni.filter(s => s.ora >= "18:00");
     return (sera.length ? sera : buoni.length ? buoni : ss).slice(0, 2); };
   const quante = viste.reduce((n, [, ss]) => n + meglio(ss).length, 0);
   return viste.map(([c, ss]) => {
@@ -674,9 +928,10 @@ function disegna() {
   bPosti.textContent = `Posti: ${quanti()}`; bPosti.classList.toggle("attivo", quanti() > 1);
   bDove.textContent = `Dove? ${tutti ? "ovunque" : accesi === 1 ? "1 cinema" : `${accesi} cinema`}`; bDove.classList.toggle("attivo", !tutti);
 
-  const schede = [];
+  const schede = [], inCartellone = new Set(futuri.map(s => s.film)), quasi = !semplice(q) || dati.film.some(f => inCartellone.has(f.id) && corrisponde(f, q)) ? null
+    : simili(q, dati.film.filter(f => inCartellone.has(f.id)));
   for (const f of dati.film) {
-    if ((q && !corrisponde(f, q)) || !piace(f)) continue;
+    if ((q && !(quasi ? quasi.some(x => x.f === f) : corrisponde(f, q))) || !piace(f)) continue;
     const suoi = futuri.filter(s => s.film === f.id && !spente.has(s.cinema));
     const ora_ = suoi.filter(s => passa(s, giorno));
     const altri = q ? [...new Set(suoi.map(s => s.giorno))].filter(g => g !== giorno && suoi.some(s => passa(s, g))) : [];
@@ -685,17 +940,23 @@ function disegna() {
   const gruppo = quanti() > 1, sicuro = x => x.ora_.some(s => bastano(s));
   schede.sort((x, y) => (!x.ora_.length - !y.ora_.length) || (gruppo ? sicuro(y) - sicuro(x) : 0) || y.ora_.length - x.ora_.length || x.f.titolo.localeCompare(y.f.titolo, "it"));
 
+  // senza ricerca né filtri comanda l'orologio: prima il film con la proiezione più vicina, in fondo quelli esauriti
+  perOrario = !q && !nFiltri() && !conOrario && !gruppo;   // la scelta dei cinema resta salvata: non è una ricerca
+  if (perOrario) { const prima = x => Math.min(9e15, ...x.ora_.filter(s => s.stato !== "esaurito").map(s => s.inizio)); schede.sort((x, y) => prima(x) - prima(y)); }
+  if (quasi) schede.sort((x, y) => quasi.findIndex(z => z.f === x.f) - quasi.findIndex(z => z.f === y.f));
+  proponi(quasi && schede.length ? quasi.find(z => z.f === schede[0].f).nome : "");
+
   const conPosto = schede.filter(x => x.ora_.length).length;
   const quando = nomeGiorno(giorno, true).toLowerCase();
   const fascia = !conOrario ? "" : a ? `, ${da ? "dalle " + da + " alle" : "entro le"} ${a}` : `, dalle ${da}`;
   const liberi = schede.filter(x => x.ora_.some(s => s.stato !== "esaurito")).length;
   const certi = schede.filter(sicuro).length, dubbi = conPosto - certi, mancano = gruppo && schede.some(x => x.ora_.some(daLeggere));
   $("ignoti-riga").hidden = !gruppo;
-  scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
+  scrivi($("esito"), (!conPosto ? "" : !gruppo ? `${conPosto} film ${quando}${fascia}${perOrario && conPosto > 1 ? `, in ordine di orario:\n${giorno === oggi ? "per primo quello che comincia tra meno" : "dal primo che comincia all'ultimo"}` : ""}` : !certi ? `${dubbi} film ${quando}${fascia}, posti da verificare` : `${certi} film ${quando}${fascia} con almeno ${quanti()} posti${dubbi ? `, altri ${dubbi} da verificare` : ""}`)
     + (mancano ? ". Leggo i posti che mancano…" : ""));
-  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? "nessun film trovato" : q ? `${schede.length} ${schede.length === 1 ? "film trovato: scorri verso l'alto per vederlo" : "film trovati: scorri verso l'alto per vederli"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
-    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"},\nscorri verso l'alto per vedere quali!`
-    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film,\nscorri verso l'alto per vedere qual${liberi === 1 ? "e" : "i"}!`);
+  scrivi($("invito-testo"), !dati.spettacoli.length ? "sto leggendo i cinema…" : !schede.length ? (nFiltri() ? "nessun film con questi filtri" : "nessun film trovato") : forse ? `${schede.length} film ${schede.length === 1 ? "simile" : "simili"}` : q ? `${schede.length} ${schede.length === 1 ? "film trovato" : "film trovati"} :)` : !conPosto ? `nessun film ${quando}${fascia}`
+    : gruppo ? `${quando}: ${certi || dubbi} film ${certi ? `con almeno ${quanti()} posti` : "con posti da verificare"}`
+    : `${quando}${fascia && fascia.slice(1)} ${liberi === 1 ? "è disponibile 1" : `sono disponibili ${liberi}`}\u00a0film`);
   scrivi($("data"), new Date(giorno + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }));
   if (mancano) chiediPosti(giorno);
   menuFiltri(); gemma();
@@ -706,6 +967,7 @@ function disegna() {
   $("apri-elenco").hidden = !schede.length;
   $("lista").innerHTML = schede.map(schedaFilm).join("") || vuota;
   componi(schede, JSON.stringify([q, giorno, da, a, $("finire").checked, quanti(), $("ignoti").checked, [...spente], [...tipi], [...origini], [...generi]]));
+  cuci();
   $("fonti").innerHTML = Object.values(dati.cinema).map(c => `<li><a href="${indirizzo(c.sito)}" target="_blank" rel="noopener">${esc(c.nome)}</a> (${esc(c.zona)}): ${
     c.letto ? (c.errore ? `<span class="guasto">il sito non ha risposto, orari fermi alle ${ora(c.letto * 1000)} di ${nomeGiorno(chiaveGiorno(c.letto * 1000), true).toLowerCase()}.</span>` : `orari letti alle ${ora(c.letto * 1000)}.`)
       : c.errore ? `<span class="guasto">il sito non ha risposto, orari non disponibili.</span>` : "in lettura…"} ${esc(c.nota)}</li>`).join("")
@@ -774,127 +1036,88 @@ async function apri(id) {
 const Q = s => document.querySelector(s), tel = $("tel"), pila = $("pila"), cane = $("cane"), foglio = $("foglio");
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, mod = (a, n) => ((a % n) + n) % n;
 const ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-/* ---- il sipario: velluto vero. Il colore sta sotto, qui si calcolano solo luci e ombre delle pieghe ---- */
-const onda = (x, s) => Math.sin(x * 1.7 + s) * .5 + Math.sin(x * 3.1 + s * 2.3) * .3 + Math.sin(x * 6.7 + s * 4.1) * .2;
-const GRANA = (() => { // rumore morbido 128x128 che si ripete: il pelo schiacciato del velluto
-  const n = 128, a = new Float32Array(n * n); let r = 7;
-  const caso = () => (r = (r * 16807) % 2147483647) / 2147483647;
-  for (const [p, f] of [[8, .5], [16, .3], [64, .2]]) {
-    const b = Array.from({ length: p * p }, caso), l = n / p;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const x = i / l, y = j / l, X = x | 0, Y = y | 0, u = x - X, v = y - Y, s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v), q = (c, d) => b[(d % p) * p + c % p];
-      a[j * n + i] += f * ((q(X, Y) * (1 - s) + q(X + 1, Y) * s) * (1 - t) + (q(X, Y + 1) * (1 - s) + q(X + 1, Y + 1) * s) * t);
-    }
-  }
-  return (x, y) => a[((y | 0) & 127) * 128 + ((x | 0) & 127)];
-})();
-const NODO = .6;   // a che altezza il cordone raccoglie il telo
-/* bordo(v): dove finisce il telo (0-1). fondo(s, q): dove finisce in basso la mantovana */
-function velluto(w, h, pieghe, bordo, fondo, seme) {
-  const c = document.createElement("canvas"), m = document.createElement("canvas");
-  c.width = m.width = w; c.height = m.height = h;
-  const x = c.getContext("2d"), y = m.getContext("2d"), D = x.createImageData(w, h), F = y.createImageData(w, h), d = D.data, f = F.data, un = w / (fondo ? 394 : 140);
-  const tagli = [0]; for (let i = 0; i < pieghe; i++) tagli.push(tagli[i] + 1 + .42 * onda(i * 2.3, seme));
-  const tot = tagli[pieghe];
-  for (let j = 0; j < h; j++) {
-    const v = j / h, e = bordo ? bordo(v) * w : w, stretta = bordo ? Math.exp(-(((v - NODO) / .07) ** 2)) : 0;
-    const w1 = .02 * onda(v * 3.1, seme), w2 = .016 * onda(v * 4.3, seme + 3), cima = bordo ? .3 + .7 * ss(.05, .2, v) : .62 + .38 * ss(0, .4, v);
-    let k = 0;
-    for (let i = 0; i < w && i <= e; i++) {
-      const u = i / e, s = Math.min(tot - .001, Math.max(0, (u + (fondo ? w1 * .1 : w1 * Math.sin(u * 9) + w2 * Math.sin(u * 5 + 1)) * u * (1 - u) * 4) * tot));
-      while (k < pieghe - 1 && s > tagli[k + 1]) k++;
-      while (k > 0 && s < tagli[k]) k--;
-      const q = (s - tagli[k]) / (tagli[k + 1] - tagli[k]), fine = fondo ? h * fondo(k + q, q) : h;
-      if (j > fine) continue;
-      const n = (j * w + i) * 4; f[n + 3] = 255;
-      // la piega è un cilindro schiacciato, con una seconda increspatura più sottile che va e viene
-      const fa = seme + k * 2.4, on = Math.sin(Math.PI * q), forza = .55 + .35 * Math.sin(fa * 1.7) + .3 * stretta;
-      let nx = -Math.cos(Math.PI * q) * (.86 + .1 * Math.sin(fa)) + .3 * forza * Math.sin(q * 12.5 + fa + v * 3.5) * on;
-      nx = Math.max(-.97, Math.min(.97, nx));
-      const nz = Math.sqrt(1 - nx * nx), cavo = Math.min(1, .12 + 1.25 * Math.pow(on, .62));
-      // il pelo: macchie allungate in verticale che prendono la luce in modo diverso
-      const g1 = GRANA(i / un * 1.5 + k * 31, j / un * .55), g2 = GRANA(i / un * 5, j / un * 2.2 + 40), pelo = (g1 - .5) * 1.25 + (g2 - .5) * .5;
-      const luce_ = Math.max(0, nx * .5 + nz * .78), orlo = Math.pow(1 - nz, 1.4);   // il velluto brilla dove la stoffa si gira
-      let L = cavo * (.2 + .82 * luce_ * (1 + .55 * pelo) + orlo * (nx > 0 ? .75 : .3) * (1 + 1.1 * pelo)) * cima;
-      if (bordo) {
-        L *= 1 - .4 * stretta * (1 - on * .6);                      // al cordone le pieghe si stringono e si scuriscono
-        const giro = v - NODO + .03 * (1 - u) ** 1.6; if (giro > 0) L *= 1 - .5 * ss(0, .012, giro) * Math.exp(-giro * 26);
-        L *= .72 + .28 * ss(1, .8, v);
-        const o = e - i; if (o < 5 * un) L *= .55 + .45 * o / (5 * un);
-      } else { const o = (fine - j) / un; if (o < 13) L *= .5 + .5 * Math.max(0, o - 7) / 6; }
-      if (L < 1) d[n + 3] = 255 * Math.min(.93, 1 - L);
-      else { d[n] = 255; d[n + 1] = 214; d[n + 2] = 196; d[n + 3] = Math.min(105, 150 * (L - 1)); }
-      if (!(L < 1)) continue;
-      d[n] = 7; d[n + 1] = 2; d[n + 2] = 5;
-    }
-  }
-  x.putImageData(D, 0, 0); y.putImageData(F, 0, 0);
-  if (bordo) cordone(x, w, h, bordo); else frangia(x, w, h, pieghe, tagli, tot, fondo, un);
-  return [c, `url(${m.toDataURL()})`];
+/* ---- il teatro: tre immagini dipinte prima (`strumenti/scena`). La sala c'è due volte, con la luce della locandina spenta
+   e piena: la scheda grafica le fonde canale per canale, così palco e tende prendono il colore del film senza ridisegnare niente ---- */
+const teatro = $("teatro"), SCENA = { casa: null, buia: null, chiara: null };
+const LUCI = {"casa":[[1.7042,0.7968,0.4709],[-0.5487,0.1591,0.2486],[0.0327,-0.1151,-0.1535],[-0.0022,-0.0044,-0.0004],[0.0356,0.0131,0.005],[-0.9448,-0.5052,-0.2581],[-1.011,-0.4949,-0.2199],[0.0262,0.0064,0.0036],[-1.6586,-0.8116,-0.3958]],"buia":[[0.1448,0.0693,0.1008],[-0.0042,0.0092,0.012],[-0.0099,-0.0342,-0.083],[0.0134,-0.0003,0.0002],[0.0093,0.0015,0.0003],[-0.0385,-0.021,-0.0024],[-0.0094,0.005,0.0296],[0.0162,-0.0009,-0.0001],[-0.0116,-0.0058,0.0158]],"chiara":[[0.1835,0.0891,0.1155],[-0.0143,0.0065,0.0136],[0.0312,-0.0119,-0.0653],[0.0041,-0.0057,-0.0042],[0.0121,0.0017,-0.0008],[-0.04,-0.0183,0.0037],[0.0146,0.0201,0.042],[0.0042,-0.0086,-0.0064],[-0.0178,-0.0089,0.0138]]};   // la luce che arriva a Ciaki in ogni scena, in nove numeri per colore
+let gt = null, Ut = null, eraTeatro = "", daControllare = 0, rifatte = 0;
+function misuraTeatro(W, H) {
+  const d = Math.min(devicePixelRatio || 1, 2.25), w = Math.round(W * d), h = Math.round(H * d);
+  if (w && h && (teatro.width !== w || teatro.height !== h)) { teatro.width = w; teatro.height = h; daControllare = 8; }
 }
-const ORO = ["#3f2810", "#6e4a1f", "#9c7034", "#c79a52", "#ecca86"];
-/* un fascio di fili dorati, ognuno con la sua luce */
-function fili(x, x0, y0, l0, x1, l1, lung, quanti, s, curva = 0) {
-  x.lineCap = "round";
-  for (let i = 0; i < quanti; i++) {
-    const z = (i * 7919 % quanti) / (quanti - 1), a = z * 2 - 1, r = onda(i * 1.9, 3), chiaro = 1 - Math.abs(a + .25) * .95 + r * .6;
-    x.strokeStyle = ORO[Math.max(0, Math.min(4, Math.round(1.6 + chiaro * 2.2)))]; x.lineWidth = s * (.8 + .4 * Math.abs(r));
-    x.beginPath(); x.moveTo(x0 + a * l0, y0 + curva * (1 - a * a));
-    x.quadraticCurveTo(x0 + a * l1 * 1.02, y0 + lung * .35, x1 + a * l1 + r * 1.5 * s, y0 + lung * (1 + r * .025) - a * a * lung * .03); x.stroke();
+function preparaTeatro() {
+  eraTeatro = ""; Ut = null; misuraTeatro(tel.clientWidth, tel.clientHeight); gt = teatro.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: /Android/.test(navigator.userAgent) });
+  if (!gt) return $("sala").classList.add("ferma");
+  const p = gt.createProgram();
+  for (const [t, s] of [[gt.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [gt.FRAGMENT_SHADER, $("teatro-luce").textContent.trim()]]) { const h = gt.createShader(t); gt.shaderSource(h, s); gt.compileShader(h); gt.attachShader(p, h); }
+  gt.bindAttribLocation(p, 0, "a"); gt.linkProgram(p);
+  if (!gt.getProgramParameter(p, gt.LINK_STATUS)) { console.error("Teatro:", gt.getAttachedShaders(p).map(h => gt.getShaderInfoLog(h)).join(" ")); gt = null; return $("sala").classList.add("ferma"); }
+  gt.useProgram(p); gt.bindBuffer(gt.ARRAY_BUFFER, gt.createBuffer()); gt.bufferData(gt.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gt.STATIC_DRAW);
+  gt.enableVertexAttribArray(0); gt.vertexAttribPointer(0, 2, gt.FLOAT, false, 0, 0);
+  Ut = {}; for (const n of ["casa", "buia", "chiara", "mis", "col", "pq", "fc", "fs"]) Ut[n] = gt.getUniformLocation(p, n);
+  Object.keys(SCENA).forEach((n, i) => {
+    const t = gt.createTexture(); gt.uniform1i(Ut[n], i); gt.activeTexture(gt.TEXTURE0 + i); gt.bindTexture(gt.TEXTURE_2D, t);
+    for (const [k, v] of [[gt.TEXTURE_MIN_FILTER, gt.LINEAR], [gt.TEXTURE_MAG_FILTER, gt.LINEAR], [gt.TEXTURE_WRAP_S, gt.CLAMP_TO_EDGE], [gt.TEXTURE_WRAP_T, gt.CLAMP_TO_EDGE]]) gt.texParameteri(gt.TEXTURE_2D, k, v);
+    gt.texImage2D(gt.TEXTURE_2D, 0, gt.RGB, 1, 1, 0, gt.RGB, gt.UNSIGNED_BYTE, new Uint8Array([20, 7, 11]));
+    const metti = im => { if (!gt || gt.isContextLost()) return; gt.activeTexture(gt.TEXTURE0 + i); gt.bindTexture(gt.TEXTURE_2D, t); gt.texImage2D(gt.TEXTURE_2D, 0, gt.RGB, gt.RGB, gt.UNSIGNED_BYTE, im); eraTeatro = ""; if (n === "casa") teatro.style.opacity = 1; };
+    if (SCENA[n]?.naturalWidth) metti(SCENA[n]); else { const im = SCENA[n] = new Image(); im.onload = () => metti(im); im.src = `scena/${n}.jpg`; }
+  });
+}
+preparaTeatro();
+teatro.addEventListener("webglcontextlost", e => { e.preventDefault(); gt = null; });
+teatro.addEventListener("webglcontextrestored", preparaTeatro);
+/* le immagini sono per uno schermo di 402 x 874 punti: su misure diverse la parte alta segue l'insegna, quella bassa i piedi di Ciaki, e si allunga solo il mezzo */
+function disegnaTeatro(W, H, col, insegna, piedi, tasti) {
+  if (!gt) return;
+  misuraTeatro(W, H);
+  const u = W / 402, w = teatro.width, h = teatro.height, q = ss(.25, .75, P), z = calma ? 0 : P;
+  const v = { mis: [w, h, W / u, H / u], col: col.map(x => cl(x)), pq: [q, 1 + .10 * z, 1.08 - .08 * z], fc: [insegna / u - 128, 190, 640, piedi / u - 800], fs: [Math.min(0, tasti / u - 80), 100, 655, H / u - 874] };
+  const ora = JSON.stringify(v, (k, x) => typeof x === "number" ? Math.round(x * 1000) / 1000 : x);
+  if (ora === eraTeatro) return;
+  eraTeatro = ora;
+  gt.viewport(0, 0, w, h);
+  for (const n in v) gt["uniform" + v[n].length + "f"](Ut[n], ...v[n]);
+  gt.drawArrays(gt.TRIANGLES, 0, 3);
+  if (daControllare > 0 && C) {   // senza antialias alcuni Android danno una tela tagliata, grande quanto quella di Ciaki: se l'angolo è vuoto si rifà
+    const p = new Uint8Array(4); gt.readPixels(w - 2, h - 2, 1, 1, gt.RGBA, gt.UNSIGNED_BYTE, p);
+    eraTeatro = "";
+    if (p[3] || gt.isContextLost()) daControllare--; else if (++rifatte < 20) { teatro.width = teatro.height = 1; } else daControllare = 0;
   }
 }
-/* corda ritorta lungo una curva */
-function corda(x, p0, p1, p2, g) {
-  const L = Math.hypot(p2[0] - p0[0], p2[1] - p0[1]) * 1.06, n = Math.ceil(L / (g * .42));
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, a = (1 - t) ** 2, b = 2 * t * (1 - t), c = t * t, X = a * p0[0] + b * p1[0] + c * p2[0], Y = a * p0[1] + b * p1[1] + c * p2[1];
-    const an = Math.atan2(2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]), 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]));
-    x.save(); x.translate(X, Y); x.rotate(an + .95);
-    const G = x.createLinearGradient(0, -g * .62, 0, g * .62); G.addColorStop(0, ORO[1]); G.addColorStop(.3, ORO[4]); G.addColorStop(.6, ORO[2]); G.addColorStop(1, ORO[0]);
-    x.fillStyle = G; x.beginPath(); x.ellipse(0, 0, g * .62, g * .27, 0, 0, 7); x.fill(); x.restore();
+
+/* ---- il bordo cucito: una linea a zigzag tratteggiata lungo il contorno, sempre con un numero intero di punte ---- */
+const cuciti = new Map();
+function cucito(w, h, r, amp, passo) {
+  const k = [w, h, r, amp].join(); if (cuciti.has(k)) return cuciti.get(k);
+  const a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, per = 2 * a + 2 * b + 4 * q, n = Math.max(8, Math.round(per / passo)) * 2;
+  const pt = (s, e) => {   // il punto a distanza s lungo il contorno, e punti più dentro
+    s = (s % per + per) % per; const g = (cx, cy, an) => [cx + (r - e) * Math.cos(an), cy + (r - e) * Math.sin(an)];
+    if (s < a) return [r + s, e]; s -= a; if (s < q) return g(w - r, r, -Math.PI / 2 + s / r || 0); s -= q; if (s < b) return [w - e, r + s]; s -= b; if (s < q) return g(w - r, h - r, s / r); s -= q;
+    if (s < a) return [w - r - s, h - e]; s -= a; if (s < q) return g(r, h - r, Math.PI / 2 + s / r); s -= q; if (s < b) return [e, h - r - s]; return g(r, r, Math.PI + (s - b) / r);
+  };
+  let d = ""; for (let i = 0; i < n; i++) d += (i ? "L" : "M") + pt(a / 2 + i * per / n, i % 2 ? 2.2 + amp : 2.2).map(v => v.toFixed(2)).join(" ");
+  const tr = Math.hypot(per / n, amp) / 2, u = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}Z" fill="none" stroke="${c}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(tr * .56).toFixed(2)} ${(tr * .44).toFixed(2)}" stroke-dashoffset="${(tr * .28).toFixed(2)}"/></svg>`)}")`;
+  const o = [u("#8c3a2c"), u("#e2bb7c")]; cuciti.set(k, o); return o;
+}
+const cuciti_ = new WeakSet(), sarto = new ResizeObserver(voci => {
+  for (const { target: e } of voci) {
+    const w = e.offsetWidth, h = e.offsetHeight, k = w + "x" + h; if (!w || !h || e.cuc === k) continue; e.cuc = k;
+    const piccolo = e.classList.contains("ora"), c = cucito(w, h, Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, w / 2, h / 2), piccolo ? 3 : 3.9, piccolo ? 7.5 : 9);
+    e.style.setProperty("--cuc", c[0]); e.style.setProperty("--cuc2", c[1]);
   }
-}
-function cordone(x, w, h, bordo) {
-  const u = w / 140, e = bordo(NODO) * w, X = e - 11 * u, Y = NODO * h;
-  x.save(); x.shadowColor = "#000b"; x.shadowBlur = 5 * u; x.shadowOffsetY = 3 * u;
-  x.fillStyle = ORO[0]; x.beginPath(); x.moveTo(0, Y - 45 * u); x.quadraticCurveTo(X * .5, Y - 12 * u, X, Y + 1 * u); x.lineTo(e, Y - 3 * u); x.lineTo(X, Y + 4 * u); x.quadraticCurveTo(X * .5, Y - 5 * u, 0, Y - 38 * u); x.fill(); x.restore();
-  corda(x, [-4, Y - 44 * u], [X * .5, Y - 11 * u], [X, Y], 5.2 * u); corda(x, [-4, Y - 38.5 * u], [X * .5, Y - 5.5 * u], [X, Y + 4.5 * u], 5.2 * u);
-  corda(x, [X, Y + 2 * u], [X + 7 * u, Y + 1 * u], [e + 1 * u, Y - 5 * u], 5.2 * u);
-  // la nappa: due fili, la testa tornita, la fascia e la frangia
-  x.save(); x.shadowColor = "#000a"; x.shadowBlur = 7 * u; x.shadowOffsetX = -2 * u; x.shadowOffsetY = 4 * u;
-  x.fillStyle = ORO[1]; x.fillRect(X - 11 * u, Y + 47 * u, 22 * u, 40 * u); x.restore();
-  corda(x, [X - 2 * u, Y + 5 * u], [X - 7 * u, Y + 14 * u], [X - 1 * u, Y + 23 * u], 2.7 * u); corda(x, [X + 2 * u, Y + 5 * u], [X + 7 * u, Y + 14 * u], [X + 1 * u, Y + 23 * u], 2.7 * u);
-  fili(x, X, Y + 44 * u, 8 * u, X, 12 * u, 47 * u, 90, .8 * u, 3 * u);
-  const G = x.createLinearGradient(X - 9 * u, 0, X + 9 * u, 0); [[0, 1], [.32, 4], [.55, 3], [.85, 1], [1, 0]].forEach(([p, i]) => G.addColorStop(p, ORO[i]));
-  x.fillStyle = G; x.beginPath(); x.moveTo(X - 2.5 * u, Y + 20 * u); x.bezierCurveTo(X - 8 * u, Y + 25 * u, X - 7 * u, Y + 30 * u, X - 4 * u, Y + 33 * u); x.bezierCurveTo(X - 6 * u, Y + 36 * u, X - 8.500 * u, Y + 38 * u, X - 8.500 * u, Y + 44 * u);
-  x.lineTo(X + 8.5 * u, Y + 44 * u); x.bezierCurveTo(X + 8.5 * u, Y + 38 * u, X + 6 * u, Y + 36 * u, X + 4 * u, Y + 33 * u); x.bezierCurveTo(X + 7 * u, Y + 30 * u, X + 8 * u, Y + 25 * u, X + 2.5 * u, Y + 20 * u); x.fill();
-  corda(x, [X - 4.5 * u, Y + 33 * u], [X, Y + 34.5 * u], [X + 4.5 * u, Y + 33 * u], 2.6 * u); corda(x, [X - 9 * u, Y + 44 * u], [X, Y + 47.5 * u], [X + 9 * u, Y + 44 * u], 4 * u);
-  corda(x, [X - 4 * u, Y + .5 * u], [X, Y + 5 * u], [X + 5 * u, Y + 1.5 * u], 7 * u);   // il nodo
-}
-/* la passamaneria in fondo alla mantovana */
-function frangia(x, w, h, pieghe, tagli, tot, fondo, un) {
-  let k = 0;
-  for (let i = 0; i < w; i += un * .62) {
-    const s = i / w * tot; while (k < pieghe - 1 && s > tagli[k + 1]) k++;
-    const q = (s - tagli[k]) / (tagli[k + 1] - tagli[k]), Y = h * fondo(k + q, q), r = onda(i / un * .9, 2), chiaro = .25 + .75 * Math.sin(Math.PI * q) + r * .55;
-    x.strokeStyle = ORO[Math.max(0, Math.min(3, Math.round(chiaro * 2.6)))]; x.lineWidth = un * .75;
-    x.beginPath(); x.moveTo(i, Y - 6.5 * un); x.lineTo(i + r * un * .5, Y - .3 * un); x.stroke();
-    x.fillStyle = ORO[Math.max(0, Math.min(4, Math.round(chiaro * 2.7 + (Math.round(i / un / .62) % 3) * .7)))]; x.fillRect(i, Y - 8.6 * un, un * .7, 2.3 * un);
-  }
-}
-function appendi(el, [c, forma]) {
-  const tinta = document.createElement("div"), k = c.parentNode ? c.cloneNode() : c;
-  if (k !== c) k.getContext("2d").drawImage(c, 0, 0);
-  tinta.className = "tela"; tinta.style.webkitMaskImage = tinta.style.maskImage = forma;
-  el.replaceChildren(tinta, k);
-}
-{ const telo = velluto(360, 1640, 7, v => v < NODO ? .5 + .3 * (1 - v / NODO) ** 1.25 : .5 + .11 * ss(NODO, .96, v), null, 1.3);
-  document.querySelectorAll(".drappo").forEach(d => appendi(d, telo)); }
-appendi($("mant"), velluto(1100, 316, 10, null, (s, q) => .87 + .075 * Math.sin(q * Math.PI) + .02 * onda(s, 3), 4.2));
+});
+function cuci() { for (const e of document.querySelectorAll("#ui .riga .scelta, #cerca, #filtra-casa, #alto > .scelta, .filtra > .scelta, #data, .sch .ora, #gemma")) if (!cuciti_.has(e)) { cuciti_.add(e); sarto.observe(e); } }
+
 const FRASI = ["che guardiamo oggi?", "buon cinema!", "finalmente si guarda un film!", "absolute cinema!", "si va in scena!"];
 let frase = -1, tornato = false, nato = 0;
 try { frase = +(localStorage.getItem("frase") ?? -1); } catch {}
+function proponi(nome) {   // il titolo era scritto male: Ciaki dice quello che ha capito
+  const t = nome && `forse intendevi ${corto_(nome)}?`;
+  if (t === forse) return;
+  forse = t; forseDetto = ""; if ($("f2").textContent.startsWith("forse")) $("f2").classList.remove("su"); parla();
+}
 function parla() { // una frase diversa ogni volta
+  if (forse) { nato = performance.now(); $("f1").textContent = forse; $("f1").classList.remove("lungo"); return; }
   let n;
   do n = Math.floor(Math.random() * FRASI.length); while (n === frase);
   frase = n; nato = performance.now();
@@ -936,6 +1159,7 @@ const polvere = [...Array(16)].map((_, i) => {
 });
 
 /* ---- il mazzo delle schede ---- */
+let perOrario = false, sfogliato = false;   // sfogliato: è già sceso ai film, quindi non gli si cambia quello che ha davanti
 let mazzo = [], sch = [], N = 0, chiave = "", inSospeso = false;
 let pos = 0, meta = 0, vel = 0, P = 0, attuale = -1, presa = null, ap = 0, apv = 0, aperto = 0;
 const carte = new Map(), colori = new Map();
@@ -960,7 +1184,7 @@ function componi(schede, nuova) {
     return c;
   });
   if (sch.length !== pila.children.length || sch.some((c, i) => pila.children[i] !== c)) pila.replaceChildren(...sch);
-  if (daCapo) { pos = meta = vel = 0; if (aperto) chiudiFoglio(); }
+  if (daCapo || (!sfogliato && !aperto)) { pos = meta = vel = 0; sfogliato = false; if (aperto) chiudiFoglio(); }
   else {
     const qui = mazzo.findIndex(x => x.f.id === era), scarto = pos - meta;
     if (qui < 0 && aperto) chiudiFoglio();
@@ -980,8 +1204,8 @@ function testo(k) {
   sch.forEach((s, i) => s.inert = i !== k);
   for (let d = -2; d <= 2; d++) locandina(indice(k + d));
 }
-/* le locandine si caricano solo quando servono; da lì si prendono i colori dominanti */
-const BASE = { s: [28, 14, 22], m: [96, 30, 44], a: [255, 178, 110], b: [150, 60, 60], c: [90, 34, 60] };
+/* le locandine si caricano solo quando servono; da lì si prende il colore dominante */
+const BASE = [255, 178, 110];
 function locandina(k) {
   const f = mazzo[k].f, c = sch[k];
   if (c.foto || !indirizzo(f.locandina)) return;
@@ -1003,10 +1227,8 @@ function dominanti(im) {
     const peso = S * S * (M / 255) + .004, v = b[Math.floor(h * 2)] ??= [0, 0, 0, 0];
     v[0] += r * peso; v[1] += g * peso; v[2] += l * peso; v[3] += peso;
   }
-  const o = Object.values(b).sort((p, q) => q[3] - p[3]);
-  const puro = t => { const v = [0, 1, 2].map(i => t[i] / t[3]), M = Math.max(1, ...v); return v.map(n => n / M); };
-  const p1 = puro(o[0]), p2 = o[1]?.[3] > o[0][3] * .12 ? puro(o[1]) : p1, p3 = o[2]?.[3] > o[0][3] * .1 ? puro(o[2]) : p1;
-  return { s: p1.map(v => 14 + v * 26), m: p1.map(v => 24 + v * 112), a: p1.map(v => 95 + v * 160), b: p2.map(v => 30 + v * 140), c: p3.map(v => 22 + v * 105) };
+  const p = Object.values(b).sort((p, q) => q[3] - p[3])[0].slice(0, 3), M = Math.max(1, ...p);
+  return p.map(v => 95 + v / M * 160);
 }
 const colore = k => mazzo[k] && colori.get(mazzo[k].f.id) || BASE;
 
@@ -1014,13 +1236,21 @@ const colore = k => mazzo[k] && colori.get(mazzo[k].f.id) || BASE;
 let g = null, C = null, Pc = -1;
 /* i manti: cambia solo il pelo, collare e ciak restano gli stessi */
 const MANTI = {
-  classico: { nome: "Classico", mA: [.95, .5, .12], mC: [.95, .5, .12], mS: [1, .74, .42], modo: [0, 0, 0, 0] },
+  classico: { nome: "Fulvo", mA: [.95, .5, .12], mC: [.95, .5, .12], mS: [1, .74, .42], modo: [0, 0, 0, 0] },
   bianconero: { nome: "Bianco e nero", mA: [.2, .19, .23], mC: [.2, .19, .23], mS: [.62, .61, .64], modo: [0, 1, 0, 0] },
   chiaro: { nome: "Chiaro", mA: [.98, .79, .5], mC: [.98, .79, .5], mS: [1, .93, .76], modo: [0, 0, 0, 0] },
   tricolore: { nome: "Tricolore", mA: [.19, .16, .18], mC: [.85, .45, .16], mS: [.95, .58, .24], modo: [1, 0, 0, 0] },
 };
-let manto = "classico";
-try { const m = localStorage.getItem("manto"); if (Object.hasOwn(MANTI, m)) manto = m; } catch {}
+/* gli stili: stessa posa, materia diversa. Ognuno si prepara la prima volta che serve */
+const STILI = { comic: { nome: "Comic", n: 0 }, velluto: { nome: "Velluto", n: 2 }, cartapesta: { nome: "Cartapesta", n: 1 }, avventura: { nome: "Avventura", n: 3 } };
+let manto = "classico", stile = "comic";
+try { const m = localStorage.getItem("manto"), q = localStorage.getItem("stile"); if (Object.hasOwn(MANTI, m)) manto = m; if (Object.hasOwn(STILI, q)) stile = q; } catch {}
+function corpo(k) {
+  if (!(k in C.stili)) { const d = `#define STILE ${STILI[k].n}\n`, vero = C.programma(d + C.sorgente), bozza = vero && C.programma("#define BOZZA\n" + d + C.sorgente); C.stili[k] = bozza && { vero, bozza }; }
+  return C.stili[k];
+}
+let luceFilm = [1, .5, .1];   // quanta luce manda la locandina, canale per canale
+const LUCE_ = p => ({ sh: new Float32Array(LUCI.casa.flatMap((v, i) => v.map((n, c) => mix(n, mix(LUCI.buia[i][c], LUCI.chiara[i][c], luceFilm[c]), p)))), espo: mix(1.12, 1.25, p), suolo: mix(-.02, -.62, p) });
 function preparaCane() {
   C = null; g = cane.getContext("webgl", { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
   if (!g) return;
@@ -1038,8 +1268,8 @@ function preparaCane() {
     for (const [k, v] of [[g.TEXTURE_MIN_FILTER, lin], [g.TEXTURE_MAG_FILTER, lin], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v);
     return t;
   };
-  const sorgente = $("ciaki").textContent.trim(), bozza = programma("#define BOZZA\n" + sorgente), vero = programma(sorgente), liscio = programma($("liscio").textContent.trim());
-  if (!bozza || !vero || !liscio) { g = null; return; }
+  const sorgente = $("ciaki").textContent.trim(), liscio = programma($("liscio").textContent.trim());
+  if (!liscio) { g = null; return; }
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
   g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
   g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
@@ -1056,7 +1286,7 @@ function preparaCane() {
   g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
   const af = g.getExtension("EXT_texture_filter_anisotropic"); if (af) g.texParameterf(g.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   const tela = lin => ({ t: immagine(lin), f: g.createFramebuffer(), w: 0, h: 0 });
-  C = { bozza, vero, liscio, scritta, a: tela(g.NEAREST), b: tela(g.LINEAR) };
+  C = { programma, sorgente, stili: {}, liscio, scritta, a: tela(g.NEAREST), b: tela(g.LINEAR) };
 }
 function misuraTela(o, w, h) {
   if (o.w === w && o.h === h) return;
@@ -1069,14 +1299,16 @@ function disegnaCane(w, v, fw = w) {   // w: punti del modellino, fw: punti sull
   misuraTela(C.a, cw, ch); misuraTela(C.b, w, h);
   const passata = (o, tela, l, a, metti) => {
     g.bindFramebuffer(g.FRAMEBUFFER, tela); g.viewport(0, 0, l, a); g.useProgram(o.p);
-    for (const k in metti) { const q = metti[k]; if (Array.isArray(q)) g["uniform" + q.length + "f"](o.U[k], ...q); else if (typeof q === "number") g.uniform1f(o.U[k], q); }
+    for (const k in metti) { const q = metti[k]; if (k === "sh") g.uniform3fv(o.U[k], q); else if (Array.isArray(q)) g["uniform" + q.length + "f"](o.U[k], ...q); else if (typeof q === "number") g.uniform1f(o.U[k], q); }
     g.drawArrays(g.TRIANGLES, 0, 3);
-  }, tutto = { ...v, res: [w, h], celle: [cw, ch], modo, mA, mC, mS };
+  }, st = v.stile || stile, co = corpo(st);
+  if (!co) { if (st === "comic") g = C = null; else if (st === stile) { stile = "comic"; segnaPelo(); } return; }
+  const tutto = { ...LUCE_(v.P), ...v, ...(STILI[st].n ? {} : v.vecchia), res: [w, h], celle: [cw, ch], modo, mA, mC, mS };
   g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, null); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, C.scritta);
-  passata(C.bozza, C.a.f, cw, ch, tutto);
+  passata(co.bozza, C.a.f, cw, ch, tutto);
   g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, C.a.t); g.activeTexture(g.TEXTURE0);
-  g.useProgram(C.vero.p); g.uniform1i(C.vero.U.pr, 1);
-  passata(C.vero, C.b.f, w, h, tutto);
+  g.useProgram(co.vero.p); g.uniform1i(co.vero.U.pr, 1);
+  passata(co.vero, C.b.f, w, h, tutto);
   g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, C.b.t); g.activeTexture(g.TEXTURE0);
   g.useProgram(C.liscio.p); g.uniform1i(C.liscio.U.im, 1); g.uniform1i(C.liscio.U.tx, 0);
   passata(C.liscio, null, fw, fh, { passo: [1 / w, 1 / h], fuori: [fw, fh], T: v.T, P: v.P, yaw: v.yaw });
@@ -1086,25 +1318,33 @@ cane.addEventListener("webglcontextlost", e => { e.preventDefault(); g = C = nul
 cane.addEventListener("webglcontextrestored", preparaCane);
 /* quanto costa davvero un disegno su questo telefono (in millesimi, a 780 punti): decide la misura, che poi non cambia mentre Ciaki si muove */
 let costo = 7, misurato = 0;
+const costi = {};
 function misura(v) {
   const uno = new Uint8Array(4), prove = [];
   for (let i = 0; i < 4; i++) { const t = performance.now(); disegnaCane(780, v); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, uno); prove.push(performance.now() - t); }
-  costo = cl(Math.min(...prove.slice(1)), .5, 60);
+  costo = costi[stile] = cl(Math.min(...prove.slice(1)), .5, 60);
 }
 
-/* ---- tenendo premuto Ciaki si sceglie il pelo ---- */
+/* ---- tenendo premuto Ciaki si scelgono lo stile e il pelo ---- */
 function apriPelo() {
   const p = $("pelo"), sala = P > .5;
   chiudiPannelli(); zitto();
   p.className = "pannello-pelo" + (sala ? " sala-pelo" : "");
   p.style.bottom = sala ? "calc(var(--orecchie) + 6px)" : $("f1").style.bottom;
-  if (C) { const v = { ...posaFerma }, w = cane.width; for (const k in MANTI) { disegnaCane(312, { ...v, manto: k }); const x = p.querySelector(`[data-pelo="${k}"] canvas`).getContext("2d"); x.clearRect(0, 0, 120, 120); x.drawImage(cane, 83, 44, 146, 146, 0, 0, 120, 120); } ultimoCane = 0; }
   segnaPelo(); p.hidden = false;
 }
-function segnaPelo() { for (const b of $("pelo").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.pelo === manto); }
-function vesti(k) { manto = k; try { localStorage.setItem("manto", k); } catch {} segnaPelo(); ultimoCane = 0; }
-const posaFerma = { T: 0, P: 0, yaw: 0, hy: 0, hp: .03, hr: 0, blink: 0, ear: 0, wag: 0, chair: 0, sq: 1, occ: 0, pop: 0, luce: [1.1, 1.02, .9], acc: [1, .7, .43], L: [-.45, .7, .55].map(v => v / Math.hypot(.45, .7, .55)) };
-$("pelo").innerHTML = Object.entries(MANTI).map(([k, m]) => `<button data-pelo="${k}"><canvas width="120" height="120" aria-hidden="true"></canvas>${m.nome}</button>`).join("");
+function segnaPelo() {
+  const f = Object.keys(STILI), m = Object.keys(MANTI);
+  for (const b of $("pelo").querySelectorAll("button")) {
+    const q = b.dataset.stile || stile, p = b.dataset.pelo || manto;
+    b.setAttribute("aria-pressed", b.dataset.stile ? q === stile : p === manto);
+    b.firstChild.style.backgroundPosition = `${m.indexOf(p) / 3 * 100}% ${f.indexOf(q) / 3 * 100}%`;
+  }
+}
+const ricorda = (n, v) => { try { localStorage.setItem(n, v); } catch {} };
+function vesti(k) { manto = k; ricorda("manto", k); segnaPelo(); ultimoCane = 0; }
+function cambiaStile(k) { stile = k; ricorda("stile", k); segnaPelo(); costo = costi[k] ?? costo; misurato = k in costi ? 1 : 0; larga = ultimoCane = 0; }
+{ const fila = (t, n, v) => `<p>${t}</p>` + Object.entries(v).map(([k, x]) => `<button data-${n}="${k}"><span class="ritratto"></span>${x.nome}</button>`).join(""); $("pelo").innerHTML = fila("Stile", "stile", STILI) + fila("Pelo", "pelo", MANTI); }
 let premuto = 0, tenuto = false, dove = [0, 0];
 for (const b of [$("tocca"), $("tocca2")]) {
   b.addEventListener("pointerdown", v => {
@@ -1130,23 +1370,93 @@ function metti(n, v) { if (scritti.get(n) !== v) { scritti.set(n, v); tel.style.
 function attr(el, n, v) { v = String(v); const c = el.scritto ??= {}; if (c[n] !== v) el.setAttribute(n, c[n] = v); }
 const a4 = v => Math.round(v / 4) * 4;
 let larga = 0, intera = 0, fermoCane = 0, occhi = [0, 0], guarda = [0, 0], girata = 0, scelta = 0, prima = 0, ultimoCane = 0, pVecchio = -1;
-const tinte = [...document.querySelectorAll(".tinta")], drappi = [...document.querySelectorAll(".drappo")];
 const VERSO = .95;   // quanto gira la testa per guardarti dalla poltrona
-let finoA = 0, altaMant = 112, guardato = -1e4;   // dove finisce la frase, quanto è alta la mantovana
-const mantovana = $("mant"), S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - 48 - 90 - finoA) / 378 : 1), .22, .9);
-function tinge(el, k, z, taglio) {
-  const c = colore(k);
-  if (el.c !== c) { el.c = c; for (const n of "smbc") el.style.setProperty("--f" + n, c[n].map(Math.round).join(" ")); }
-  el.style.zIndex = z; el.style.clipPath = taglio;
+let finoA = 0, insegnaA = 128, tastiA = 80, guardato = -1e4;   // dove finisce la frase, dove stanno insegna e tasti
+let piede = 48, alta = 0, largaPrima = 0;   // quanto stanno in alto le zampe di Ciaki
+// il fumetto su due righe arriva a pochi punti dalla freccia, quando questa è in basso
+const S0 = H => cl(Math.min((H - 440) / 430, finoA ? (H - piede - (pel.h ? pel.h + 8 : 0) - (tel.clientWidth > 380 && H > 720 ? 63 : 61) - finoA) / 378 : 1), .22, .9);
+
+/* ---- la pellicola: ogni pezzo è uno spicchio di un grande cerchio che gira piano, da sinistra a destra ---- */
+const provini = new Map(), pezzi = [], pel = { h: 0, w: 0, n: 0, passo: 0, fase: 0, vel: 0, giro: 1, y: 0, chi: "", v: 0, carica: 0 };
+let tiro = null;   // il dito che trascina la pellicola
+function provino(f) {   // la locandina in piccolo; se ne carica una alla volta
+  const c = provini.get(f.id); if (c) return c.pronto ? c : null;
+  if (pel.carica || !indirizzo(f.locandina)) return null;
+  const n = document.createElement("canvas"), im = new Image(); n.width = 168; n.height = 196; provini.set(f.id, n); pel.carica = 1;
+  const fine = () => { pel.carica = 0; pel.v++; };
+  im.referrerPolicy = "no-referrer";
+  im.onload = () => { const k = Math.max(n.width / im.naturalWidth, n.height / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; n.getContext("2d").drawImage(im, (n.width - w) / 2, (n.height - h) * .35, w, h); n.pronto = true; fine(); };
+  im.onerror = () => { if (im.src.includes("/api/")) im.src = f.locandina; else fine(); };
+  im.src = "/api/locandina?film=" + encodeURIComponent(f.id);
+  return null;
+}
+function pezzo(c, f) {   // uno spicchio: bande nere coi buchi e in mezzo la locandina
+  const { h, passo, R } = pel, q = Math.min(devicePixelRatio || 1, 3), w = passo + 8, x = c.getContext("2d"), b = h * .135, a = passo / (2 * (R - h / 2)), sul = (an, r) => [w / 2 + r * Math.sin(an), R - r * Math.cos(an)];
+  c.width = Math.ceil(w * q); c.height = Math.ceil((h + 4) * q); c.style.width = w + "px"; c.style.height = h + 4 + "px"; c.style.marginLeft = -w / 2 + "px"; c.style.transformOrigin = `50% ${R}px`;
+  x.scale(q, q);
+  const m = a + .35 / R; x.beginPath(); x.arc(w / 2, R, R, -Math.PI / 2 - m, -Math.PI / 2 + m); x.arc(w / 2, R, R - h, -Math.PI / 2 + m, -Math.PI / 2 - m, true); x.closePath(); x.fillStyle = "#0d0809"; x.fill();
+  const lw = passo - 5, lh = h - 2 * b, lx = (w - lw) / 2; x.save(); x.beginPath(); x.roundRect(lx, b, lw, lh, 3); x.clip(); x.fillStyle = "#33161c"; x.fillRect(lx, b, lw, lh);
+  const im = f && provino(f);
+  if (im) { const k = Math.max(lw / im.width, lh / im.height); x.drawImage(im, lx + (lw - im.width * k) / 2, b + (lh - im.height * k) / 2, im.width * k, im.height * k); }
+  x.restore();
+  x.globalCompositeOperation = "destination-out"; const n = 5, bw = passo / n * .56, bh = b * .56;
+  for (const r of [R - b / 2, R - h + b / 2]) for (let i = 0; i < n; i++) { const an = ((i + .5) / n * 2 - 1) * a, [u, y] = sul(an, r); x.save(); x.translate(u, y); x.rotate(an); x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 1.2); x.fill(); x.restore(); }
+  x.globalCompositeOperation = "source-atop"; x.lineWidth = 1.6; x.strokeStyle = "#ffe9c04d"; x.beginPath(); x.arc(w / 2, R, R - .6, -Math.PI / 2 - m, -Math.PI / 2 + m); x.stroke();   // la luce del palco sul bordo
+  x.globalCompositeOperation = "source-over";
+  c.pronto = !f || !!im || !indirizzo(f.locandina);
+}
+/* il bordo interno delle tende rosse in scena/casa.jpg (904 x 1965): altezza e distanza dal lato, uguale a destra e a sinistra */
+const TENDA = [345,246,425,231,505,216,553,205,601,193,649,181,697,169,745,156,793,144,841,133,889,122,937,113,985,105,1033,99,1081,98,1097,103,1112,100,1129,93,1177,94,1225,98,1273,107,1321,116,1369,126,1417,133,1465,140,1513,145,1561,149,1760,153];
+/* il bordo dorato del drappo in alto, tra una tenda e l'altra, sulla stessa immagine */
+const DRAPPO = [246,328,256,323,270,345,284,332,298,316,312,321,326,341,341,290,354,312,368,319,382,329,396,338,410,342,424,343,438,346,452,348,466,349,480,345,494,339,508,334,522,330,536,322,550,310,564,268,578,339,592,320,606,317,620,333,634,343,648,323,658,328];
+let eraTenda = "";
+function dietroLeTende(W, H, piedi) {   // porta i bordi dall'immagine allo schermo con gli stessi conti di `disegnaTeatro`; lo zoom della sala lo fa la trasformazione, così scorrendo non si ricalcola niente
+  $("dietro").style.transform = `scale(${1 + .1 * (calma ? 0 : P)})`;
+  const chi = [W, H, piedi, insegnaA, Math.round(pel.y), pel.h].join(); if (chi === eraTenda) return; eraTenda = chi;
+  const u = W / 402, su = insegnaA / u - 128, giu = piedi / u - 800, a = 190 + su, b = Math.max(640 + giu, a + 1), v = [], sopra = [];
+  const alto = n => { const y = n * 874 / 1965; return (y < 190 ? y + su : y > 640 ? y + giu : mix(a, b, (y - 190) / 450)) * u; }, largo = n => n * W / 904;
+  for (let i = 0; i < TENDA.length; i += 2) v.push([largo(TENDA[i + 1]), alto(TENDA[i])]);
+  for (let i = 0; i < DRAPPO.length; i += 2) sopra.push([largo(DRAPPO[i]), alto(DRAPPO[i + 1])]);
+  const px = n => n.toFixed(1) + "px", sin = [...v, [v.at(-1)[0], H]];
+  $("dietro").style.clipPath = `polygon(${[...sopra, ...sin.map(([x, y]) => [W - x, y]), ...sin.reverse()].map(([x, y]) => px(x) + " " + px(y)).join()})`;
+  const m = pel.y + pel.h * .6, k = Math.max(1, v.findIndex(q => q[1] > m)), A = v[k - 1], B = v[k]; $("pellicola").style.setProperty("--te", px(mix(A[0], B[0], cl((m - A[1]) / (B[1] - A[1])))));
+}
+function pellicola(W, H, sotto, t, dt) {
+  const e = $("pellicola"), via = ss(.1, .5, P), no = P >= .62 || !pel.h || !finoA;
+  e.style.visibility = $("frecce").style.visibility = no ? "hidden" : "visible"; e.inert = $("frecce").inert = P > .3; $("frecce").style.opacity = 1 - via;
+  if (no) return;
+  pel.y = pel.y ? mix(finoA + 6, pel.y, Math.exp(-dt * 14)) : finoA + 6;   // sta sotto la frase e la segue se cambia di altezza
+  // sale insieme ai tasti, poi continua finché non è tutta dietro al drappo, e intanto si dissolve
+  const resto = Math.max(0, pel.y + pel.h + 14 - insegnaA - W / 40 - 340);
+  e.style.opacity = 1 - ss(.2, .6, P); e.style.transform = `translateY(${pel.y - ss(.08, .62, P) * 340 - ss(.36, .62, P) * resto}px)`;
+  dietroLeTende(W, H, H - sotto - piede);
+  const chi = mazzo.map(x => x.f.id).join();
+  if (chi !== pel.chi) { pel.chi = chi; pel.v++; }
+  const nuova = pel.w !== W || pel.fatta !== pel.h;
+  if (nuova) {
+    pel.w = W; pel.fatta = pel.h; pel.passo = pel.h * .74; const freccia = W * .042; pel.R = W * W / 8 / freccia + freccia / 2; pel.n = Math.ceil(W / pel.passo) + 2; pel.v++; e.style.setProperty("--pr", pel.R + "px"); e.style.setProperty("--ph", pel.h + "px");
+    pezzi.splice(0).forEach(c => c.remove());
+    for (let i = 0; i < pel.n; i++) { const c = document.createElement("canvas"); pezzi.push(c); e.prepend(c); }
+  }
+  const piano = calma ? 0 : 4.5 / pel.passo;   // da sola va piano; lanciata col dito rallenta fino a tornare al suo passo
+  if (!tiro) { pel.vel = mix(piano, pel.vel, Math.exp(-dt * 2.6)); pel.fase += pel.vel * dt; }
+  const b = Math.floor(pel.fase), giro = pel.giro = 2 * Math.asin(.5 * pel.passo / (pel.R - pel.h / 2));
+  let disegni = nuova ? pel.n : 2;   // pochi per fotogramma, così non si sente; tutti insieme quando si rifà, se no per un attimo sparirebbe
+  for (let j = 0; j < pel.n; j++) {
+    const k = j - b, c = pezzi[mod(k, pel.n)], f = N ? mazzo[mod(k, N)].f : null, id = k + "|" + (f ? f.id : "");
+    if ((c.id_ !== id || (c.v !== pel.v && (!c.pronto || c.misura !== pel.h))) && disegni) { disegni--; c.id_ = id; c.v = pel.v; c.misura = pel.h; pezzo(c, f); }
+    c.style.transform = `rotate(${(j - 1 + pel.fase - b - (pel.n - 3) / 2) * giro}rad)`;
+  }
+  for (const x of $("frecce").children) x.style.transform = `translateY(${calma ? 0 : 2.5 * Math.sin(t * 4) - 2.5}px)`;   // insieme a quella al centro, ma in basso si ferma 3 punti prima
 }
 function quadro(ms) {
   requestAnimationFrame(quadro);
   const t = ms / 1000, dt = Math.min(.05, t - prima || .016); prima = t;
   const alt = $("inizio").offsetHeight, W = tel.clientWidth, H = tel.clientHeight;
   if ($("elenco").hidden && !aperto) viaggia(ms, alt);
-  P = cl(scrollY / alt);
+  P = cl(scrollY / alt); if (P > .1) sfogliato = true;
   if (!$("elenco").hidden || scrollY > alt * 1.95 || !W) return;   // non si vede: niente lavoro, niente batteria
-  if (ms - guardato > 400 && P < .2) { guardato = ms; const f = $("invito-giu"); finoA = $("ui").offsetTop + f.offsetTop + f.offsetHeight; altaMant = mantovana.offsetHeight; }
+  if (ms - guardato > 400 && P < .2) { guardato = ms; const f = $("invito-giu"), h = Q("h1"); finoA = $("ui").offsetTop + f.offsetTop + f.offsetHeight; insegnaA = $("ui").offsetTop + h.offsetTop + h.offsetHeight / 2; tastiA = $("alto").offsetTop + 21; }
   const v0 = pos;
   if (!presa) {
     for (let i = 0; i < 4; i++) { vel += ((meta - pos) * 230 - vel * 28) * dt / 4; pos += vel * dt / 4; }
@@ -1158,29 +1468,32 @@ function quadro(ms) {
 
   // i colori scorrono da un film all'altro insieme al dito
   const pc = giro() || !N ? pos : cl(pos, 0, N - 1), i0 = N ? indice(Math.floor(pc)) : 0, i1 = N ? indice(Math.floor(pc) + 1) : 0, fr = i0 === i1 ? 0 : pc - Math.floor(pc);
-  const A0 = colore(i0), A1 = colore(i1), acceso = A0.a.map((v, i) => mix(v, A1.a[i], fr));
-  tinge(tinte[0], i0, 1, "none");
-  tinge(tinte[1], i1, 2, `inset(0 ${(1 - fr) * 100}% 0 0)`);
-  const tin = ss(.3, .85, P);
-  metti("--t1", acceso.map((v, i) => a4(mix([92, 20, 29][i], Math.min(255, v * .46 + 8), tin))).join(" "));
+  const A0 = colore(i0), A1 = colore(i1), acceso = A0.map((v, i) => mix(v, A1[i], fr));
+  luceFilm = acceso.map(v => (v - 95) / 160);
 
   apv += ((aperto - ap) * 150 - apv * 22) * dt; ap += apv * dt;
   if (Math.abs(aperto - ap) < .001 && Math.abs(apv) < .01) { ap = aperto; apv = 0; }
   const A = cl(ap), sotto = Math.max(0, H - $("fondo").offsetTop - 8);   // fascia del gesto di sistema su iPhone
   metti("--sotto", sotto + "px");
+  // quando su Android si apre la tastiera lo schermo si accorcia: la pellicola lascia il posto a Ciaki
+  if (W !== largaPrima) { largaPrima = W; alta = 0; } alta = Math.max(alta, H);
+  // la grandezza si decide a pagina ferma in cima: scorrendo, la barra di Safari cambia l'altezza e la pellicola non deve rifarsi sotto al dito
+  if (H !== pel.H) { pel.H = H; pel.da = ms; }
+  if (W !== pel.w || (P < .02 && ms - pel.da > 150)) pel.h = document.activeElement === $("cerca") && H < alta - 120 ? 0 : Math.round(cl((H - sotto) * .087, 42, 70) + cl((H - sotto - 520) * .3, 22, 48));
+  piede = H > 720 ? 16 : 10;
+  metti("--piede", piede + sotto + "px"); metti("--cane", 378 * S0(H - sotto) + "px");
+  pellicola(W, H, sotto, t, dt);
   $("buio").style.opacity = A * .62; metti("--a", A);
 
   // la pagina iniziale esce, la sala entra
   const esce = ss(.08, .62, P), casa = P < .75 ? "visible" : "hidden", en = ss(.5, .95, P), inSala = P > .6;
-  $("palco").style.opacity = 1 - ss(.3, .7, P); $("palco").style.visibility = casa;
   $("ui").style.transform = `translateY(${-esce * 340}px)`; $("ui").style.visibility = casa;
   $("gemma").inert = $("tocca2").inert = P < .9 || aperto > 0; $("tocca2").style.visibility = P < .9 ? "hidden" : "visible"; metti("--poltrona", 324 * Math.min(.5, W / 780, H / 1640) + "px");
-  $("ui").inert = $("tocca").inert = $("f1").inert = $("novita").inert = P > .3; mantovana.style.transform = `translateY(${-(altaMant - 80) * ss(.15, .8, P)}px)`; $("tocca").style.visibility = P > .3 ? "hidden" : "visible";
+  $("ui").inert = $("tocca").inert = $("f1").inert = $("novita").inert = P > .3; $("tocca").style.visibility = P > .3 ? "hidden" : "visible";
   $("novita").style.opacity = 1 - ss(0, .2, P); $("novita").style.visibility = P > .25 ? "hidden" : "visible";
   if (inSala) tornato = true; else if (P < .12 && tornato) { tornato = false; parla(); }
-  drappi.forEach((d, j) => d.style.transform = `translateX(${(j ? 1 : -1) * ss(.2, .9, P) * 52}%) skewX(${calma ? 0 : (j ? 1 : -1) * .35 * Math.sin(t * .8 + j)}deg)`);
   const via = ss(0, .16, P), spunta = calma ? 1 : cl((ms - nato) / 260), molla = 1 + .12 * Math.sin(spunta * Math.PI);
-  $("f1").style.cssText = `bottom:${48 + sotto + 378 * S0(H - sotto) + 15}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
+  $("f1").style.cssText = `bottom:${piede + sotto + 378 * S0(H - sotto) + 5}px;opacity:${1 - via};visibility:${via < 1 && $("pelo").hidden ? "visible" : "hidden"};transform:translateX(-50%) rotate(-2deg) scale(${(1 - via) * spunta * molla * (1 + (calma ? 0 : .012) * Math.sin(t * 2.2))})`;
   $("invito-giu").lastElementChild.style.transform = `translateY(${calma ? 0 : 3 * Math.sin(t * 4)}px)`;
   const su = Math.round(H * .17 + 6), s1 = Math.min(.5, W / 780, H / 1640), basso = 78 * s1, tit = H < 720 ? 70 : 80, alt2 = H - 8 - 481 * s1 + basso - tit - su, cw = W * .7;
   metti("--su", su + "px"); metti("--alt", alt2 + "px");
@@ -1199,24 +1512,11 @@ function quadro(ms) {
   // Ciaki scivola da seduto verso la poltrona, girandosi: insegue lo scorrimento con un filo di ritardo, così non va a scatti
   Pc = calma || Pc < 0 || Math.abs(P - Pc) < .0008 ? P : mix(Pc, P, 1 - Math.exp(-dt * 13));
   const scivola = Pc !== P, m = ss(.06, .9, Pc), s0 = S0(H - sotto), piccolo = 1 - .42 * A, sc = mix(s0, s1, m) * piccolo, piega = calma ? 0 : -5 * Math.sin(Math.PI * m);   // si inclina appena all'indietro
-  const x0 = W / 2 - 260 * s0, y0 = H - sotto - 48 - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
+  const x0 = W / 2 - 260 * s0, y0 = H - sotto - piede - 437 * s0, x1 = W - 426 * s1 * piccolo + 4 * A, y1 = H - 8 - 540 * s1 * piccolo + 18 * A + basso * (1 - A), x = mix(x0, x1, m), yy = mix(y0, y1, m);
   metti("--orecchie", 8 + 481 * s1 * piccolo - 18 * A - basso * (1 - A) + "px");
   cane.style.transform = `translate(${x + 260 * sc}px,${yy + 436 * sc}px) rotate(${piega}deg) scale(${sc}) translate(-260px,-436px)`;
-  $("ombra").style.transform = `translate(${x + 260 * sc - 125}px,${yy + 436 * sc - 19}px) scale(${sc * 1.1})`; $("ombra").style.opacity = 1 - ss(.6, .85, Pc);
 
-  // due luci dagli angoli alti: seguono Ciaki, poi si spostano dietro al film
-  const pie = yy + 436 * sc, cor = x + 260 * sc, v = ss(.4, .92, P), lu = (calma ? 1 : .95 + .03 * Math.sin(t * 2.3) + .02 * Math.sin(t * 7)) * (1 - A * .9), cam = 1 - .3 * Math.sin(Math.PI * fr) * v;
-  const bh = alt2 - 96, bx = W / 2, caldo = [255, 230, 188].map((q, i) => a4(mix(q, mix(255, acceso[i], .35), v)));
-  ["a", "b"].forEach((n, j) => {
-    const l = j ? -1 : 1, ox = j ? W : 0, rg = 150 * sc;
-    const p1 = [mix(cor + l * rg, bx + l * cw * .47, v), mix(pie - 6, su + bh * .12, v)], p2 = [mix(cor - l * rg, bx - l * cw * .45, v), mix(pie - 6, su + bh * .98, v)], q = [mix(cor, bx + l * cw * .3, v), mix(pie + 64 * sc, su + bh, v)];
-    attr($("r" + n), "d", `M${ox - l * 10} -14L${ox + l * 24} -10L${p1}Q${q} ${p2}L${ox - l * 12} 16Z`);
-    const G = $("f" + n);
-    attr(G, "x1", ox); attr(G, "y1", 0); attr(G, "x2", mix(cor, bx, v)); attr(G, "y2", mix(pie + 20, su + bh * .95, v));
-    for (const z of "01") { const o = $("f" + n + z); attr(o, "stop-color", `rgb(${caldo})`); attr(o, "stop-opacity", (z === "0" ? mix(.42, .5, v) : mix(.12, 0, v)).toFixed(3)); }
-  });
-  $("fasci").style.opacity = lu * cam;   // il tremolio non fa ridisegnare la sfocatura
-  $("pozza").style.transform = `translate(${cor - 165}px,${pie - 33}px) scale(${sc * 1.12})`;
+  disegnaTeatro(W, H, luceFilm, insegnaA, H - sotto - piede, tastiA);
   polvere.forEach(o => {
     if (!calma) o.y -= o.v * dt;
     if (o.y < 0) o.y = 1;
@@ -1230,7 +1530,8 @@ function quadro(ms) {
   if (corre) fermoCane = ms;
   if (P < .4) popcorn = 0;
   const triste = !N && P > .85 && !!dati?.spettacoli.length;
-  if (triste) { if (!$("f2").classList.contains("su")) { $("f2").textContent = "peccato!"; $("f2").classList.add("su"); } } else if (eraTriste) zitto();
+  if (triste) { if (!$("f2").classList.contains("su")) dici("peccato!"); } else if (eraTriste) zitto();
+  if (P < .5) forseDetto = ""; else if (forse && P > .85 && forseDetto !== forse) { forseDetto = forse; zitto(); dici(forse); clearTimeout(attesa); attesa = setTimeout(() => $("f2").classList.remove("su"), 6000); }
   eraTriste = triste; giu = calma ? +triste : mix(giu, +triste, .12);
   popv += ((popcorn - pop) * 170 - popv * 19) * dt; pop = cl(pop + popv * dt, 0, 1.08); if (!popcorn && pop < .01) pop = popv = 0;
   const am = (ms - ammicca) / 1000, sguardo = am < 1.7 ? ss(0, .3, am) * (1 - ss(1.3, 1.7, am)) : 0, occ = am < 1.7 ? ss(.45, .56, am) * (1 - ss(1, 1.12, am)) : 0, mangia = pop > .5 ? Math.exp(-(((t * .55 % 1 - .64) / .07) ** 2)) : 0;
@@ -1245,7 +1546,7 @@ function quadro(ms) {
   const l = [mix(-.45, -.72, m), mix(.7, .62, m), mix(.55, .31, m)], n = Math.hypot(...l), acc = acceso.map(v => v / 255);
   const posa = { T: calma ? 0 : t, P: m, yaw: m * 1.02, hy: mix(mix(guarda[0] * .42, -.06 + girata * .5 + A * .16, m), VERSO, sguardo), hp: mix(mix(-guarda[1] * .22 + .03, .3 + (calma ? 0 : .02) * Math.sin(t * 1.3), m), .02, Math.max(sguardo, pop * .55)) - mangia * .1 + giu * .14 * (1 - sguardo),
     hr: mix(guarda[0] * .05 + (calma ? 0 : .035) * Math.sin(t * .9), girata * -.25 + scelta * .16, m) + occ * .12, blink: calma || sguardo > .1 ? 0 : bl, ear: (calma ? 0 : or + girata * .2) - giu * .5, wag: calma ? 0 : Math.sin(t * (scelta || popcorn || sguardo ? 16 : giu > .5 ? 3 : 8)),
-    chair: ss(.62, .93, Pc), sq: 1, occ, pop, luce: [0, 1, 2].map(i => mix([1.1, 1.02, .9][i], .82 + acc[i] * .3, m)), acc, L: l.map(v => v / n) };
+    chair: ss(.62, .93, Pc), sq: 1, occ, pop, vecchia: { luce: [0, 1, 2].map(i => mix([1.1, 1.02, .9][i], .82 + acc[i] * .3, m)), acc }, luce: [0, 1, 2].map(i => mix([1.12, .90, .66][i], [.80, .62, .44][i] * (.7 + .5 * acc[i]), m)), acc: acc.map((v, i) => mix([.16, .20, .42][i], v * v * .75, m)), L: l.map(v => v / n) };
   if (!misurato && ms > 2500 && !corre && !sfogliando) { misurato = 1; misura(posa); larga = 0; }
   disegnaCane(larga || giusta, posa, larga ? intera : giusta);
 }
@@ -1316,12 +1617,13 @@ function mostraElenco(si) {
 
 /* ---- Ciaki risponde quando scegli un orario ---- */
 let attesa;
+function dici(t) { $("f2").textContent = t; $("f2").classList.toggle("lungo", t.length > 27); $("f2").classList.add("su"); }
 function zitto() { $("f2").classList.remove("su"); scelta = 0; document.querySelectorAll(".ora.si").forEach(x => x.classList.remove("si")); }
 function ciSto(s) {
   zitto(); clearTimeout(attesa);
   document.querySelectorAll(`.ora[data-id="${CSS.escape(s.id)}"]`).forEach(x => x.classList.add("si"));
-  $("f2").textContent = s.stato === "esaurito" ? "uffa, è esaurito!" : s.acquisto === "cassa" ? `${s.ora}: si paga in cassa!` : `alle ${s.ora}? ci sto!`;
-  $("f2").classList.add("su"); scelta = s.stato === "esaurito" ? 0 : 1;
+  dici(s.stato === "esaurito" ? "uffa, è esaurito!" : s.acquisto === "cassa" ? `${s.ora}: si paga in cassa!` : `alle ${s.ora}? ci sto!`);
+  scelta = s.stato === "esaurito" ? 0 : 1;
   attesa = setTimeout(() => $("f2").classList.remove("su"), 4000);
 }
 
@@ -1361,6 +1663,27 @@ function lascia(v) {
   }
   if (inSospeso) { inSospeso = false; disegna(); }
 }
+/* la pellicola segue il dito; toccando una locandina si scende alla scheda di quel film */
+function toccata(x, y) {   // quale film c'è sotto il dito, null se è fuori dalla pellicola
+  const q = $("pellicola").getBoundingClientRect(), dx = x - q.left - q.width / 2, dy = pel.R - (y - q.top), r = Math.hypot(dx, dy);
+  if (!N || !pel.h || r > pel.R + 6 || r < pel.R - pel.h - 4) return null;
+  const b = Math.floor(pel.fase); return mod(Math.round(Math.atan2(dx, dy) / pel.giro + 1 - (pel.fase - b) + (pel.n - 3) / 2) - b, N);
+}
+function vaiAlFilm(k) { sfogliato = true; pos = meta = k; vel = 0; attuale = k; testo(k); vaiAiFilm(); }
+$("pellicola").addEventListener("pointerdown", v => { if (!v.button && v.isPrimary && P < .1) tiro = { id: v.pointerId, x: v.clientX, u: v.clientX, t: v.timeStamp, f: pel.fase, ve: 0, mosso: 0 }; });
+$("pellicola").addEventListener("pointermove", v => {
+  if (!tiro || v.pointerId !== tiro.id) return;
+  const dt = v.timeStamp - tiro.t, dx = v.clientX - tiro.x;
+  if (dt > 0) { tiro.ve = mix(tiro.ve, (v.clientX - tiro.u) / dt, dt > 80 ? 1 : .6); tiro.u = v.clientX; tiro.t = v.timeStamp; }
+  tiro.mosso = Math.max(tiro.mosso, Math.abs(dx)); if (tiro.mosso < 8) return;
+  if (!tiro.tiene) { tiro.tiene = true; try { $("pellicola").setPointerCapture(v.pointerId); } catch {} }
+  pel.fase = tiro.f + dx / pel.passo;
+});
+for (const n of ["pointerup", "pointercancel"]) $("pellicola").addEventListener(n, v => {
+  if (!tiro || v.pointerId !== tiro.id) return;
+  if (tiro.tiene) { trascinato = v.timeStamp; pel.vel = v.timeStamp - tiro.t > 90 ? 0 : cl(tiro.ve * 1000 / pel.passo, -26, 26); }   // fermato prima di alzare il dito: resta lì
+  tiro = null;
+});
 for (const el of [pila, $("gemma"), $("tocca2")]) {
   el.addEventListener("pointerdown", prendi);
   el.addEventListener("pointermove", v => { if (presa && v.pointerId === presa.id) muovi(v); });
@@ -1384,7 +1707,36 @@ addEventListener("focusout", libera);
 addEventListener("resize", () => { if (innerWidth !== largo) { largo = innerWidth; libera(); } });
 
 /* ---- pannelli della ricerca ---- */
+/* ---- l'orario su Android: due ruote dentro l'app. La finestra del telefono su alcuni Samsung non lascia confermare ---- */
+let qualeOra = null;
+const ruote = [...document.querySelectorAll(".ruota")], RIGA = 42, due = n => String(n).padStart(2, "0");
+const sulla = r => cl(Math.round(r.scrollTop / RIGA), 0, r.children.length - 1);
+function segnaRuote(scrive) {
+  const v = ruote.map(r => { const k = sulla(r); [...r.children].forEach((b, i) => attr(b, "aria-selected", i === k)); return r.children[k].textContent; }).join(":");
+  if (scrive && qualeOra && qualeOra.value !== v) { qualeOra.value = v; disegna(); }
+}
+function apriRuote(campo) {
+  qualeOra = campo; $("ruote").hidden = false; for (const r of ruote) r.toccata = false;
+  for (const i of [$("da"), $("a")]) i.classList.toggle("scelta-ora", i === campo);
+  const ora = new Date().toLocaleTimeString("it-IT", { ...fuso, hour: "2-digit", minute: "2-digit" }), di = giorno === chiaveGiorno(Date.now()) ? ora : "18:00";
+  const [h, m] = (campo.value || (campo.id === "a" && $("da").value ? due((+$("da").value.slice(0, 2) + 3) % 24) + $("da").value.slice(2) : campo.id === "a" ? "23:00" : di)).split(":").map(Number);
+  ruote[0].scrollTop = h * RIGA; ruote[1].scrollTop = Math.min(11, Math.round(m / 5)) * RIGA; segnaRuote(false);
+}
+function chiudiRuote() { qualeOra = null; $("ruote").hidden = true; $("da").classList.remove("scelta-ora"); $("a").classList.remove("scelta-ora"); }
+if (/Android/.test(navigator.userAgent)) {
+  ruote[0].innerHTML = [...Array(24)].map((_, i) => `<button role="option" tabindex="-1">${due(i)}</button>`).join("");
+  ruote[1].innerHTML = [...Array(12)].map((_, i) => `<button role="option" tabindex="-1">${due(i * 5)}</button>`).join("");
+  for (const i of [$("da"), $("a")]) { i.type = "text"; i.readOnly = true; i.inputMode = "none"; i.placeholder = "--:--"; i.className = "ora-app"; i.addEventListener("click", () => qualeOra === i ? confermaOra() : apriRuote(i)); }
+  for (const r of ruote) {
+    r.addEventListener("scroll", () => segnaRuote(r.toccata), { passive: true });
+    for (const n of ["pointerdown", "wheel", "keydown"]) r.addEventListener(n, () => r.toccata = true, { passive: true });   // finché non la si tocca non cambia nulla
+    r.addEventListener("click", v => { const k = [...r.children].indexOf(v.target); if (k >= 0) r.scrollTo({ top: k * RIGA, behavior: calma ? "instant" : "smooth" }); });
+  }
+}
+function confermaOra() { segnaRuote(true); chiudiRuote(); }
+
 function chiudiPannelli() {
+  if (qualeOra) chiudiRuote();
   document.querySelectorAll(".pannello").forEach(p => p.hidden = true);
   document.querySelectorAll("[data-pannello]").forEach(b => b.setAttribute("aria-expanded", false));
   $("ui").classList.remove("sopra"); $("pelo").hidden = true; mostraFiltri(false);
@@ -1393,7 +1745,7 @@ function apriPannello(b) {
   const p = $(b.dataset.pannello), si = p.hidden;
   chiudiPannelli();
   if (!si) return;
-  p.hidden = false; p.style.top = $("menu").offsetTop + $("menu").offsetHeight + 4 + "px";
+  p.hidden = false; appendi();
   b.setAttribute("aria-expanded", true); $("ui").classList.add("sopra");
 }
 const pannelloAperto = () => !$("pelo").hidden || !!document.querySelector(".pannello:not([hidden])") || !$("filtri").hidden;
@@ -1433,13 +1785,16 @@ async function carica() {
 
 document.addEventListener("click", async e => {
   const b = e.target.closest("button");
-  if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, [data-pannello]")) chiudiPannelli();
-  if (!b) { if (aperto && e.target.closest("#sala, .drappo")) chiudiFoglio(); return; }
+  if (pannelloAperto() && !e.target.closest(".pannello, .pannello-pelo, .filtra, #filtri, #filtra-casa, [data-pannello]")) chiudiPannelli();
+  if (!b) { if (aperto && e.target.closest("#sala")) chiudiFoglio(); return; }
   if (b.dataset.pannello) return apriPannello(b);
-  if ("fatto" in b.dataset) return chiudiPannelli();
-  if (b.id === "invito-giu") return vaiAiFilm();
+  if (b.id === "ok-ora") return confermaOra();
+  if ("fatto" in b.dataset) { if (qualeOra) confermaOra(); return chiudiPannelli(); }
+  if (b.id === "invito-giu" || b.id === "frecce") return vaiAiFilm();
+  if (b.id === "pellicola") { const k = e.detail ? toccata(e.clientX, e.clientY) : null; return k == null ? vaiAiFilm() : vaiAlFilm(k); }
   if (b.id === "tocca") return consiglio();
-  if (b.id === "f1") return parla();
+  if (b.id === "f1") return forse && b.textContent === forse ? vaiAiFilm() : parla();
+  if (b.dataset.stile) return cambiaStile(b.dataset.stile);
   if (b.dataset.pelo) return vesti(b.dataset.pelo);
   if (b.id === "tocca2") return gioca();
   if (b.dataset.gemma) return apriGemma(b.dataset.gemma, b.dataset.quando);
@@ -1449,8 +1804,8 @@ document.addEventListener("click", async e => {
   if (b.id === "chiudi-foglio") return chiudiFoglio();
   if ("apri" in b.dataset) return apriFoglio();
   if (b.id === "dopo") { dopo = dati.app_nuova?.versione || ""; return invito(); }
-  if (b.id === "apri-filtri") { const si = $("filtri").hidden; chiudiPannelli(); return mostraFiltri(si); }
-  if (b.id === "chiudi-filtri") { mostraFiltri(false); return $("apri-filtri").focus(); }
+  if (b.id === "apri-filtri" || b.id === "filtra-casa") { const casa = b.id === "filtra-casa", si = $("filtri").hidden || filtriInCasa() !== casa; chiudiPannelli(); return mostraFiltri(si, casa); }
+  if (b.id === "chiudi-filtri") { const casa = filtriInCasa(); chiudiPannelli(); return casa ? vaiAiFilm() : $("apri-filtri").focus(); }
   if (b.id === "azzera") { tipi.clear(); origini.clear(); generi.clear(); return disegna(); }
   const scelto = [["tipo", tipi], ["origine", origini], ["genere", generi]].find(([k]) => b.dataset[k]);
   if (scelto) {
@@ -1472,7 +1827,7 @@ document.addEventListener("click", async e => {
     disegna();
   }
   else if (b.dataset.id) apri(b.dataset.id);
-  else if (b.id === "togli") { $("da").value = $("a").value = ""; disegna(); }
+  else if (b.id === "togli") { if (qualeOra) chiudiRuote(); $("da").value = $("a").value = ""; disegna(); }
   else if (b.id === "ora-aggiorna") {
     b.disabled = true;
     const r = await (await fetch("/api/aggiorna", { method: "POST" })).json();
@@ -1496,8 +1851,9 @@ document.addEventListener("error", e => {
   if (e.target.matches?.(".galleria img")) e.target.remove();
   if (e.target.matches?.(".copertina img")) { const d = document.createElement("div"); d.className = "vuota"; e.target.replaceWith(d); }
 }, true);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) carica(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (P < .1) sfogliato = false; carica(); } });
 if (innerWidth > 600) $("cerca").focus({ preventScroll: true });
+cuci();
 requestAnimationFrame(quadro);
 carica();
 </script>

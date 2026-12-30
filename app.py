@@ -29,6 +29,7 @@ DATI = os.environ.get("CINEMA_DATI") or os.path.join(QUI, "dati")   # su Android
 ARCHIVIO = os.path.join(DATI, "programma.json")
 LOGO_TMDB = os.path.join(QUI, "tmdb.svg")
 PORTA = int(os.environ.get("PORT", 8765))
+SCENA = ("casa.jpg", "buia.jpg", "chiara.jpg", "insegna.png", "ritratti.png")   # le immagini del teatro, nella cartella `scena`
 
 OGNI = 3600               # secondi tra due letture complete
 RIPROVA = 300             # se un sito non risponde si riprova dopo 5 minuti, solo quello
@@ -404,6 +405,10 @@ class Gestore(BaseHTTPRequestHandler):
         if u.path == "/tmdb.svg" and os.path.exists(LOGO_TMDB):
             with open(LOGO_TMDB, "rb") as f:
                 return self._manda(f.read(), "image/svg+xml", conserva="private, max-age=86400")
+        nome = u.path.removeprefix("/scena/")
+        if nome in SCENA:   # solo i file elencati: dal percorso non si arriva a nient'altro
+            with open(os.path.join(QUI, "scena", nome), "rb") as f:
+                return self._manda(f.read(), "image/png" if nome.endswith(".png") else "image/jpeg", conserva="no-cache")
         self._manda({"errore": "non trovato"}, codice=404)
 
     def do_POST(self):

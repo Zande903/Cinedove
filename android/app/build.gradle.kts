@@ -6,7 +6,7 @@ plugins {
 // Lo stesso codice della versione per computer, preso dalla cartella principale del progetto.
 val codice = layout.buildDirectory.dir("cinema")
 val copiaCodice by tasks.registering(Sync::class) {
-    from(rootDir.parentFile) { include("*.py", "index.html", "chiave-tmdb.txt", "tmdb.svg") }
+    from(rootDir.parentFile) { include("*.py", "index.html", "scena/*", "chiave-tmdb.txt", "tmdb.svg") }
     into(codice)
 }
 tasks.matching { it.name.matches(Regex("(merge|generate|extract).*Python.*")) }.configureEach { dependsOn(copiaCodice) }
@@ -18,8 +18,8 @@ android {
         applicationId = "io.github.zande903.cinedove"   // diverso dalla versione dev: le due app convivono
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.5.2"
+        versionCode = 15
+        versionName = "1.6.5"
         ndk { abiFilters += "arm64-v8a" }   // tutti i telefoni a 64 bit
     }
     signingConfigs {
