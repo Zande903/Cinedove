@@ -46,6 +46,8 @@ Il lavoro `.github/workflows/web.yml` la pubblica su GitHub Pages, ma resta spen
 2. *Secrets and variables* → *Actions* → *Secrets*: `TMDB_CHIAVE`, con la propria chiave;
 3. nella stessa pagina, *Variables*: `WEB_ATTIVA` con valore `si`.
 
+La pagina chiede ai motori di ricerca di non mostrarla (`noindex` in `web/crea.py`): la riga va tolta quando Cinedove sarà pubblico davvero.
+
 GitHub ferma i lavori programmati dopo 60 giorni senza modifiche al repository: si riattivano dalla pagina *Actions*.
 
 ## Pubblicare una nuova versione

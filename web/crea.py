@@ -28,7 +28,7 @@ CINEMA_WEB = ["portoastra", "multiastra", "lux", "rex", "esperia"]
 LOCANDINA = re.compile(r'"/api/locandina\?film=" \+ encodeURIComponent\(([\w\[\]]+(?:\.f)?)\.id\)')
 CAMBI = [   # (testo in index.html, quante volte c'è, testo nella versione web)
     ('<img src="/api/locandina?film=${encodeURIComponent(f.id)}" alt="">', 1, '<img src="${esc(f.locandina)}" crossorigin="anonymous" referrerpolicy="no-referrer" alt="">'),
-    ('im.referrerPolicy = "no-referrer";', 1, 'im.referrerPolicy = "no-referrer"; im.crossOrigin = "anonymous";'),
+    ('im.referrerPolicy = "no-referrer";', 2, 'im.referrerPolicy = "no-referrer"; im.crossOrigin = "anonymous";'),
     ('<div id="tre" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>', 1,
      '<div id="tre" aria-hidden="true">' + '<img alt="" crossorigin="anonymous" referrerpolicy="no-referrer">' * 3 + "</div>"),
     ('<div class="mini"><img alt=""></div>', 1, '<div class="mini"><img alt="" crossorigin="anonymous" referrerpolicy="no-referrer"></div>'),
@@ -38,8 +38,8 @@ CAMBI = [   # (testo in index.html, quante volte c'è, testo nella versione web)
     ('const serve = dati.cinema', 1, 'const serve = false && dati.cinema'),
     ('`Controllato alle ${ora(s.posti_ora * 1000)}.`', 1, '`Posti letti alle ${ora(s.posti_ora * 1000)}: per il numero di adesso apri la biglietteria.`'),
     ('"Posti non verificabili ora"', 1, '"Posti da vedere sul sito"'),
-    ("leggo i posti…", 2, "posti sul sito"),
-    ('"controlla posti"', 2, '"posti sul sito"'),
+    ("leggo i posti…", 2, "vedi sito"),
+    ('"controlla posti"', 2, '"vedi sito"'),
     (". Leggo i posti che mancano…", 1, ". Per gli altri i posti si vedono sul sito"),
     ("L'app non risponde: riavvia Cinedove.", 1, "Non riesco a leggere gli orari: controlla la connessione."),
 ]
@@ -50,6 +50,7 @@ TESTA = """<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cinedove">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
 <meta name="description" content="Che film ci sono a Padova, dove e quando: Porto Astra, MultiAstra, Lux, Rex ed Esperia.">
 <style>@media (pointer: coarse) { #pila:focus-visible, #esito:focus-visible, #chiudi:focus-visible { outline: none !important; } }
 @media (display-mode: standalone) { .passo.passo { height: 100lvh; } }</style>
@@ -64,7 +65,7 @@ def pagina():
             raise SystemExit(f"index.html è cambiato: {p.count(prima)} volte invece di {volte}: {prima[:70]}")
         p = p.replace(prima, dopo)
     p, n = LOCANDINA.subn(r"\1.locandina", p)
-    if n != 2 or "/api/locandina" in p:
+    if n != 3 or "/api/locandina" in p:
         raise SystemExit("index.html è cambiato: controllare le locandine")
     p = p.replace("<title>", TESTA + "<title>", 1)
     inizio = '<script>\nconst $ = id =>'
